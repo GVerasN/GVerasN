@@ -3,11 +3,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: coluna única de leitura (~860px) com barra de seções fixa; tabelas roláveis; tema escuro na tela, claro na impressão. Cores tiradas da coloração H&E (eosina rosa, hematoxilina violeta). */
+/* Layout: coluna de leitura (~880px), abas Revisão / Vídeos / Simulado / Discursivas; tabelas roláveis; tema escuro na tela e claro na impressão. Cores da coloração H&E (eosina rosa, hematoxilina violeta). */
 :root{
   --bg:#12131b; --surface:#1a1c27; --surface2:#222534; --line:#2e3244;
   --fg:#e7e5f0; --muted:#a2a3b8; --eosin:#f290b4; --hema:#ab9dff;
-  --hot:#ff8170; --warm:#f3b85e; --cool:#62cbb3;
+  --hot:#ff8170; --warm:#f3b85e; --cool:#62cbb3; --ok:#5fd38d; --okbg:#173326; --bad:#ff8a80; --badbg:#3a1c1c;
   --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body:"Manrope", "Segoe UI", system-ui, sans-serif;
   --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -15,9 +15,10 @@
 }
 @media print{
   :root{ --bg:#fff; --surface:#fff; --surface2:#f4f3f8; --line:#cfcde0; --fg:#16161f; --muted:#555468;
-    --eosin:#b0356a; --hema:#5a45c8; --hot:#c0392b; --warm:#a8670a; --cool:#127a63; color-scheme:light }
-  nav.bar, .tools, body::before{ display:none !important }
-  section{ break-inside:auto } table, .box{ break-inside:avoid }
+    --eosin:#b0356a; --hema:#5a45c8; --hot:#c0392b; --warm:#a8670a; --cool:#127a63; --ok:#16733f; --okbg:#e3f5ea; --bad:#b3261e; --badbg:#fbe4e2; color-scheme:light }
+  nav.bar, .tools, body::before, .tabs{ display:none !important }
+  .panel{ display:block !important }
+  table, .box{ break-inside:avoid }
   .tw{ overflow:visible }
 }
 *{ box-sizing:border-box }
@@ -25,684 +26,876 @@ body{ background:var(--bg); color:var(--fg); font:15px/1.6 var(--f-body); margin
 body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg) }
 .wrap{ max-width:880px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:0 4rem }
 h1,h2,h3{ font-family:var(--f-display); text-wrap:balance; line-height:1.15; margin:0 }
-h1{ font-size:clamp(1.9rem,5vw,2.7rem); font-weight:700 }
-h2{ font-size:1.55rem; font-weight:700 }
+h1{ font-size:clamp(1.8rem,5vw,2.5rem); font-weight:700 }
+h2{ font-size:1.5rem; font-weight:700 }
 h3{ font-size:1.05rem; font-weight:700; color:var(--hema); margin-top:1.4rem }
-p{ margin:.5rem 0; max-width:68ch }
-ul{ margin:.4rem 0; padding-left:1.15rem } li{ margin:.18rem 0 }
+h4{ font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--eosin); font-weight:500; margin:1rem 0 .2rem }
+p{ margin:.5rem 0; max-width:70ch }
+ul,ol{ margin:.4rem 0; padding-left:1.15rem } li{ margin:.18rem 0 }
 b,strong{ color:#fff; font-weight:700 }
 @media print{ b,strong{ color:var(--fg) } }
+a{ color:var(--hema) }
 .mono,.tag{ font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase }
 .muted{ color:var(--muted) }
 
-header.top{ padding-block:2.2rem 1rem; display:grid; gap:.8rem }
+header.top{ padding-block:2rem .8rem; display:grid; gap:.7rem }
 .eyebrow{ color:var(--eosin) }
-.case{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:1rem 1.1rem }
-.axis{ font-family:var(--f-display); font-size:1.12rem; color:var(--fg); border-top:1px dashed var(--line); padding-top:.7rem; margin-top:.7rem }
-.timeline{ display:flex; flex-wrap:wrap; gap:.4rem; margin:.6rem 0 0; padding:0; list-style:none }
-.timeline li{ font-size:.82rem; background:var(--surface2); border-radius:999px; padding:.15rem .65rem; margin:0 }
-.timeline b{ font-family:var(--f-mono); font-size:.72rem; color:var(--eosin) }
+.lead{ max-width:70ch; color:var(--fg) }
 
-nav.bar{ position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--line); margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px))); padding:.5rem max(16px, env(safe-area-inset-left,0px)) }
-nav.bar .row{ display:flex; gap:.4rem; overflow-x:auto; scrollbar-width:none; align-items:center }
-nav.bar a{ white-space:nowrap; text-decoration:none; color:var(--muted); font-size:.82rem; padding:.25rem .6rem; border-radius:6px; border:1px solid transparent }
-nav.bar a:hover, nav.bar a:focus-visible{ color:var(--fg); border-color:var(--line); outline:none }
-.tools{ display:flex; gap:.5rem; align-items:center; margin-left:auto; padding-left:.5rem }
-button.toggle{ font:600 .78rem var(--f-body); background:var(--surface2); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:.3rem .7rem; cursor:pointer; white-space:nowrap }
-button.toggle[aria-pressed="true"]{ background:var(--eosin); color:#1a0c13; border-color:var(--eosin) }
-button.toggle:focus-visible{ outline:2px solid var(--hema); outline-offset:2px }
+.tabs{ position:sticky; top:env(safe-area-inset-top,0px); z-index:6; background:var(--bg); border-bottom:1px solid var(--line); margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px))); padding:.55rem max(16px, env(safe-area-inset-left,0px)); display:flex; gap:.4rem; align-items:center; overflow-x:auto; scrollbar-width:none }
+.tabs button{ font:600 .85rem var(--f-body); background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:8px; padding:.4rem .8rem; cursor:pointer; white-space:nowrap; min-height:38px }
+.tabs button[aria-selected="true"]{ background:var(--eosin); color:#1a0c13; border-color:var(--eosin) }
+.tabs button:focus-visible, button:focus-visible, summary:focus-visible{ outline:2px solid var(--hema); outline-offset:2px }
+.tabs .sp{ flex:1 }
+button.toggle{ font:600 .78rem var(--f-body); background:var(--surface2); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:.3rem .7rem; cursor:pointer; white-space:nowrap; min-height:34px }
+button.toggle[aria-pressed="true"]{ background:var(--hema); color:#130d2b; border-color:var(--hema) }
 body.fast .full{ display:none !important }
+.panel{ display:none } .panel.on{ display:block }
 
-section{ padding-top:2.4rem; scroll-margin-top:3.4rem }
+.toc{ display:flex; flex-wrap:wrap; gap:.35rem; margin:1rem 0 .2rem }
+.toc a{ text-decoration:none; color:var(--fg); font-size:.8rem; border:1px solid var(--line); border-radius:999px; padding:.22rem .65rem; background:var(--surface) }
+.toc a:hover{ border-color:var(--hema) }
+
+section{ padding-top:2.2rem; scroll-margin-top:3.6rem }
 .sh{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem 1rem; border-bottom:1px solid var(--line); padding-bottom:.5rem }
-.prio{ font-family:var(--f-mono); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; padding:.12rem .5rem; border-radius:4px; border:1px solid currentColor }
+.prio{ font-family:var(--f-mono); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; padding:.12rem .5rem; border-radius:4px; border:1px solid currentColor }
 .p-max{ color:var(--hot) } .p-hi{ color:var(--warm) } .p-mid{ color:var(--cool) } .p-low{ color:var(--muted) }
 .eixo{ font-family:var(--f-display); font-size:1.05rem; margin:.8rem 0 .2rem; color:var(--fg) }
 .eixo::before{ content:"Eixo · "; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; color:var(--eosin); text-transform:uppercase }
 
 .tw{ overflow-x:auto; margin:.6rem 0; border:1px solid var(--line); border-radius:8px }
-table{ border-collapse:collapse; width:100%; font-size:.86rem; min-width:520px }
+table{ border-collapse:collapse; width:100%; font-size:.86rem; min-width:540px }
 th,td{ text-align:left; vertical-align:top; padding:.45rem .6rem; border-bottom:1px solid var(--line) }
-th{ font-family:var(--f-mono); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); background:var(--surface); font-weight:500 }
+th{ font-family:var(--f-mono); font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); background:var(--surface); font-weight:500 }
 tr:last-child td{ border-bottom:0 }
 td:first-child{ font-weight:700 }
 
 .box{ border:1px dashed var(--line); border-radius:8px; padding:.7rem .9rem; margin:.8rem 0; background:var(--surface) }
 .box > .tag{ display:block; margin-bottom:.25rem }
-.trap > .tag{ color:var(--eosin) }
-.slide > .tag{ color:var(--hema) }
-.clin > .tag{ color:var(--cool) }
-.fix > .tag{ color:var(--warm) }
-.cg{ font-family:var(--f-mono); font-size:.6rem; color:var(--warm); border:1px solid var(--warm); border-radius:3px; padding:0 .25rem; margin-left:.2rem; vertical-align:2px; white-space:nowrap }
-.src{ font-family:var(--f-mono); font-size:.6rem; color:var(--hema); border:1px solid var(--hema); border-radius:3px; padding:0 .25rem; margin-left:.2rem; vertical-align:2px; white-space:nowrap }
+.trap > .tag{ color:var(--eosin) } .clin > .tag{ color:var(--cool) } .fix > .tag{ color:var(--warm) } .emb > .tag{ color:var(--hema) }
+.cg,.src{ font-family:var(--f-mono); font-size:.6rem; border:1px solid currentColor; border-radius:3px; padding:0 .25rem; margin-left:.2rem; vertical-align:2px; white-space:nowrap }
+.cg{ color:var(--warm) } .src{ color:var(--hema) }
 .star{ color:var(--warm) }
-.steps{ counter-reset:s; list-style:none; padding:0 }
-.steps li{ counter-increment:s; padding-left:2rem; position:relative; margin:.4rem 0 }
-.steps li::before{ content:counter(s); position:absolute; left:0; top:.05rem; width:1.4rem; height:1.4rem; border-radius:50%; background:var(--surface2); color:var(--hema); font:700 .75rem/1.4rem var(--f-mono); text-align:center }
-.cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:.8rem }
+.cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:.8rem }
 .cols > *{ min-width:0 }
+pre.dg{ font:12.5px/1.5 var(--f-mono); background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.7rem .9rem; overflow-x:auto; margin:.6rem 0; color:var(--fg) }
 
-details{ border:1px solid var(--line); border-radius:8px; margin:.5rem 0; background:var(--surface) }
-summary{ cursor:pointer; padding:.6rem .8rem; font-weight:600; list-style-position:inside }
-summary:focus-visible{ outline:2px solid var(--hema); outline-offset:2px }
-details > div{ padding:0 .9rem .7rem; border-top:1px dashed var(--line) }
-.q-type{ font-family:var(--f-mono); font-size:.66rem; color:var(--muted); margin-right:.4rem }
+/* vídeos */
+.vg{ display:grid; gap:.6rem; margin:.6rem 0 }
+.vid{ display:grid; grid-template-columns:auto 1fr; gap:.2rem .8rem; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.6rem .8rem }
+.vid .n{ font:700 .75rem var(--f-mono); color:var(--eosin); grid-row:span 3; padding-top:.15rem }
+.vid a{ font-weight:700; color:var(--fg); text-decoration-color:var(--hema) }
+.vid .ch{ font-size:.8rem; color:var(--muted) }
+.vid .why{ font-size:.86rem }
+.lang{ font-family:var(--f-mono); font-size:.6rem; color:var(--cool); border:1px solid var(--cool); border-radius:3px; padding:0 .25rem; margin-left:.3rem }
 
-.check{ columns:2 260px; column-gap:1.5rem; list-style:none; padding:0 }
-.check li{ break-inside:avoid; margin:.15rem 0 }
-.check label{ display:flex; gap:.45rem; align-items:flex-start; cursor:pointer }
-.check input{ margin-top:.3rem; accent-color:var(--eosin) }
-.check h4{ font-family:var(--f-mono); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color:var(--hema); margin:.9rem 0 .2rem; font-weight:500 }
-.check input:checked + span{ color:var(--muted); text-decoration:line-through }
-.gab{ display:flex; flex-wrap:wrap; gap:.35rem; font-family:var(--f-mono); font-size:.8rem }
-.gab span{ background:var(--surface2); border-radius:4px; padding:.1rem .45rem }
+/* simulado */
+.bar{ display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin:.5rem 0 }
+.chip{ font:600 .8rem var(--f-body); background:var(--surface); color:var(--fg); border:1px solid var(--line); border-radius:999px; padding:.3rem .75rem; cursor:pointer; min-height:34px }
+.chip[aria-pressed="true"]{ background:var(--surface2); border-color:var(--hema); color:var(--hema) }
+.score{ display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.6rem .9rem; margin:.8rem 0; font-size:.88rem; font-variant-numeric:tabular-nums }
+.score b{ font-size:1.05rem }
+.lvl{ font-family:var(--f-display); font-size:1.1rem; margin:1.6rem 0 .6rem; padding-bottom:.3rem; border-bottom:2px solid var(--line) }
+.q{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem; margin-bottom:.8rem }
+.qh{ display:flex; flex-wrap:wrap; gap:.3rem .6rem; align-items:center; font-size:.78rem; color:var(--muted); margin-bottom:.4rem }
+.qh .n{ color:var(--fg); font-weight:700 }
+.qh .tema{ font-family:var(--f-mono); font-size:.64rem; letter-spacing:.05em; text-transform:uppercase; color:var(--hema); border:1px solid var(--hema); border-radius:3px; padding:0 .3rem }
+.qh .caso{ font-family:var(--f-mono); font-size:.64rem; color:var(--warm); border:1px solid var(--warm); border-radius:3px; padding:0 .3rem }
+.q p.s{ margin:0 0 .7rem; max-width:none }
+.opts{ display:grid; gap:.45rem }
+.opt{ display:flex; gap:.6rem; align-items:flex-start; text-align:left; width:100%; padding:.55rem .7rem; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--fg); font:inherit; font-size:.92rem; cursor:pointer; min-height:42px }
+.opt:hover:not([disabled]){ border-color:var(--hema) }
+.opt .L{ flex:none; width:1.6rem; height:1.6rem; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font:700 .75rem var(--f-mono) }
+.opt[disabled]{ cursor:default }
+.opt.ok{ background:var(--okbg); border-color:var(--ok) } .opt.ok .L{ background:var(--ok); color:#06140c; border-color:var(--ok) }
+.opt.bad{ background:var(--badbg); border-color:var(--bad) } .opt.bad .L{ background:var(--bad); color:#1d0606; border-color:var(--bad) }
+.fb{ margin-top:.7rem; border-top:1px dashed var(--line); padding-top:.6rem; font-size:.9rem }
+.fb .v{ font-weight:700; margin-bottom:.3rem } .fb .v.ok{ color:var(--ok) } .fb .v.bad{ color:var(--bad) }
+.fb ol{ list-style:none; padding:0; margin:.3rem 0 }
+.fb li{ position:relative; padding-left:1.9rem; margin:.35rem 0 }
+.fb li .L{ position:absolute; left:0; top:.1rem; width:1.4rem; text-align:center; border-radius:4px; font:700 .72rem var(--f-mono); background:var(--surface2) }
+.fb li.c .L{ background:var(--ok); color:#06140c }
+.key{ background:var(--surface2); border-radius:6px; padding:.45rem .7rem; margin-top:.5rem }
+.disc textarea{ width:100%; min-height:140px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); font:inherit; padding:.6rem }
+.disc details{ margin-top:.5rem; border:1px solid var(--line); border-radius:8px; background:var(--bg) }
+.disc summary{ cursor:pointer; padding:.5rem .7rem; font-weight:700; color:var(--hema) }
+.disc details > div{ padding:0 .8rem .7rem }
+.empty{ color:var(--muted); text-align:center; padding:2rem }
 footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px solid var(--line); padding-top:1rem }
 @media (prefers-reduced-motion:no-preference){ html{ scroll-behavior:smooth } }
 </style>
 
 <div class="wrap">
-
 <header class="top">
-  <span class="mono eyebrow">MAC II · Avaliação N2 · prova prática 02/12</span>
-  <h1>Revisão N2: o caso da Sra. M.S.A.</h1>
-  <div class="case">
-    <p style="margin-top:0"><b>62 anos, sexo feminino.</b> Hoje: DRC estágio G4 (TFG 19), hipertensão, anemia, edema, fraqueza.</p>
-    <ul class="timeline">
-      <li><b>2018</b> CEC de vulva → vulvectomia + linfadenectomia inguinal bilateral + RT</li>
-      <li><b>2021–23</b> colelitíase → colecistite crônica (Murphy +)</li>
-      <li><b>2024</b> colecistectomia VLP: lesão do fígado e do pâncreas → pancreatite → LRA</li>
-      <li><b>2025–26</b> DRC G4: Cr 2,8 · ureia 112 · K 5,4 · Hb 9,2 · Ca 8,1 · P 5,2 · proteinúria</li>
-    </ul>
-    <p class="axis">O prontuário é um trajeto: vulva → vesícula → fígado → pâncreas → rim. Cada estação da prova pede uma estrutura desse trajeto e o motivo de ela aparecer no caso.</p>
-  </div>
-  <p class="muted" style="font-size:.85rem">Legenda: <span class="star">★</span> = repetido ou destacado nos materiais do professor · <span class="cg">CG</span> = completei com conhecimento geral (não está nos seus arquivos) · <span class="src">GE</span> = Guia de Estudo N2 da turma · <span class="src">AP</span> = aula de anatomia da Dra. Patrícia (fígado, vesícula, pâncreas) · botão <b>Rápido</b> = mostra só o básico e as pegadinhas.</p>
+  <span class="mono eyebrow">MAC II · Avaliação N2 · prova teórica</span>
+  <h1>Revisão N2: toda a matéria</h1>
+  <p class="lead">Histologia, embriologia e anatomia dos sistemas <b>digestório, urinário, genital e endócrino</b>, mais os nervos IX, X e XII da apostila. O caso da Sra. M.S.A. continua sendo a ponte, mas a prova pode cobrar qualquer parte do conteúdo. A prova teórica tem no mínimo 8 questões, metade objetivas e metade discursivas.</p>
+  <p class="muted" style="font-size:.84rem">Legenda: <span class="star">★</span> destacado pelo professor · <span class="cg">CG</span> completei com conhecimento geral · <span class="src">GE</span> Guia de Estudo N2 · <span class="src">AP</span> aula de anatomia da Dra. Patrícia · <span class="src">END</span> apostila de Sistema Endócrino · botão <b>Rápido</b> esconde os detalhes.</p>
 </header>
 
-<nav class="bar" aria-label="Seções">
-  <div class="row">
-    <a href="#mapa">Mapa</a><a href="#rim">Urinário</a><a href="#figado">Fígado</a><a href="#pancreas">Pâncreas</a><a href="#tubo">Tubo digestório</a><a href="#peritonio">Peritônio</a><a href="#genital">Genital e períneo</a><a href="#endocrino">Endócrino</a><a href="#integra">Integração DRC</a><a href="#checklist">Checklist</a><a href="#teste">Autoteste</a><a href="#cuidados">Como responder</a><a href="#ajustes">Ajustes nas notas</a>
-    <div class="tools"><button class="toggle" id="fastBtn" type="button" aria-pressed="false">Rápido</button></div>
-  </div>
+<nav class="tabs" role="tablist" aria-label="Abas">
+  <button role="tab" data-p="rev" aria-selected="true">Revisão</button>
+  <button role="tab" data-p="vid" aria-selected="false">Vídeos</button>
+  <button role="tab" data-p="sim" aria-selected="false">Simulado</button>
+  <button role="tab" data-p="dis" aria-selected="false">Discursivas</button>
+  <span class="sp"></span>
+  <button class="toggle" id="fastBtn" type="button" aria-pressed="false">Rápido</button>
 </nav>
 
-<!-- ================= MAPA ================= -->
+<!-- ======================================================= REVISÃO -->
+<div class="panel on" id="rev">
+<div class="toc">
+  <a href="#mapa">Mapa</a><a href="#cp">Nervos IX, X, XII</a><a href="#tubo">Tubo digestório</a><a href="#embdig">Embrio digestória</a><a href="#figado">Fígado e vias biliares</a><a href="#pancreas">Pâncreas</a><a href="#peritonio">Peritônio e parede</a><a href="#rim">Urinário</a><a href="#masc">Genital masculino</a><a href="#fem">Genital feminino e períneo</a><a href="#endo">Endócrino</a><a href="#caso">Caso M.S.A.</a><a href="#ajustes">Ajustes</a>
+</div>
+
 <section id="mapa">
-  <div class="sh"><h2>Mapa da prova</h2><span class="mono muted">inventário + prioridade</span></div>
-  <p>A ordem segue a tabela de prioridade do <b>Roteiro de Estudo da Prova Prática</b> (Prof. Adriano). O caso não tem nada de tubo digestório alto nem de endócrino, então esses temas ficam no fim.</p>
-  <p class="muted" style="font-size:.88rem">O site MedLab do seu colega trouxe três fontes que você não tinha me mandado: o <b>Guia de Estudo N2 (caso M.S.A.)</b>, de 18 páginas; a <b>aula de anatomia da Dra. Patrícia</b> sobre fígado, vesícula e pâncreas, de 60 páginas; e uma página de <b>divergências</b>. O que acrescentei a partir delas está marcado com GE ou AP. O que elas apontam como cuidado ao responder está em <a href="#cuidados">Como responder</a>. Nenhuma das três contradiz o roteiro do Prof. Adriano.</p>
+  <div class="sh"><h2>Mapa da teórica</h2></div>
+  <p>A teórica cobra o conteúdo das aulas, e não só o que aparece no caso. A tabela ordena por peso nos materiais do professor. O "Roteiro da Prova Teórica" (apostila do Prof. Adriano) tem 7 capítulos e 30 questões no estilo ENAMED, e as discursivas costumam seguir esse estilo.</p>
   <div class="tw"><table>
-    <tr><th>Tema</th><th>De onde vem</th><th>O que o professor enfatizou</th><th>Prática</th><th>Prioridade</th></tr>
-    <tr><td>Urinário <span class="star">★★★</span></td><td>Slides de histologia renal · Roteiro da prática §5 · Apostila cap. 3 · Embrio urogenital · suas notas de 25/11</td><td>"Eixo principal da prova". Barreira de filtração, TCP × TCD, AJG, EPO, 1α-hidroxilase, raio medular</td><td>Lâmina de córtex, medula, papila, ureter e bexiga · modelo K13 · rim em corte</td><td><span class="prio p-max">muito alta</span></td></tr>
-    <tr><td>Fígado, vesícula, vias biliares <span class="star">★★</span></td><td>Roteiro §2 · Apostila 2.3 · aula de fígado e pâncreas · suas notas</td><td>Trígono de Calot, zona 3, vesícula sem submucosa, divertículo hepático</td><td>Lâmina de fígado e de vesícula · peça do fígado (face visceral, porta)</td><td><span class="prio p-hi">alta</span></td></tr>
-    <tr><td>Pâncreas e duodeno <span class="star">★★</span></td><td>Roteiro §3 · Apostila 2.4 · suas notas</td><td>Pâncreas × parótida, broto ventral, processo uncinado, retroperitônio</td><td>Lâmina de pâncreas (ácinos × ilhotas) · peça pâncreas-duodeno</td><td><span class="prio p-hi">alta</span></td></tr>
-    <tr><td>Peritônio e parede abdominal</td><td>Roteiro §4 · Apostila 2.1 · casos de hérnia</td><td>Forame omental, intra × retroperitoneal, camadas da parede</td><td>Peça/torso: omentos, bolsa omental · mesotélio</td><td><span class="prio p-mid">média</span></td></tr>
-    <tr><td>Genital feminino, períneo e linfa inguinal</td><td>Roteiro §6 · Apostila cap. 4–5 · casos de anatomia da pelve · suas notas de embrio urogenital</td><td>Drenagem da vulva, genitália indiferenciada, linfonodo, CEC</td><td>Pelve em corte sagital · modelos masculino e feminino · lâmina de linfonodo, pele, vagina</td><td><span class="prio p-mid">média</span></td></tr>
-    <tr><td>Tubo digestório (língua → colo)</td><td>Aulas de histologia do tubo · Estudo de Caso 1 · Apostila 2.1–2.2 · suas notas de 21/10 e 04/11</td><td>Parietal × principal, duodeno × íleo × colo</td><td>Lâminas de língua, salivares, esôfago, estômago, intestinos</td><td><span class="prio p-mid">média</span></td></tr>
-    <tr><td>Integração da DRC (lâminas da N1)</td><td>Roteiro §7</td><td>Vasos (HAS), linfáticos (edema), medula óssea (anemia), osso e paratireoide (Ca/P), músculo e pele</td><td>Podem aparecer como "explique o achado X"</td><td><span class="prio p-mid">média</span></td></tr>
-    <tr><td>Endócrino</td><td>Aulas de hipófise/pineal e tireoide/paratireoide/suprarrenal · suas notas de 18/11 · Apostila cap. 6</td><td>Paratireoide ligada ao Ca/P da DRC; suprarrenal fica sobre o rim</td><td>Lâminas de hipófise, tireoide, paratireoide, suprarrenal</td><td><span class="prio p-low">baixa</span></td></tr>
+    <tr><th>Tema</th><th>Onde aparece</th><th>Peso</th></tr>
+    <tr><td>Urinário</td><td>Apostila cap. 3 · roteiro da prática §5 · slides de histologia renal · embrio urogenital · caso</td><td><span class="prio p-max">muito alto</span></td></tr>
+    <tr><td>Digestório (tubo + fígado + pâncreas)</td><td>Apostila cap. 2 (15 das 30 questões!) · aulas de histologia do tubo · AP · caso</td><td><span class="prio p-max">muito alto</span></td></tr>
+    <tr><td>Genital masculino e feminino, pelve e períneo</td><td>Apostila cap. 4–5 · casos de anatomia da pelve · embrio urogenital · caso</td><td><span class="prio p-hi">alto</span></td></tr>
+    <tr><td>Endócrino</td><td>Apostila cap. 6 · aulas de hipófise/pineal e tireoide/paratireoide/suprarrenal · apostila Sistema Endócrino (8 questões)</td><td><span class="prio p-hi">alto</span></td></tr>
+    <tr><td>Nervos IX, X, XII (faringe, palato, língua)</td><td>Apostila cap. 1 (2 questões difíceis)</td><td><span class="prio p-mid">médio</span></td></tr>
+    <tr><td>Peritônio e parede abdominal</td><td>Roteiro §4 · casos de hérnia inguinal · GE</td><td><span class="prio p-mid">médio</span></td></tr>
   </table></div>
-  <div class="box clin"><span class="tag">Se você tiver só 15 minutos</span>
-    <ol class="steps">
-      <li>As <a href="#rim-lamina">4 perguntas diante da lâmina de rim</a> e a tabela dos segmentos.</li>
-      <li>O <a href="#checklist">checklist relâmpago</a> inteiro.</li>
-      <li>As pegadinhas de fígado, vesícula e pâncreas.</li>
-      <li>O gabarito das 15 questões do roteiro (está no <a href="#teste">autoteste</a>).</li>
-    </ol>
-  </div>
-</section>
-
-<!-- ================= RIM ================= -->
-<section id="rim">
-  <div class="sh"><h2>Sistema urinário</h2><span class="prio p-max">muito alta</span></div>
-  <p class="eixo">Quase todo achado de 2025–26 é perda de néfron: menos filtro, menos renina controlada, menos EPO, menos vitamina D ativa.</p>
-
-  <h3>Peça: rim em corte e relações</h3>
-  <ul>
-    <li><b>Posição:</b> retroperitoneal (primário), T12–L3. O <b>direito é mais baixo</b> por causa do fígado.</li>
-    <li><b>Envoltórios, de dentro para fora:</b> cápsula fibrosa → gordura perirrenal → fáscia renal (de Gerota) → gordura pararrenal.</li>
-    <li><b>Hilo, de anterior para posterior: V-A-P</b> = veia renal, artéria renal, pelve renal. <span class="star">★</span></li>
-    <li><b>Corte coronal:</b> cápsula · córtex · pirâmides (medula) · colunas renais (córtex entre pirâmides) · papila · cálice menor → maior → pelve · seio renal · ureter.</li>
-    <li class="full"><b>Relações posteriores:</b> diafragma, psoas maior, quadrado do lombo, transverso do abdome, 12ª costela e nn. subcostal, ílio-hipogástrico e ilioinguinal.</li>
-    <li><b>Relações anteriores</b> <span class="src">GE</span>: rim D = fígado, <b>2ª porção do duodeno</b>, flexura cólica D. Rim E = estômago, baço, <b>cauda do pâncreas</b>, flexura cólica E, jejuno. Por isso a pancreatite pode inflamar o espaço pararrenal anterior, na frente do rim.</li>
-    <li><b>Artérias em sequência:</b> renal → <b>segmentares (terminais, não se anastomosam)</b> → interlobares (nas colunas) → arqueadas (junção corticomedular) → interlobulares/radiadas corticais → arteríola aferente → glomérulo → eferente → capilares peritubulares (néfron cortical) ou vasos retos (justamedular).</li>
-    <li><b>Veia renal esquerda:</b> longa, passa entre a aorta e a AMS e recebe as veias gonadal e suprarrenal esquerdas.</li>
-    <li><b>Ureter, 3 estreitamentos:</b> junção ureteropélvica · cruzamento dos vasos ilíacos · junção ureterovesical (onde o cálculo para). Na mulher passa <b>abaixo da a. uterina</b> (risco na histerectomia); no homem, abaixo do ducto deferente.</li>
-    <li><b>Bexiga:</b> ápice, corpo, fundo e colo. <b>Trígono</b> = 2 óstios ureterais + óstio uretral interno.</li>
-    <li class="full"><b>Micção</b> <span class="cg">CG</span>: parassimpático S2–S4 contrai o detrusor; simpático T11–L2 relaxa o detrusor e fecha o esfíncter interno (liso); n. pudendo S2–S4 controla o esfíncter externo (esquelético, voluntário).</li>
-  </ul>
-
-  <h3 id="rim-lamina">Lâmina: as 4 perguntas, nesta ordem</h3>
-  <div class="box slide"><span class="tag">Do slide do professor: olhe primeiro no 4×</span>
-    <ol class="steps">
-      <li><b>Há esferas com tufo de capilares?</b> Então é <b>córtex</b>. Agora identifique os túbulos contorcidos em volta.</li>
-      <li><b>Nenhum corpúsculo e todos os perfis correndo na mesma direção?</b> Então é <b>medula</b>. Separe paredes pavimentosas de cúbicas.</li>
-      <li><b>Luz "suja", com franja felpuda?</b> É o <b>proximal</b>. Luz limpa e muitos núcleos: <b>distal</b>.</li>
-      <li><b>Epitélio estratificado com células abauladas na superfície?</b> É <b>urotélio</b> (cálice, pelve, ureter ou bexiga), fora do parênquima.</li>
-    </ol>
-  </div>
-  <div class="tw"><table>
-    <tr><th>Segmento</th><th>Epitélio</th><th>Como reconhecer</th><th>Não confundir com</th></tr>
-    <tr><td>TCP <span class="star">★</span></td><td>cúbico simples, borda em escova</td><td>Muito rosa, luz estreita e irregular, <b>3–5 núcleos</b> por circunferência, limites celulares pouco nítidos. É o mais numeroso do córtex.</td><td>TCD. Conte os núcleos; funciona até com coloração ruim.</td></tr>
-    <tr><td>TCD</td><td>cúbico simples baixo</td><td>Mais pálido, luz ampla e limpa, <b>6–8 núcleos</b>, sem borda em escova</td><td>TCP</td></tr>
-    <tr><td>Alça, segmento delgado</td><td>pavimentoso simples</td><td>Parede finíssima, núcleo abaulando para a luz, luz vazia</td><td><b>Capilar</b>: a parede do delgado é mais espessa e <b>não tem hemácias</b></td></tr>
-    <tr><td>Alça, segmento espesso</td><td>cúbico simples</td><td>Parede cúbica rosada, sem borda em escova (medula)</td><td>Coletor (pálido)</td></tr>
-    <tr><td>Ducto coletor</td><td>cúbico a colunar</td><td>Pálido, <b>limites celulares "desenhados a lápis"</b>, luz ampla e regular</td><td>Distal</td></tr>
-    <tr><td>Corpúsculo</td><td>parietal pavimentoso; visceral = podócitos</td><td>Novelo nucleado (glomérulo) + espaço claro (de Bowman) + linha fina (cápsula)</td><td>O espaço claro <b>não é artefato de retração</b></td></tr>
-    <tr><td>Mácula densa</td><td>células altas do TCD</td><td>Trecho de túbulo encostado no polo vascular com <b>núcleos amontoados</b> (placa escura)</td><td>Células JG: os grânulos de renina não aparecem em HE</td></tr>
-    <tr><td>Papila e cálice</td><td>ductos papilares colunares → urotélio</td><td>Cavidade grande (luz do cálice), ductos convergindo para o ápice (área cribriforme)</td><td>Medula comum, que não tem cavidade nem urotélio</td></tr>
-    <tr><td>Ureter</td><td>urotélio</td><td>Tubo inteiro no campo, parede fina, <b>luz em estrela</b>. Muscular longitudinal interna + circular externa; no terço inferior, mais uma longitudinal externa <span class="src">GE</span></td><td>Bexiga: pregas largas e muscular muito mais espessa</td></tr>
-  </table></div>
-  <div class="box trap"><span class="tag">Pegadinhas do rim</span>
+  <div class="box clin"><span class="tag">Como as questões do professor são escritas</span>
     <ul>
-      <li><b>O raio medular é córtex.</b> São túbulos retos e paralelos dentro do córtex, cercados de labirinto com corpúsculos. Segundo o professor, é a armadilha mais comum da prática.</li>
-      <li>O néfron <b>termina no túbulo conector</b>. Ducto coletor e papilar são sistema coletor, de outra origem embrionária (broto ureteral).</li>
-      <li>Polo vascular = entram e saem arteríolas (aferente mais calibrosa). Polo urinário = o espaço de Bowman vira a luz do TCP, e o epitélio passa de pavimentoso para cúbico com borda em escova.</li>
-      <li>Glomérulo = leito capilar <b>entre duas arteríolas</b>, e não entre arteríola e vênula. É o que mantém a pressão de filtração.</li>
-      <li>Delgado descendente × ascendente não se separam com confiança em HE.</li>
-      <li class="full">Ressalvas da página de divergências do MedLab: um campo pequeno sem corpúsculo ainda pode ser raio medular, então <b>baixe o aumento</b> antes de dizer "medula". A contagem de núcleos varia com o plano de corte; use junto com a borda em escova, a acidofilia e a luz. Um capilar também pode estar vazio, então confirme pelo contexto. A regra de contar núcleos é do professor e vale como critério principal.</li>
-    </ul>
-  </div>
-
-  <h3>Barreira de filtração e aparelho justaglomerular</h3>
-  <div class="cols">
-    <div><p><b>Ordem de travessia:</b> luz do capilar → <b>endotélio fenestrado</b> (glicocálix) → <b>membrana basal glomerular</b> (colágeno IV, laminina, carga negativa) → <b>fenda de filtração entre pedicelos</b> (diafragma com <b>nefrina</b>) → espaço de Bowman.</p>
-    <p>Seleciona por <b>tamanho</b> nas três camadas e por <b>carga</b> (a carga negativa repele a albumina). O podócito é o folheto visceral, e os pedicelos só se veem à ME.</p></div>
-    <div><p><b>AJG, três componentes:</b></p><ul>
-      <li><b>Mácula densa</b> (TCD): percebe o NaCl.</li>
-      <li><b>Células justaglomerulares</b>: músculo liso modificado da <b>arteríola aferente</b>, produzem renina e respondem à queda de pressão.</li>
-      <li><b>Mesangiais extraglomerulares</b> (de Lacis): ficam entre as arteríolas e comunicam os dois componentes.</li></ul>
-      <p class="muted">NaCl ↓ → renina → angiotensina I → (ECA) angiotensina II → vasoconstrição + aldosterona → mais Na⁺ e água → PA ↑.</p></div>
-  </div>
-  <div class="tw full"><table>
-    <tr><th></th><th>Néfron cortical</th><th>Néfron justamedular</th></tr>
-    <tr><td>Corpúsculo</td><td>córtex superficial e médio</td><td>perto da junção corticomedular</td></tr>
-    <tr><td>Alça de Henle</td><td>curta</td><td>longa, entra fundo na medula</td></tr>
-    <tr><td>Leito pós-glomerular</td><td>capilares peritubulares</td><td><b>vasos retos</b> (irrigam a medula)</td></tr>
-    <tr><td>Função extra</td><td>—</td><td>cria o gradiente osmótico medular (concentra a urina)</td></tr>
-  </table></div>
-
-  <h3>Embriologia: embrião → adulto</h3>
-  <div class="tw"><table>
-    <tr><th>Embrião</th><th>Adulto</th></tr>
-    <tr><td>Mesoderma intermediário</td><td>pronefro (rudimentar, some) → mesonefro (funciona pouco, deixa o ducto mesonéfrico) → <b>metanefro = rim definitivo</b></td></tr>
-    <tr><td>Broto ureteral (sai do ducto mesonéfrico) <span class="star">★</span></td><td><b>ureter, pelve, cálices maiores e menores, ductos coletores</b></td></tr>
-    <tr><td>Blastema metanéfrico <span class="star">★</span></td><td><b>néfron</b>: cápsula de Bowman, TCP, alça, TCD (até o túbulo conector)</td></tr>
-    <tr><td>Cloaca → seio urogenital (septo urorretal)</td><td>bexiga e uretra</td></tr>
-    <tr><td>Extremidade dos ductos mesonéfricos</td><td>trígono vesical</td></tr>
-    <tr><td>Alantoide → úraco</td><td>ligamento umbilical mediano (úraco pérvio: urina pelo umbigo)</td></tr>
-  </table></div>
-  <p><b>Indução recíproca:</b> o broto induz o blastema, e o blastema induz a ramificação do broto. O rim nasce na pelve e <b>sobe</b>, trocando de artéria; artérias renais acessórias são restos dessa troca. O hilo gira para medial durante a subida.</p>
-  <p class="full"><b>Datas</b> <span class="src">GE</span>: pronefro na 4ª semana; metanefro na 5ª. Os néfrons ficam completos por volta de 36 semanas, e <b>depois do nascimento não se formam néfrons novos</b>. Por isso a perda na DRC é irreversível: os néfrons que sobram passam a hiperfiltrar.</p>
-  <div class="box trap"><span class="tag">Pegadinhas de embrio urinária</span><ul>
-    <li>Rim em ferradura fica preso pela <b>AMI</b>, e não pela AMS.</li>
-    <li>Ductos coletores vêm do <b>broto ureteral</b>, mesmo estando dentro do rim.</li>
-    <li>Agenesia bilateral → sem urina fetal → oligoidrâmnio → hipoplasia pulmonar (sequência de Potter).</li>
-    <li class="full">Outras anomalias citadas: rim pélvico, duplicação ureteral, rins policísticos.</li></ul></div>
-
-  <h3>Correlação com o caso</h3>
-  <div class="tw"><table>
-    <tr><th>Achado</th><th>Estrutura</th><th>Mecanismo</th></tr>
-    <tr><td>LRA em 2024</td><td>TCP (sobretudo a porção reta) e ramo espesso ascendente (medula externa)</td><td>Hipoperfusão (pancreatite + instabilidade) → lesão tubular isquêmica. O TCP gasta muito ATP: <b>perde a borda em escova e descama</b>. Diga "mecanismo plausível": o caso não tem biópsia.</td></tr>
-    <tr><td>Proteinúria</td><td>Podócitos e MBG</td><td>Barreira lesada deixa passar albumina.</td></tr>
-    <tr><td>Rins pequenos e ecogênicos</td><td>Parênquima todo</td><td>Glomeruloesclerose + atrofia tubular + fibrose intersticial.</td></tr>
-    <tr><td>PA 160×95</td><td>Células JG (renina)</td><td>SRAA + retenção de Na⁺ e água.</td></tr>
-    <tr><td>Hb 9,2</td><td><b>Fibroblastos intersticiais peritubulares do córtex</b></td><td>Menos EPO. <b>Não</b> são as células JG nem a mácula densa.</td></tr>
-    <tr><td>Ca 8,1 · P 5,2</td><td>TCP (1α-hidroxilase) + paratireoide</td><td>Menos calcitriol → menos Ca absorvido; P retido → PTH ↑ (hiperparatireoidismo secundário).</td></tr>
-    <tr><td>Ureia 112 · Cr 2,8 · K 5,4 · oligúria</td><td>TFG 19</td><td>Pouca filtração: retém escórias e potássio.</td></tr>
-    <tr><td>Edema com cacifo</td><td>Rim + linfáticos</td><td>Retenção de Na⁺/água + albumina baixa + linfadenectomia inguinal.</td></tr>
-  </table></div>
-</section>
-
-<!-- ================= FÍGADO ================= -->
-<section id="figado">
-  <div class="sh"><h2>Fígado, vesícula e vias biliares</h2><span class="prio p-hi">alta</span></div>
-  <p class="eixo">A bile corre ao contrário do sangue, e a colecistectomia acontece no ponto onde as duas vias se cruzam: o trígono de Calot e o leito hepático.</p>
-
-  <h3>Peça</h3>
-  <ul>
-    <li><b>Face visceral em "H"</b> <span class="src">AP</span>: perna direita do H = fossa da vesícula + sulco da VCI; perna esquerda = fissura do lig. redondo + fissura do lig. venoso; barra = porta do fígado. <b>Lobo quadrado</b> fica entre a vesícula e o lig. redondo. <b>Lobo caudado</b> fica entre a VCI e a fissura do lig. venoso.</li>
-    <li><b>Couinaud</b> <span class="src">AP</span>: são 8 segmentos, cada um com seu pedículo glissoniano (ramo portal + arterial + biliar). I = caudado (drena direto na VCI) · II e III = lateral esquerdo · IV (IVa e IVb; o IVb é o lobo quadrado) = medial esquerdo · V e VIII = anterior direito · VI e VII = posterior direito. A linha de Cantlie (vesícula → VCI) passa pela veia hepática média e <b>não coincide com o falciforme</b>. A vesícula fica entre <b>IVb e V</b>.</li>
-    <li><b>Ligamentos:</b> falciforme (com o <b>lig. redondo</b>, a veia umbilical obliterada, na borda livre) · <b>lig. venoso</b> (ducto venoso obliterado) · coronários (delimitam a <b>área nua</b>, sem peritônio) · triangulares. <b>Omento menor</b> = lig. hepatogástrico + <b>hepatoduodenal</b>.</li>
-    <li><b>Ligamento hepatoduodenal:</b> <b>veia porta posterior</b>, artéria hepática própria anterior e à esquerda, colédoco anterior e à direita. Atrás dele fica o forame omental. A manobra de Pringle comprime esse ligamento; um sangramento que persiste vem das veias hepáticas ou da VCI retro-hepática.</li>
-    <li class="full"><b>Irrigação dupla</b> <span class="src">AP</span>: a veia porta dá ~75% do fluxo; a artéria hepática dá ~25% do fluxo, mas ~50% do O₂.</li>
-    <li><b>Vesícula:</b> fundo, corpo, colo e infundíbulo (<b>bolsa de Hartmann</b>, onde o cálculo costuma impactar). O ducto cístico tem pregas espirais (válvula de Heister). As veias císticas drenam direto para o fígado. <b>Ponto cístico (Murphy):</b> o roteiro diz linha hemiclavicular D × rebordo costal; o GE e a AP dizem <b>borda lateral do reto abdominal D × rebordo costal (9ª cartilagem)</b>. Na prática é o mesmo ponto.</li>
-    <li><b>Vias biliares:</b> hepáticos D e E → hepático comum + <b>cístico</b> (pregas espirais) → <b>colédoco</b> (supraduodenal, retroduodenal, pancreática, intraduodenal) → ampola hepatopancreática (de Vater) com esfíncter de Oddi → papila maior (2ª porção do duodeno).</li>
-    <li><b>Trígono cistohepático (de Calot)</b> <span class="star">★★</span>: ducto cístico + ducto hepático comum + face visceral do fígado. Contém a <b>artéria cística</b> e o linfonodo cístico (de Lund/Mascagni).</li>
-    <li class="full"><b>Colédoco</b> <span class="src">AP</span>: ~7–8 cm, calibre normal até ~6 mm. O <b>esfíncter de Oddi</b> fica contraído em jejum (a bile vai para a vesícula); a CCK relaxa o Oddi e contrai a vesícula. Como colédoco e Wirsung compartilham a ampola, um cálculo ali dá icterícia e pancreatite biliar ao mesmo tempo.</li>
-    <li><b>Irrigação:</b> tronco celíaco → a. hepática comum → a. hepática própria → a. hepática direita → <b>a. cística</b>. Drenagem: veias hepáticas → VCI.</li>
-    <li class="full"><b>Dor referida:</b> plexo celíaco (epigástrio) e n. frênico direito, irradiando para o dorso e a escápula direita.</li>
-  </ul>
-
-  <h3>Lâmina de fígado: 4× → 10× → 40×</h3>
-  <ul>
-    <li><b>4×:</b> "colmeia" de lóbulos hexagonais, com veia central no meio e espaços porta nos vértices. Se a lâmina for de <b>fígado de porco</b> <span class="src">GE</span>, os lóbulos aparecem contornados por <b>septos conjuntivos nítidos</b>; no humano, os limites são pouco visíveis.</li>
-    <li><b>10×, espaço porta (tríade):</b> ramo da veia porta (luz grande, parede fina) + ramo da artéria hepática (luz pequena, parede espessa) + <b>ducto biliar (epitélio cúbico simples)</b>, às vezes com um linfático.</li>
-    <li><b>40×:</b> cordões de hepatócitos irradiando da veia central; sinusoides de endotélio descontínuo; <b>células de Kupffer</b> (macrófagos); espaço de Disse com <b>células de Ito</b> (estreladas: vitamina A, fibrose na cirrose).</li>
-  </ul>
-  <div class="tw"><table>
-    <tr><th>Conceito de lóbulo</th><th>Centro</th><th>Para que serve</th></tr>
-    <tr><td>Clássico</td><td>veia central</td><td>arquitetura do sangue</td></tr>
-    <tr><td>Portal</td><td>espaço porta (triângulo)</td><td>drenagem da bile</td></tr>
-    <tr><td>Ácino <span class="star">★</span></td><td>eixo entre dois espaços porta (losango)</td><td>oxigênio: <b>zona 1</b> periportal, mais oxigenada; <b>zona 3</b> centrolobular, <b>a primeira a sofrer com hipóxia</b> (instabilidade hemodinâmica do caso)</td></tr>
-  </table></div>
-  <p><b>Fluxos opostos:</b> o sangue vai do espaço porta para a veia central e daí para as veias sublobulares, hepáticas e a VCI. A bile vai do canalículo para o canal de Hering, o dúctulo e o ducto do espaço porta.</p>
-  <div class="tw full"><table>
-    <tr><th>Zona do ácino <span class="src">AP</span></th><th>Oxigênio</th><th>Funções que predominam</th><th>Lesão típica</th></tr>
-    <tr><td>1 · periportal</td><td>maior (recebe o sangue primeiro)</td><td>gliconeogênese, β-oxidação, ureia, colesterol, bile</td><td>toxinas diretas, hepatite periportal</td></tr>
-    <tr><td>2 · intermediária</td><td>intermediário</td><td>transição</td><td>febre amarela</td></tr>
-    <tr><td>3 · centrolobular</td><td>menor (recebe por último)</td><td>glicólise, lipogênese, glicogênio, citocromo P450</td><td><b>choque e isquemia</b> (o caso), insuficiência cardíaca, paracetamol, álcool</td></tr>
-  </table></div>
-  <p class="full"><b>Espaço de Disse</b> <span class="src">AP</span>: fica entre o endotélio fenestrado (sem membrana basal contínua) e os microvilos dos hepatócitos, e tem fibras reticulares (colágeno III). É de onde sai a linfa hepática. Na lesão crônica, as células de Ito viram miofibroblastos e depositam colágeno I, a "capilarização" do sinusoide → fibrose → cirrose.</p>
-
-  <h3>Lâmina de vesícula biliar</h3>
-  <ul>
-    <li>Mucosa <b>pregueada</b>, epitélio <b>colunar simples com microvilosidades</b> (absorve Na⁺ e água, concentrando a bile).</li>
-    <li>Lâmina própria → camada muscular (irregular) → <b>adventícia</b> na face colada ao fígado e <b>serosa</b> na face livre.</li>
-    <li><b>Não tem:</b> muscular da mucosa, submucosa, células caliciformes, cílios. <span class="star">★★</span></li>
-    <li>Na colecistite crônica aparecem os <b>seios de Rokitansky-Aschoff</b>: a mucosa mergulha na muscular.</li>
-    <li class="full">Por fora da muscular há uma camada de conjuntivo denso perimuscular. Os ductos de Luschka, perto do fígado, explicam fístula biliar após colecistectomia <span class="src">GE</span>. A lesão de 2024 caiu no leito, onde a vesícula se prende por <b>adventícia, sem serosa</b>.</li>
-  </ul>
-  <div class="box trap"><span class="tag">Pegadinhas</span><ul>
-    <li>Vesícula × intestino delgado: o delgado tem vilosidades, caliciformes, submucosa e muscular da mucosa. A vesícula não tem nenhum dos quatro.</li>
-    <li>Veia central × ramo da porta: a veia central fica <b>sozinha</b>, com sinusoides desembocando nela. O ramo da porta vem acompanhado de artéria e ducto.</li>
-    <li>A bile <b>não</b> corre para a veia central.</li>
-    <li>Hepatócitos vêm do endoderma; cápsula e estroma vêm do mesoderma do septo transverso.</li></ul></div>
-
-  <h3>Embriologia</h3>
-  <div class="tw"><table>
-    <tr><th>Embrião</th><th>Adulto</th></tr>
-    <tr><td>Divertículo hepático (4ª semana, endoderma do intestino anterior distal), cresce dentro do septo transverso</td><td>hepatócitos + epitélio biliar</td></tr>
-    <tr><td>Mesoderma do septo transverso</td><td>cápsula de Glisson, tecido conjuntivo, células hematopoéticas</td></tr>
-    <tr><td>Veias vitelinas e umbilicais</td><td>sinusoides</td></tr>
-    <tr><td>Pars hepatica / pars cystica</td><td>fígado / vesícula + ducto cístico</td></tr>
-    <tr><td>Mesentério ventral</td><td>omento menor + ligamento falciforme</td></tr>
-  </table></div>
-  <p class="full">Fígado fetal = principal órgão hematopoético no 2º trimestre (começa na 6ª semana); a bile aparece a partir da 12ª semana <span class="src">GE</span>. As células de Kupffer também vêm do mesoderma. O colédoco se abre na face anterior do duodeno e, com a rotação, passa para trás junto com o broto pancreático ventral. As vias biliares passam por uma fase sólida e depois recanalizam; se falham, surge a atresia biliar. Outras anomalias: ductos e artérias acessórios.</p>
-  <div class="box clin"><span class="tag">No caso</span><ul>
-    <li>Dor após refeição gordurosa: a <b>CCK</b> (células I do duodeno) contrai a vesícula contra o cálculo. A dor irradia para o ombro D pelo n. frênico.</li>
-    <li>Murphy positivo sem icterícia indica que o <b>colédoco está pérvio</b>: o problema estava no cístico e na vesícula. Se o cálculo estivesse no colédoco, haveria icterícia com bilirrubina direta, <b>colúria</b> (urina escura) e <b>acolia fecal</b> (fezes claras) <span class="src">AP</span>.</li>
-    <li>Hematoma subcapsular é sangue entre o parênquima e a <b>cápsula de Glisson</b>, no leito da vesícula.</li></ul></div>
-</section>
-
-<!-- ================= PÂNCREAS ================= -->
-<section id="pancreas">
-  <div class="sh"><h2>Pâncreas e região pancreatoduodenal</h2><span class="prio p-hi">alta</span></div>
-  <p class="eixo">A cabeça do pâncreas fica no "C" do duodeno, a poucos centímetros da vesícula. Furou, as enzimas vazaram, veio a pancreatite e, depois dela, o rim.</p>
-
-  <h3>Peça</h3>
-  <ul>
-    <li><b>Partes:</b> cabeça (no C duodenal, atravessada pelo colédoco) · <b>processo uncinado</b> (atrás dos vasos mesentéricos superiores, à frente da aorta e da VCI) · colo (à frente da confluência esplenomesentérica, que forma a veia porta) · corpo (cruza a aorta) · cauda (no <b>lig. esplenorrenal</b>, chega ao hilo do baço). Nível L1–L2.</li>
-    <li><b>Secundariamente retroperitoneal, exceto a cauda.</b> <span class="star">★</span></li>
-    <li><b>Ductos:</b> principal (de Wirsung) + colédoco → ampola → <b>papila maior</b>; acessório (de Santorini) → <b>papila menor</b>.</li>
-    <li><b>Irrigação:</b> pancreaticoduodenais superiores (da a. gastroduodenal, que vem do tronco celíaco) + inferiores (da AMS). Essa arcada marca a transição entre intestino anterior e médio. Corpo e cauda recebem ramos da a. esplênica (pancreáticas dorsal, magna e caudais <span class="src">AP</span>), que corre na margem superior. Drenagem venosa para o sistema porta.</li>
-    <li class="full"><b>Relações</b> <span class="src">AP</span>: posterior ao estômago e à bolsa omental; anterior à VCI, à aorta e à coluna. A cauda fica anterior ao rim esquerdo. O colédoco atravessa a face posterior da cabeça. <b>Dor da pancreatite</b>: epigástrica, em faixa, irradiada para o dorso (retroperitônio e plexo celíaco); melhora com o tronco fletido. Os sinais de Cullen (periumbilical) e Grey-Turner (flancos) indicam hemorragia retroperitoneal.</li>
-    <li class="full"><b>Duodeno</b> <span class="cg">CG</span>: 1ª superior (bulbo, L1) · 2ª descendente (papila maior) · 3ª horizontal (passa entre a AMS e a aorta, L3) · 4ª ascendente (flexura duodenojejunal). Da 2ª à 4ª é retroperitoneal.</li>
-  </ul>
-
-  <h3>Lâmina: pâncreas × parótida</h3>
-  <ul>
-    <li>Glândula (túbulo-)acinosa composta <b>serosa</b>. Ácino com <b>base basófila</b> (RER) e <b>ápice acidófilo</b> (grânulos de zimogênio).</li>
-    <li><b>Células centroacinares</b>: núcleos pálidos no centro do ácino, início do ducto intercalar. Secretam bicarbonato.</li>
-    <li><b>Ilhotas de Langerhans</b>: ilhas <b>mais pálidas</b> entre os ácinos, em cordões com capilares. α glucagon · β insulina (+ amilina; o peptídeo C é o marcador) · δ somatostatina · PP polipeptídeo pancreático.</li>
-    <li>Ductos: intercalar → intralobular → interlobular (envolto por conjuntivo) → principal.</li>
-  </ul>
-  <div class="box trap"><span class="tag">Pâncreas × parótida, a pergunta clássica</span>
-    <p>As duas são serosas. Só o pâncreas tem <b>células centroacinares e ilhotas</b> e <b>não tem ductos estriados</b>. A parótida tem ductos estriados bem desenvolvidos.</p></div>
-  <p class="full"><b>Fisiologia:</b> a <b>secretina</b> (células S, estimuladas pelo ácido) → bicarbonato (centroacinares e ductos). A <b>CCK</b> (células I, estimuladas por gordura e aminoácidos) → enzimas + contração da vesícula. Contra a autodigestão: enzimas saem como pró-enzimas (tripsinogênio), há inibidor de tripsina, e a ativação só ocorre no duodeno pela enteropeptidase.</p>
-
-  <h3>Embriologia</h3>
-  <div class="tw"><table>
-    <tr><th>Embrião</th><th>Adulto</th></tr>
-    <tr><td>Broto <b>ventral</b> (menor, junto ao ducto biliar; gira para trás com a rotação do duodeno)</td><td><b>parte inferior da cabeça + processo uncinado</b> <span class="star">★</span></td></tr>
-    <tr><td>Broto <b>dorsal</b> (no mesentério dorsal)</td><td>restante da cabeça, colo, corpo e cauda</td></tr>
-    <tr><td>Ducto ventral + parte distal do dorsal</td><td>ducto principal (de Wirsung)</td></tr>
-    <tr><td>Parte proximal do dorsal</td><td>ducto acessório (de Santorini)</td></tr>
-  </table></div>
-  <ul>
-    <li><b>Pâncreas anular:</b> broto ventral bífido abraça o duodeno → obstrução duodenal no recém-nascido.</li>
-    <li><b>Pâncreas divisum:</b> os ductos não se fundem; a maior parte drena pela papila menor, que é estreita → pancreatite recorrente.</li>
-    <li class="full">Tecido pancreático ectópico.</li>
-  </ul>
-  <div class="box clin"><span class="tag">No caso: a ponte com o rim</span>
-    <p>Lesão pancreática → enzimas na cavidade → <b>necrose gordurosa</b> (a lipase saponifica a gordura peripancreática) → coleção peripancreática, que pode ocupar a bolsa omental, o espaço pararrenal anterior ou as goteiras paracólicas <span class="src">GE</span> → resposta inflamatória sistêmica → hipoperfusão → <b>LRA</b> (TCP) → DRC.</p>
-    <p class="full">A saponificação consome cálcio e pode, por si só, baixar o cálcio na fase aguda <span class="src">GE</span>. O Ca 8,1 da paciente, porém, é de 2025 e se explica pela DRC.</p></div>
-  <p class="full"><b>Detalhes do GE e da AP:</b> o inibidor de tripsina se chama SPINK1; a secretina age pelo canal CFTR das células ductais; lipase e amilase já saem ativas, e só as proteases saem como zimogênio. As ilhotas surgem no 3º mês e a insulina a partir do 5º.</p>
-</section>
-
-<!-- ================= TUBO ================= -->
-<section id="tubo">
-  <div class="sh"><h2>Tubo digestório: lâminas</h2><span class="prio p-mid">média</span></div>
-  <p class="eixo">É sempre o mesmo tubo de 4 camadas. Cada órgão muda o epitélio e acrescenta uma assinatura.</p>
-  <p><b>Camadas:</b> mucosa (epitélio + lâmina própria + <b>muscular da mucosa</b>, que separa mucosa de submucosa) · submucosa (plexo submucoso de Meissner; glândulas no esôfago e no duodeno) · muscular externa (circular interna + longitudinal externa, com o <b>plexo mioentérico de Auerbach</b> entre elas) · serosa (com mesotélio, órgão peritonizado) ou adventícia (só conjuntivo).</p>
-  <div class="tw"><table>
-    <tr><th>Lâmina</th><th>Epitélio</th><th>Assinatura</th><th>Não confundir</th></tr>
-    <tr><td>Língua</td><td>estratificado pavimentoso (queratinizado nas filiformes)</td><td>Músculo esquelético em 3 direções. Papilas: <b>filiforme</b> (mecânica, sem botão) · <b>fungiforme</b> (botões gustativos) · <b>circunvalada</b> (sulco em volta, botões nas paredes, <b>glândulas serosas de von Ebner</b> na base → lipase lingual)</td><td>Fungiforme não tem von Ebner</td></tr>
-    <tr><td>Parótida</td><td>—</td><td>Serosa pura, ductos estriados <span class="cg">CG</span> adipócitos no meio</td><td>Pâncreas</td></tr>
-    <tr><td>Submandibular</td><td>—</td><td>Mista, <b>predominantemente serosa</b>, ácinos mucosos com <b>semiluas serosas</b>, células mioepiteliais</td><td>Sublingual</td></tr>
-    <tr><td>Sublingual</td><td>—</td><td>Mista, <b>predominantemente mucosa</b> (ácinos claros)</td><td>Submandibular</td></tr>
-    <tr><td>Esôfago</td><td>estratificado pavimentoso <b>não queratinizado</b></td><td>Glândulas esofágicas (mucosas) na submucosa. Muscular: 1/3 superior esquelético, 1/3 médio misto, 1/3 inferior liso. Adventícia acima do diafragma, serosa abaixo</td><td>Pele (queratinizada) e vagina (sem glândulas)</td></tr>
-    <tr><td>Estômago (corpo e fundo)</td><td>colunar simples mucossecretor, <b>sem caliciformes</b></td><td>Fossetas rasas, glândulas longas. <b>Parietal</b> (oxíntica): grande, eosinófila, núcleo central → HCl + fator intrínseco, mais no colo e no meio. <b>Principal</b> (zimogênica): basófila, na base → pepsinogênio. Muscular em <b>3 camadas</b></td><td>Piloro</td></tr>
-    <tr><td>Piloro</td><td>idem</td><td>Fossetas <b>profundas</b>, glândulas curtas e mucosas, células G (gastrina)</td><td>Corpo gástrico</td></tr>
-    <tr><td>Duodeno</td><td>colunar simples com enterócitos + caliciformes</td><td>Vilosidades + <b>glândulas de Brunner na submucosa</b> (muco alcalino)</td><td>Jejuno</td></tr>
-    <tr><td>Jejuno</td><td>idem</td><td>Vilosidades longas, pregas altas, <b>sem Brunner e sem placas de Peyer</b></td><td>Duodeno e íleo</td></tr>
-    <tr><td>Íleo</td><td>idem, mais caliciformes</td><td><b>Placas de Peyer</b> (nódulos linfoides agregados)</td><td>Jejuno</td></tr>
-    <tr><td>Colo</td><td>colunar simples, colonócitos + muitas caliciformes</td><td><b>Sem vilosidades</b>, criptas retas e paralelas ("tubos de ensaio"), tênias</td><td>Delgado</td></tr>
-  </table></div>
-  <p>Células das criptas do delgado: enterócitos, caliciformes, enteroendócrinas e, no fundo, <b>células de Paneth</b>.</p>
-
-  <div class="full">
-  <h3>Embrio digestório (base para tudo acima)</h3>
-  <div class="tw"><table>
-    <tr><th>Intestino primitivo</th><th>Artéria</th><th>Vai até</th></tr>
-    <tr><td>Anterior</td><td>tronco celíaco</td><td>papila maior (inclui fígado, vesícula, pâncreas)</td></tr>
-    <tr><td>Médio</td><td>AMS</td><td>2/3 proximais do colo transverso (inclui ceco e apêndice)</td></tr>
-    <tr><td>Posterior</td><td>AMI</td><td>1/3 distal do transverso até a parte superior do canal anal</td></tr>
-  </table></div>
-  <ul>
-    <li>Epitélio e parênquima das glândulas vêm do <b>endoderma</b>; conjuntivo, músculo e peritônio, do mesoderma esplâncnico. Os plexos entéricos vêm da crista neural.</li>
-    <li><b>Estômago:</b> gira 90° no sentido horário (o vago esquerdo fica anterior) e depois no eixo anteroposterior. <b>Mesogástrio dorsal</b> → omento maior e ligamentos gastroesplênico e esplenorrenal. <b>Ventral</b> → omento menor e falciforme. A bolsa omental surge atrás do estômago.</li>
-    <li><b>Intestino médio:</b> herniação fisiológica na 6ª semana, gira 90° anti-horário em torno da AMS e volta na 10ª semana com mais 180° (total 270°).</li>
-    <li>Anomalias: onfalocele (com saco, associada a cardiopatia) × gastrosquise (sem saco, à direita) · divertículo de Meckel (ducto onfaloentérico) · má rotação e volvo · Hirschsprung (a crista neural não chega ao segmento distal; o segmento <b>estreito</b> é o doente).</li>
-  </ul>
-  <p><b>Vasos do estômago:</b> gástricas D e E na curvatura menor · gastro-omentais D e E na maior · gástricas curtas no fundo. A artéria apendicular é ramo da ileocólica (AMS).</p>
-  </div>
-</section>
-
-<!-- ================= PERITÔNIO ================= -->
-<section id="peritonio">
-  <div class="sh"><h2>Cavidade peritoneal e parede abdominal</h2><span class="prio p-mid">média</span></div>
-  <p class="eixo">O líquido livre e a coleção pancreática seguem os compartimentos do peritônio. A laparoscopia atravessa as camadas da parede.</p>
-  <ul>
-    <li><b>Retroperitoneal primário:</b> rins (e ureteres, suprarrenais, aorta, VCI). <b>Secundário:</b> pâncreas (exceto a cauda), duodeno II–IV, colos ascendente e descendente. <b>Intraperitoneal:</b> colo transverso e sigmoide (têm mesocolo).</li>
-    <li><b>Forame omental (de Winslow)</b> <span class="star">★</span>: anterior = <b>lig. hepatoduodenal</b> · posterior = VCI · superior = lobo caudado · inferior = 1ª porção do duodeno.</li>
-    <li><b>Recessos:</b> hepatorrenal (de Morison, o mais baixo em decúbito dorsal e a primeira janela do ultrassom FAST no trauma <span class="src">AP</span>) · subfrênicos · goteiras paracólicas · <b>escavação retouterina (de Douglas)</b>, a mais baixa em pé (culdocentese pelo fórnice posterior da vagina).</li>
-    <li><b>Dor:</b> o peritônio parietal tem inervação somática, por isso a dor é localizada. O visceral dá dor difusa ou referida.</li>
-    <li class="full"><b>No caso</b> <span class="src">MedLab</span>: o guia oficial fala em "coleção peripancreática" e "líquido livre", mas não diz em qual compartimento. Responda com as possibilidades: bolsa omental, espaço pararrenal anterior ou goteiras.</li>
-    <li><b>Parede anterolateral:</b> pele → fáscia de Camper (gordurosa) → fáscia de Scarpa (membranácea) → oblíquo externo → oblíquo interno → transverso → fáscia transversal → peritônio. No meio: reto do abdome na bainha do reto, linha alba e linha arqueada. Portais de VLP: cicatriz umbilical; cuidado com os vasos epigástricos inferiores.</li>
-    <li><b>Histologia:</b> mesotélio (pavimentoso simples) · omento com tecido adiposo unilocular.</li>
-  </ul>
-  <div class="box full"><span class="tag mono muted">Casos 1–2 de anatomia: canal inguinal</span> <span class="cg">CG</span>
-    <ul>
-      <li><b>Paredes:</b> anterior = aponeurose do oblíquo externo · posterior = fáscia transversal (+ foice inguinal medialmente) · teto = fibras arqueadas do oblíquo interno e do transverso · assoalho = ligamento inguinal.</li>
-      <li><b>Anel profundo:</b> na fáscia transversal, lateral aos vasos epigástricos inferiores. <b>Anel superficial:</b> na aponeurose do oblíquo externo, acima do tubérculo púbico.</li>
-      <li>Hérnia <b>indireta</b> entra pelo anel profundo, lateral aos epigástricos (processo vaginal pérvio). <b>Direta</b> passa medial aos epigástricos, pelo trígono inguinal (de Hesselbach). Conteúdo normal: funículo espermático no homem, lig. redondo do útero na mulher.</li>
+      <li><b>Asserção-razão</b> ("I PORQUE II"): leia I e II separadas, decida se cada uma é verdadeira, e só depois veja se II explica I. Em várias do gabarito as duas são verdadeiras mas II <b>não</b> justifica I (ex.: Q18).</li>
+      <li><b>"É correto apenas o que se afirma em"</b>: as afirmativas erradas costumam trocar um par (dorsal × ventral, AMS × AMI, basal × funcional, apical × basolateral).</li>
+      <li><b>Discursiva</b>: responda em três camadas, como a apostila faz: estrutura (onde e o que é) → mecanismo (por quê) → consequência clínica.</li>
     </ul></div>
 </section>
 
-<!-- ================= GENITAL ================= -->
-<section id="genital">
-  <div class="sh"><h2>Genital, períneo e linfa inguinal</h2><span class="prio p-mid">média</span></div>
-  <p class="eixo">O câncer de 2018 cobra a vulva, o períneo e o caminho da linfa até a virilha. Os casos de anatomia cobram a pelve masculina.</p>
-
-  <h3>Vulva, períneo e drenagem (do caso)</h3>
+<!-- ================= CABEÇA E PESCOÇO -->
+<section id="cp">
+  <div class="sh"><h2>Nervos IX, X e XII: faringe, palato e língua</h2><span class="prio p-mid">apostila cap. 1</span></div>
+  <p class="eixo">Os três correm juntos no espaço parafaríngeo, junto da bainha carótica. Pelo exame do palato, da faringe e da língua dá para dizer qual deles foi lesado.</p>
+  <div class="tw"><table>
+    <tr><th>Nervo</th><th>O que faz</th><th>Sinal de lesão</th></tr>
+    <tr><td>IX glossofaríngeo</td><td>Quase todo sensitivo: sensibilidade geral da orofaringe; sensibilidade geral e <b>gustação do 1/3 posterior da língua</b>; seio e corpo carotídeos. Um músculo só: <b>estilofaríngeo</b>. Parassimpático para a <b>parótida</b>.</td><td>Perda do ramo aferente do reflexo do vômito; perda de sensibilidade da orofaringe.</td></tr>
+    <tr><td>X vago</td><td>Músculos do palato mole (levantador do véu palatino, palatoglosso, palatofaríngeo, m. da úvula) pelo <b>plexo faríngeo</b>; constritores da faringe; laringe (laríngeos superior e recorrente).</td><td>O palato não sobe do lado lesado e a <b>úvula desvia para o lado sadio</b>. Disfagia e regurgitação nasal de líquidos. Rouquidão (recorrente).</td></tr>
+    <tr><td>XII hipoglosso</td><td>Todos os músculos intrínsecos e extrínsecos da língua, <b>exceto o palatoglosso</b> (vago).</td><td>Lesão do nervo ou do núcleo (neurônio motor inferior): <b>a língua protraída desvia para o lado lesado</b>, com atrofia e fasciculações.</td></tr>
+  </table></div>
   <ul>
-    <li><b>Vulva:</b> monte do púbis, lábios maiores e menores, clitóris, vestíbulo, óstios uretral e vaginal, <b>glândulas de Bartholin</b> (posterolaterais ao óstio vaginal), bulbos do vestíbulo. Glândulas de Skene ao lado do óstio uretral.</li>
-    <li><b>Períneo:</b> trígono urogenital (anterior) + trígono anal (posterior), membrana do períneo, espaços superficial e profundo. Espaço superficial: <b>bulboesponjoso, isquiocavernoso, transverso superficial</b>.</li>
-    <li class="full">Limites do períneo <span class="cg">CG</span>: sínfise púbica, ramos isquiopúbicos, túberes isquiáticos, ligamentos sacrotuberais e cóccix. Espaço profundo: esfíncter externo da uretra, transverso profundo (homem), glândulas bulbouretrais (homem).</li>
-    <li><b>Vasos e nervos:</b> a. pudenda interna (ramo da ilíaca interna) + aa. pudendas externas (ramos da femoral) <span class="src">GE</span>. <b>N. pudendo (S2–S4)</b> na parte posterior; na anterior, n. ilioinguinal e ramo genital do genitofemoral.</li>
-    <li><b>Linfa da vulva</b> <span class="star">★</span>: <b>inguinais superficiais</b> → profundos → ilíacos externos. A linfa <b>cruza a linha média</b>, por isso a linfadenectomia foi bilateral. O clitóris pode drenar direto para os inguinais profundos. O linfonodo inguinal profundo mais alto, no anel femoral, é o de <b>Cloquet</b> <span class="src">GE</span>.</li>
-    <li class="full"><b>Linfas diferentes:</b> a vulva e a pele do escroto drenam para os inguinais. O <b>ovário e o testículo</b> drenam para os <b>lombares</b> (para-aórticos), porque as gônadas nascem na parede posterior do abdome.</li>
-    <li><b>Trígono femoral:</b> ligamento inguinal (cima), sartório (lateral), adutor longo (medial). De lateral para medial: <b>nervo, artéria, veia, canal femoral</b> (linfonodos). A bainha femoral contém artéria, veia e canal femoral; o <b>nervo fica fora dela</b>. Hiato safeno: v. safena magna.</li>
-    <li class="full">A linfadenectomia pode causar <b>linfedema</b> de membros inferiores, um diagnóstico diferencial do edema atual, que é principalmente renal <span class="src">GE</span>.</li>
+    <li>Exceção do palato: o <b>tensor do véu palatino é inervado pelo V3</b> (mandibular). Ele sozinho não eleva o palato.</li>
+    <li><b>Reflexo do vômito:</b> aferente IX, eferente X.</li>
+    <li><b>Genioglosso:</b> cada um protrai a língua e a empurra para o lado oposto. Se um lado para, o outro empurra a língua para o lado fraco.</li>
+    <li><b>Lesão de neurônio motor superior</b> (ex.: AVC na cápsula interna direita): o núcleo do XII que comanda o genioglosso recebe fibras corticonucleares sobretudo do hemisfério <b>oposto</b>. A língua desvia para o lado <b>oposto à lesão cortical</b>, que é o mesmo lado da hemiparesia, e <b>sem atrofia</b>.</li>
+    <li class="full">Laríngeo superior, ramo externo: inerva o cricotireóideo; se lesado, perde-se a voz aguda <span class="src">GE</span>.</li>
+  </ul>
+  <div class="box emb"><span class="tag">Embriologia: o músculo leva o nervo do seu arco</span>
+    <ul><li>3º arco → estilofaríngeo → <b>IX</b>.</li><li>4º e 6º arcos → constritores, músculos do palato e da laringe → <b>X</b>.</li><li>Músculos da língua → <b>miótomos occipitais</b> → <b>XII</b> (por isso a língua não é inervada por nervo de arco).</li></ul></div>
+  <div class="box clin"><span class="tag">Clínica</span><p>Cirurgia do espaço parafaríngeo, endarterectomia carotídea e tumores do forame jugular (por onde passam IX, X e XI) lesam esses nervos juntos. Exemplo da apostila: paraganglioma do forame jugular esquerdo → palato não sobe à esquerda, úvula para a direita, disfagia, regurgitação nasal e rouquidão.</p></div>
+</section>
+
+<!-- ================= TUBO DIGESTÓRIO -->
+<section id="tubo">
+  <div class="sh"><h2>Tubo digestório</h2><span class="prio p-max">muito alto</span></div>
+  <p class="eixo">É sempre o mesmo tubo de quatro túnicas. Cada órgão troca o epitélio e acrescenta uma assinatura que serve para reconhecê-lo.</p>
+
+  <h3>Plano geral da parede</h3>
+  <div class="tw"><table>
+    <tr><th>Túnica</th><th>Componentes</th><th>Detalhe</th></tr>
+    <tr><td>Mucosa</td><td>Epitélio + lâmina própria (conjuntivo frouxo) + <b>muscular da mucosa</b></td><td>A muscular da mucosa separa mucosa de submucosa.</td></tr>
+    <tr><td>Submucosa</td><td>Conjuntivo denso, vasos, <b>plexo submucoso (Meissner)</b></td><td>Tem glândulas em só dois lugares: <b>esôfago</b> (esofágicas) e <b>duodeno</b> (Brunner).</td></tr>
+    <tr><td>Muscular externa</td><td>Circular interna + longitudinal externa, com o <b>plexo mioentérico (Auerbach)</b> entre elas</td><td>O estômago tem uma terceira camada, a oblíqua interna. O colo concentra a longitudinal nas tênias.</td></tr>
+    <tr><td>Serosa ou adventícia</td><td>Serosa = mesotélio (pavimentoso simples) + conjuntivo · adventícia = só conjuntivo</td><td>Serosa onde o órgão é peritonizado; adventícia onde ele está aderido (esôfago torácico, face hepática da vesícula, órgãos retroperitoneais).</td></tr>
+  </table></div>
+  <p>Origem: epitélio e glândulas vêm do <b>endoderma</b>; conjuntivo, músculo e peritônio vêm do <b>mesoderma esplâncnico</b>; os plexos entéricos vêm da <b>crista neural</b>. A boca (estomodeu) e o canal anal abaixo da linha pectínea (proctodeu) são <b>ectoderma</b>.</p>
+
+  <h3>Boca: língua e glândulas salivares</h3>
+  <div class="tw"><table>
+    <tr><th>Estrutura</th><th>Como é</th><th>Função / detalhe</th></tr>
+    <tr><td>Papila filiforme</td><td>Cônica, <b>queratinizada</b>, sem botão gustativo</td><td>Atrito mecânico (a mais numerosa)</td></tr>
+    <tr><td>Papila fungiforme</td><td>Topo arredondado, com botões gustativos no topo</td><td>Gustação; <b>sem</b> glândulas de von Ebner</td></tr>
+    <tr><td>Papila circunvalada</td><td>Grande, cercada por um <b>sulco</b>; botões nas paredes laterais</td><td><b>Glândulas serosas de von Ebner</b> drenam no sulco (lipase lingual, limpam os botões)</td></tr>
+    <tr><td>Músculo da língua</td><td>Esquelético em três planos</td><td>Mobilidade</td></tr>
+    <tr><td>Parótida</td><td><b>Serosa pura</b>, ductos estriados, adipócitos</td><td>Amilase salivar. Parassimpático pelo IX</td></tr>
+    <tr><td>Submandibular</td><td>Mista, <b>predominantemente serosa</b>; ácinos mucosos com <b>semiluas serosas</b>; mioepiteliais</td><td>Ductos estriados longos</td></tr>
+    <tr><td>Sublingual</td><td>Mista, <b>predominantemente mucosa</b> (ácinos claros)</td><td>Saliva viscosa</td></tr>
+  </table></div>
+  <p class="full">Ductos salivares: ácino → intercalar → <b>estriado</b> (pregas basais com mitocôndrias, modifica a saliva) → excretor. <b>Ducto estriado só existe na salivar</b>: é o que a separa do pâncreas.</p>
+
+  <h3>Esôfago</h3>
+  <ul>
+    <li>Epitélio <b>estratificado pavimentoso não queratinizado</b> (proteção contra atrito; não absorve).</li>
+    <li>Glândulas esofágicas (mucosas) na submucosa, que lubrificam o bolo.</li>
+    <li>Muscular externa: <b>1/3 superior esquelético, 1/3 médio misto, 1/3 inferior liso</b>.</li>
+    <li>Adventícia na porção torácica; serosa no curto trecho abdominal.</li>
+    <li>Junção esofagogástrica: a passagem para o epitélio colunar simples do estômago é <b>abrupta</b>.</li>
   </ul>
 
-  <h3>Lâminas ligadas ao caso</h3>
+  <h3>Estômago</h3>
+  <div class="cols">
+    <div><h4>Anatomia</h4><ul>
+      <li>Cárdia, fundo, corpo e parte pilórica (antro + canal). Curvatura menor à direita, maior à esquerda.</li>
+      <li><b>Irrigação (tronco celíaco):</b> gástricas direita e esquerda na curvatura menor; gastro-omentais direita e esquerda na maior; gástricas curtas no fundo.</li>
+      <li><b>Leito do estômago</b> (atrás da bolsa omental): pâncreas, baço, rim e suprarrenal esquerdos, colo transverso, diafragma.</li></ul></div>
+    <div><h4>Histologia</h4><ul>
+      <li>Colunar simples <b>mucossecretor, sem caliciformes</b>. Caliciforme no estômago = <b>metaplasia intestinal</b>.</li>
+      <li>Fossetas (fovéolas) levam às glândulas. Corpo e fundo: fossetas rasas e glândulas longas. Piloro: fossetas profundas e glândulas curtas e mucosas, com <b>células G</b> (gastrina).</li>
+      <li>Muscular em 3 camadas (oblíqua interna, circular média, longitudinal externa).</li></ul></div>
+  </div>
   <div class="tw"><table>
-    <tr><th>Lâmina</th><th>Reconhecer</th><th>Detalhe de prova</th></tr>
-    <tr><td>Lábio maior</td><td>Pele fina: estratificado pavimentoso <b>queratinizado</b>, folículos pilosos, glândulas sebáceas e sudoríparas</td><td>Vestíbulo e face interna do lábio menor são pouco ou não queratinizados</td></tr>
-    <tr><td>Lábio menor <span class="src">GE</span></td><td>Pouco queratinizado, glândulas sebáceas <b>sem pelos</b>, conjuntivo muito vascular, <b>sem gordura</b></td><td>Lábio maior (tem pelo e gordura)</td></tr>
-    <tr><td>Epiderme (origem do CEC)</td><td>basal → espinhosa → granulosa → córnea</td><td>O CEC nasce dos <b>queratinócitos</b>: ninhos com pérolas córneas e pontes intercelulares; espalha-se primeiro pela linfa</td></tr>
-    <tr><td>Vagina</td><td>Estratificado pavimentoso <b>não queratinizado</b>, células claras (glicogênio)</td><td><b>Sem glândulas</b> (diferente do esôfago)</td></tr>
-    <tr><td>Linfonodo</td><td>Cápsula → seio subcapsular → córtex (folículos B, centros germinativos) → paracórtex (T, vênulas de endotélio alto) → medula</td><td><b>Cordão medular</b> = células (plasmócitos). <b>Seio medular</b> = espaço por onde passa a linfa.</td></tr>
-    <tr><td>Vaso linfático</td><td>Endotélio fino, válvulas</td><td>Luz <b>sem hemácias</b></td></tr>
+    <tr><th>Célula da glândula fúndica</th><th>Aspecto</th><th>Produto</th></tr>
+    <tr><td>Parietal (oxíntica)</td><td>Grande, <b>eosinofílica</b> (muitas mitocôndrias), núcleo central; predomina no colo e na metade superior</td><td><b>HCl + fator intrínseco</b></td></tr>
+    <tr><td>Principal (zimogênica)</td><td><b>Basófila</b> (RER), na <b>base</b> da glândula</td><td>Pepsinogênio + lipase gástrica</td></tr>
+    <tr><td>Mucosa do colo e superficial</td><td>Clara</td><td>Muco + bicarbonato</td></tr>
+    <tr><td>Enteroendócrina</td><td>Na base, grânulos basais</td><td>Gastrina (G), somatostatina, histamina (ECL)</td></tr>
   </table></div>
+  <p><b>Célula parietal na ME:</b> canalículos intracelulares cheios de microvilosidades, sistema tubulovesicular (onde a bomba fica em repouso) e muitas mitocôndrias. A <b>H⁺/K⁺-ATPase</b> é estimulada por <b>acetilcolina (vago), gastrina e histamina (H2)</b>; o omeprazol a bloqueia. O HCl desnatura proteínas, mata bactérias e converte pepsinogênio em pepsina (que ativa mais pepsinogênio). A mucosa se protege com muco rico em bicarbonato, junções de oclusão e prostaglandinas.</p>
+  <div class="box clin"><span class="tag">Clínica do estômago</span><ul>
+    <li><b>Gastrite autoimune:</b> destrói parietais → sem fator intrínseco → <b>anemia perniciosa</b> (B12).</li>
+    <li><b>Estenose hipertrófica do piloro:</b> hipertrofia da camada circular → vômitos em jato não biliosos no lactente.</li>
+    <li><b>Zollinger-Ellison:</b> gastrinoma → ácido em excesso → úlceras + esteatorreia (o ácido inativa a lipase e precipita sais biliares).</li></ul></div>
 
-  <h3>Embriologia: genitália</h3>
+  <h3>Intestino delgado e grosso</h3>
   <div class="tw"><table>
-    <tr><th>Estrutura indiferenciada</th><th>Mulher</th><th>Homem</th></tr>
-    <tr><td>Tubérculo genital</td><td>clitóris</td><td>glande e corpo do pênis</td></tr>
-    <tr><td>Pregas urogenitais</td><td><b>lábios menores</b></td><td>uretra esponjosa (falha de fechamento = hipospádia)</td></tr>
-    <tr><td>Saliências labioescrotais <span class="star">★</span></td><td><b>lábios maiores</b></td><td>escroto</td></tr>
-    <tr><td>Seio urogenital</td><td>vestíbulo, glândulas de Bartholin</td><td>próstata (+ mesênquima), bulbouretrais, uretra</td></tr>
-    <tr><td>Ductos paramesonéfricos (de Müller)</td><td>tubas, útero, parte superior da vagina</td><td>regridem (hormônio antimülleriano das células de Sertoli)</td></tr>
-    <tr><td>Ductos mesonéfricos (de Wolff)</td><td>regridem</td><td>epidídimo, ducto deferente, vesícula seminal (evaginação), ducto ejaculatório</td></tr>
-    <tr><td>Gônada indiferenciada</td><td>ovário</td><td>testículo (SRY → Sertoli; Leydig → testosterona; DHT → genitália externa e próstata)</td></tr>
+    <tr><th>Segmento</th><th>Assinatura na lâmina</th><th>Anatomia</th></tr>
+    <tr><td>Duodeno</td><td>Vilosidades + <b>glândulas de Brunner na submucosa</b> (muco alcalino)</td><td>"C" em volta da cabeça do pâncreas; 4 porções; papila maior na 2ª</td></tr>
+    <tr><td>Jejuno</td><td>Vilosidades longas, pregas circulares altas, <b>sem Brunner e sem Peyer</b></td><td>Preso pelo mesentério <span class="cg">CG</span> parede mais grossa, vasos retos longos, poucas arcadas</td></tr>
+    <tr><td>Íleo</td><td><b>Placas de Peyer</b>, mais caliciformes</td><td>Termina na valva ileocecal <span class="cg">CG</span> mais arcadas e vasos retos curtos</td></tr>
+    <tr><td>Colo</td><td><b>Sem vilosidades</b>, criptas retas e paralelas cheias de caliciformes; colonócitos absorvem água</td><td>Tênias, haustros, apêndices omentais. Ascendente e descendente secundariamente retroperitoneais; transverso e sigmoide intraperitoneais</td></tr>
+    <tr><td>Apêndice</td><td>Muito tecido linfoide na parede</td><td>Base onde convergem as 3 tênias; a. apendicular (da ileocólica)</td></tr>
   </table></div>
-  <p class="full">Falhas de fusão dos ductos de Müller: útero didelfo (não fundiu), bicorno (fusão incompleta), septado (septo não reabsorvido). <b>Vagina</b> <span class="src">GE</span>: o terço superior vem dos ductos de Müller e o inferior vem do seio urogenital (bulbos sinovaginais).</p>
-  <div class="tw full"><table>
-    <tr><th>Lâmina genital <span class="src">MedLab</span></th><th>Como reconhecer</th></tr>
-    <tr><td>Testículo × ovário</td><td>Testículo: muitos cortes de túbulos seminíferos em lóbulos. Ovário: córtex com folículos de tamanhos variados, alguns com ovócito e antro.</td></tr>
-    <tr><td>Epidídimo</td><td>Epitélio pseudoestratificado com <b>estereocílios</b></td></tr>
-    <tr><td>Ducto deferente</td><td>Luz pequena e <b>parede muscular muito espessa</b></td></tr>
-    <tr><td>Vesícula seminal</td><td>Mucosa <b>muito pregueada</b> (rendilhada)</td></tr>
-    <tr><td>Próstata</td><td>Glândulas em estroma fibromuscular, com <b>corpos amiláceos</b> (concreções) na luz</td></tr>
-  </table></div>
+  <p>Amplificação da superfície: pregas circulares → vilosidades → microvilosidades. Nas criptas (de Lieberkühn): enterócitos, caliciformes, enteroendócrinas e, no fundo, <b>células de Paneth</b>. Lipídios absorvidos saem como quilomícrons pela linfa; os solúveis em água vão ao sangue portal.</p>
 
-  <div class="full">
-  <h3>Pelve masculina (casos 4–13 de anatomia)</h3> <span class="cg">CG</span>
-  <ul>
-    <li><b>Uretra masculina:</b> intramural → prostática → <b>membranosa</b> (a mais estreita, atravessa o espaço profundo, lesada no trauma perineal) → esponjosa.</li>
-    <li><b>Esfíncter interno:</b> liso, no colo vesical, simpático, involuntário (evita a ejaculação retrógrada). <b>Externo:</b> esquelético, em volta da uretra membranosa, n. pudendo (S2–S4), voluntário.</li>
-    <li><b>Pênis:</b> raiz = 2 ramos (cobertos pelo isquiocavernoso) + bulbo (coberto pelo bulboesponjoso). Corpo = 2 corpos cavernosos + corpo esponjoso com a uretra. Glande = expansão do corpo esponjoso.</li>
-    <li><b>Vasos do pênis:</b> a. profunda (cavernosa) com as helicinas → <b>ereção</b>; a. dorsal → nutrição e glande. Veias dorsal profunda e superficial.</li>
-    <li><b>Nervos do pênis:</b> n. dorsal do pênis (pudendo) dá a sensibilidade, rica na glande. Nervos cavernosos (parassimpático S2–S4) dão a ereção e passam na face posterolateral da próstata, por isso a prostatectomia pode lesá-los. Ejaculação é simpática.</li>
-    <li><b>Escroto, camada e origem:</b> pele · dartos · fáscia espermática externa (oblíquo externo) · cremaster e fáscia cremastérica (oblíquo interno) · fáscia espermática interna (fáscia transversal) · túnica vaginal (peritônio, processo vaginal). O septo escrotal é o dartos dividindo os dois lados.</li>
-    <li><b>Testículo:</b> a. testicular (aorta, L2). Plexo pampiniforme: veia testicular direita → VCI; esquerda → <b>veia renal esquerda</b>, em ângulo reto (varicocele mais à esquerda). Linfa do testículo → <b>lombares/para-aórticos</b>; linfa do escroto → inguinais.</li>
-    <li><b>Próstata:</b> base na bexiga, ápice no esfíncter externo, anterior a sínfise (espaço retropúbico), posterior o reto (toque retal). Zona periférica = carcinoma; zona de transição = hiperplasia benigna.</li>
-    <li><b>Ducto deferente:</b> cauda do epidídimo → funículo → canal inguinal → anel profundo → parede pélvica → passa <b>acima do ureter</b> → ampola → com a vesícula seminal forma o ducto ejaculatório → uretra prostática (colículo seminal). <b>Bulbouretral (de Cowper):</b> no espaço profundo, drena na uretra esponjosa.</li>
-  </ul>
-  <h3>Reto e canal anal (casos 3 e 9)</h3> <span class="cg">CG</span>
+  <h3>Irrigação e drenagem</h3>
+  <div class="tw"><table>
+    <tr><th>Artéria</th><th>Ramos principais</th><th>Território</th></tr>
+    <tr><td>Tronco celíaco</td><td>Gástrica esquerda · esplênica · hepática comum (→ gastroduodenal + hepática própria)</td><td>Intestino anterior: esôfago abdominal até a papila maior, fígado, vesícula, pâncreas (parte), baço</td></tr>
+    <tr><td>AMS</td><td>Pancreaticoduodenal inferior · jejunais e ileais · <b>ileocólica</b> (→ apendicular) · cólica direita · cólica média</td><td>Intestino médio: da papila até os 2/3 proximais do transverso</td></tr>
+    <tr><td>AMI</td><td>Cólica esquerda · sigmóideas · <b>retal superior</b></td><td>Intestino posterior: 1/3 distal do transverso até a parte superior do canal anal</td></tr>
+  </table></div>
+  <p>Embolia da AMS <b>poupa</b> o descendente e o sigmoide (território da AMI). O sangue venoso de todo o tubo abdominal vai à <b>veia porta</b>.</p>
+
+  <h3>Reto e canal anal</h3>
   <div class="tw"><table>
     <tr><th></th><th>Acima da linha pectínea</th><th>Abaixo da linha pectínea</th></tr>
-    <tr><td>Origem</td><td>endoderma (intestino posterior)</td><td>ectoderma (proctodeu)</td></tr>
-    <tr><td>Nervo</td><td>visceral, <b>indolor</b></td><td>somático (n. retal inferior, do pudendo), <b>doloroso</b></td></tr>
-    <tr><td>Artéria</td><td>retal superior (AMI)</td><td>retal inferior (pudenda interna)</td></tr>
-    <tr><td>Veia</td><td>retal superior → <b>porta</b></td><td>retais média e inferior → <b>cava</b> (anastomose portocava)</td></tr>
-    <tr><td>Linfa</td><td>mesentéricos inferiores e ilíacos internos</td><td>inguinais superficiais</td></tr>
-    <tr><td>Hemorroida</td><td>interna: a ligadura elástica é possível</td><td>externa: dói, a ligadura é contraindicada</td></tr>
+    <tr><td>Origem</td><td>Endoderma (intestino posterior)</td><td>Ectoderma (proctodeu)</td></tr>
+    <tr><td>Nervo</td><td>Visceral (autonômico): <b>indolor</b></td><td>Somático (n. retal inferior, do pudendo): <b>doloroso</b></td></tr>
+    <tr><td>Artéria</td><td>Retal superior (AMI)</td><td>Retal inferior (pudenda interna)</td></tr>
+    <tr><td>Veia</td><td>Retal superior → <b>porta</b></td><td>Retais média e inferior → <b>cava</b></td></tr>
+    <tr><td>Linfa</td><td>Mesentéricos inferiores / ilíacos internos</td><td>Inguinais superficiais</td></tr>
+    <tr><td>Hemorroida</td><td>Interna: indolor, a ligadura elástica é possível</td><td>Externa: dolorosa, <b>ligadura contraindicada</b></td></tr>
   </table></div>
-  <p>Esfíncter interno = espessamento da camada circular lisa (involuntário). Esfíncter externo = esquelético, em 3 partes: subcutânea, superficial e profunda. Linha anorretal (alça puborretal) → linha pectínea → linha anocutânea (de Hilton, "linha alba").</p>
-  <h3>Útero (apostila cap. 5)</h3>
-  <p>Fundo, corpo, istmo e colo, em anteversão e anteflexão. Anterior: bexiga (escavação vesicouterina). Posterior: reto (Douglas). Lateral: ligamento largo, tuba, a. uterina e ureter. Sustentação: diafragma da pelve + ligamentos cardinais e uterossacros. Endométrio: a camada <b>funcional</b> descama (artérias espiraladas); a <b>basal</b> regenera. Colo: endocérvice colunar mucossecretora, ectocérvice estratificada, com a zona de transformação entre elas.</p>
-  </div>
+  <ul class="full">
+    <li>Esfíncter anal interno = espessamento da camada circular lisa (involuntário). Externo = esquelético, em 3 partes (subcutânea, superficial, profunda), n. pudendo.</li>
+    <li>Linhas: anorretal (alça puborretal) → pectínea (válvulas anais) → anocutânea (de Hilton, "linha branca").</li>
+    <li>Relações do reto <span class="cg">CG</span>: no homem, anterior a bexiga, vesículas seminais, ampolas dos deferentes e próstata; na mulher, útero e vagina (escavação retouterina). Posterior: sacro e cóccix.</li>
+  </ul>
+
+  <h3>Hormônios do tubo</h3>
+  <div class="tw full"><table>
+    <tr><th>Hormônio</th><th>Célula e local</th><th>Estímulo</th><th>Ação</th></tr>
+    <tr><td>Gastrina</td><td>G, antro</td><td>Proteína, distensão, vago</td><td>↑ HCl (direto e via histamina)</td></tr>
+    <tr><td>CCK</td><td>I, duodeno e jejuno</td><td>Gordura e aminoácidos</td><td>Enzimas pancreáticas, <b>contrai a vesícula</b>, relaxa o Oddi</td></tr>
+    <tr><td>Secretina</td><td>S, duodeno</td><td>Ácido (pH &lt; 4,5)</td><td><b>Bicarbonato</b> pancreático e biliar (via CFTR)</td></tr>
+    <tr><td>GIP e GLP-1</td><td>K e L</td><td>Glicose oral</td><td>Incretinas: ↑ insulina</td></tr>
+    <tr><td>Somatostatina</td><td>D</td><td>Ácido</td><td>Inibe quase tudo</td></tr>
+  </table></div>
 </section>
 
-<!-- ================= ENDÓCRINO ================= -->
-<section id="endocrino">
-  <div class="sh"><h2>Endócrino</h2><span class="prio p-low">baixa</span></div>
-  <p class="eixo">Endócrino entra no caso por dois pontos: a paratireoide responde ao Ca/P da DRC, e a suprarrenal fica em cima do rim.</p>
+<!-- ================= EMBRIO DIGESTÓRIA -->
+<section id="embdig">
+  <div class="sh"><h2>Embriologia do sistema digestório</h2><span class="prio p-max">muito alto</span></div>
+  <p class="eixo">O dobramento do embrião cria um tubo, dividido em três partes, cada uma com sua artéria. Essa divisão explica a irrigação, a linfa e a dor referida do adulto.</p>
   <div class="tw"><table>
-    <tr><th>Lâmina</th><th>Como reconhecer</th><th>Não confundir</th></tr>
-    <tr><td>Adeno-hipófise</td><td>Cordões celulares e capilares. Acidófilas (GH, PRL) · basófilas (TSH, FSH, LH, ACTH) · cromófobas</td><td>Neuro-hipófise</td></tr>
-    <tr><td>Neuro-hipófise</td><td>Fibrilar e pálida, <b>sem corpos de neurônios</b>: axônios amielínicos (vindos dos núcleos supraóptico e paraventricular), pituícitos (glia), <b>corpos de Herring</b> (ADH e ocitocina armazenados)</td><td>Tecido nervoso comum</td></tr>
-    <tr><td>Pineal <span class="cg">CG</span></td><td>Pinealócitos em cordões + concreções calcificadas (areia cerebral)</td><td>—</td></tr>
-    <tr><td>Tireoide</td><td><b>Folículos</b> com coloide, epitélio simples: achatado em repouso, colunar quando estimulado. <b>Células C</b> (parafoliculares, claras) → calcitonina</td><td>Paratireoide</td></tr>
-    <tr><td>Paratireoide</td><td><b>Cordões sem folículos</b>. Células principais (pequenas, PTH) + oxífilas (grandes, acidófilas, ricas em mitocôndrias) + adipócitos</td><td>Tireoide</td></tr>
-    <tr><td>Suprarrenal</td><td>Cápsula → <b>glomerulosa</b> (arcos, aldosterona) → <b>fasciculada</b> (colunas de células claras com lipídios, cortisol) → <b>reticular</b> (rede escura, andrógenos) → <b>medula</b> (células cromafins, catecolaminas, veia central)</td><td>"Sal, açúcar, sexo", de fora para dentro</td></tr>
+    <tr><th>Parte</th><th>Artéria</th><th>Derivados</th></tr>
+    <tr><td>Intestino anterior</td><td>Tronco celíaco</td><td>Faringe, esôfago, estômago, duodeno até a papila, fígado, vias biliares, pâncreas</td></tr>
+    <tr><td>Intestino médio</td><td>AMS</td><td>Duodeno distal à papila, jejuno, íleo, ceco, apêndice, ascendente, 2/3 do transverso</td></tr>
+    <tr><td>Intestino posterior</td><td>AMI</td><td>1/3 distal do transverso, descendente, sigmoide, reto, parte superior do canal anal; epitélio da bexiga e da uretra (via cloaca)</td></tr>
   </table></div>
-  <p class="full">Na hipófise, a pars intermedia pode mostrar <b>cistos de Rathke</b> <span class="src">GE</span>. A glomerulosa responde à <b>angiotensina II e ao K⁺</b> (não ao ACTH). Isso liga a suprarrenal ao K 5,4 da paciente e ao SRAA.</p>
-  <details class="full"><summary><span class="q-type">GE</span>Questões de fixação de endócrino (com resposta)</summary><div><ol>
-    <li>Adenoma suprasselar com perda dos campos temporais → compressão do <b>quiasma óptico</b> (as fibras nasais cruzam ali).</li>
-    <li>Controle da prolactina → <b>inibição tônica pela dopamina</b>. Cortar a haste aumenta a PRL; os lactotrofos são acidófilos.</li>
-    <li>Rouquidão após tireoidectomia → <b>n. laríngeo recorrente</b>, que corre junto da a. tireoidiana inferior.</li>
-    <li>Organificação e acoplamento do iodo → <b>tireoperoxidase (TPO)</b>.</li>
-    <li>Paratireoide inferior no mediastino → vem da <b>3ª bolsa</b> e migra com o timo.</li>
-    <li>HAS + K baixo + renina suprimida → zona <b>glomerulosa</b> (hiperaldosteronismo primário, de Conn).</li>
-    <li>Gatilho da exocitose de insulina → <b>entrada de Ca²⁺</b> por canais dependentes de voltagem. O GE cita GLUT2; o MedLab aponta que GLUT2 vale para roedores e GLUT1 para humanos.</li>
-    <li>Varicocele à esquerda → a v. testicular E drena na v. renal E em ângulo reto.</li>
-  </ol></div></details>
+  <h3>Estômago e mesentérios</h3>
+  <ul>
+    <li>Dilatação fusiforme do intestino anterior na <b>4ª semana</b>.</li>
+    <li>1ª rotação: <b>90° horária no eixo longitudinal</b>. A parede esquerda fica anterior (por isso o <b>vago esquerdo é anterior</b>) e a direita fica posterior.</li>
+    <li>2ª rotação: no eixo anteroposterior; o piloro sobe para a direita.</li>
+    <li><b>Mesogástrio dorsal</b> → omento maior, ligamentos gastroesplênico e esplenorrenal. <b>Mesogástrio ventral</b> → omento menor e ligamento falciforme. O espaço atrás do estômago vira a <b>bolsa omental</b>.</li>
+    <li>Mesentérios que se fundem à parede posterior deixam o órgão <b>secundariamente retroperitoneal</b> (duodeno, pâncreas, ascendente, descendente).</li>
+  </ul>
+  <h3>Intestino médio: a rotação de 270°</h3>
+  <pre class="dg">
+ 6ª semana   alça em "U" presa à AMS ──► falta espaço ──► entra no cordão (herniação fisiológica)
+             gira 90° ANTI-HORÁRIO em torno da AMS
+ 10ª semana  volta ao abdome e gira mais 180° ──► total 270° anti-horário
+ depois      ceco desce para a fossa ilíaca D; mesocolos ascendente e descendente fundem à parede</pre>
+  <h3>Intestino posterior e cloaca</h3>
+  <p>O <b>septo urorretal</b> divide a cloaca em <b>seio urogenital</b> (anterior: bexiga e uretra) e <b>canal anorretal</b> (posterior). A membrana cloacal se divide em membrana urogenital e membrana anal.</p>
+  <h3>Anomalias</h3>
   <div class="tw"><table>
-    <tr><th>Embrião</th><th>Glândula</th></tr>
-    <tr><td>Bolsa de Rathke (ectoderma oral, teto do estomodeu)</td><td>adeno-hipófise (restos dela → craniofaringioma)</td></tr>
-    <tr><td>Infundíbulo (neuroectoderma do diencéfalo)</td><td>neuro-hipófise</td></tr>
-    <tr><td>Espessamento endodérmico no <b>assoalho da faringe</b> (forame cego), que desce pelo ducto tireoglosso até a 7ª semana</td><td>tireoide, a 1ª endócrina a se formar (~24º dia). Restos: lobo piramidal, cisto do ducto tireoglosso</td></tr>
-    <tr><td>Corpo ultimobranquial (4ª bolsa)</td><td>células C (classicamente atribuídas à crista neural)</td></tr>
-    <tr><td><b>3ª bolsa</b> faríngea</td><td>paratireoides <b>inferiores</b> (+ timo)</td></tr>
-    <tr><td><b>4ª bolsa</b> faríngea</td><td>paratireoides <b>superiores</b></td></tr>
-    <tr><td>Mesoderma (epitélio celômico) / crista neural</td><td>córtex / medula da suprarrenal (6ª semana)</td></tr>
+    <tr><th>Anomalia</th><th>Mecanismo</th><th>Como se apresenta</th></tr>
+    <tr><td>Onfalocele</td><td>As alças herniadas <b>não voltam</b></td><td>Vísceras no anel umbilical, <b>cobertas por âmnio e peritônio</b>, cordão inserido no saco; associa a cardiopatias e cromossomopatias</td></tr>
+    <tr><td>Gastrosquise <span class="cg">CG</span></td><td>Defeito da parede (prega lateral)</td><td>À direita do umbigo, <b>sem saco</b>, alças livres no líquido amniótico</td></tr>
+    <tr><td>Divertículo de Meckel</td><td>Resto do <b>ducto onfaloentérico</b></td><td>Borda antimesentérica do íleo; com mucosa gástrica ectópica → sangramento indolor na criança</td></tr>
+    <tr><td>Má rotação e volvo</td><td>Rotação incompleta</td><td>Vômitos <b>biliosos</b> no recém-nascido</td></tr>
+    <tr><td>Hirschsprung</td><td>A crista neural <b>não chega</b> ao segmento distal (migra craniocaudal)</td><td>Sem mecônio em 48 h. O segmento <b>estreito</b> é o doente (sem células ganglionares nos plexos); acima dele, dilatação</td></tr>
+    <tr><td>Estenose hipertrófica do piloro</td><td>Hipertrofia da circular</td><td>Vômito em jato não bilioso</td></tr>
+    <tr><td>Úraco pérvio</td><td>Alantoide não oblitera</td><td>Urina pelo umbigo (normal: ligamento umbilical mediano)</td></tr>
   </table></div>
-  <p class="full"><b>Topografia</b> <span class="cg">CG</span>: hipófise na sela turca, abaixo do quiasma óptico. Tireoide anterior à traqueia, com o istmo no 2º–4º anel. Paratireoides na face posterior dos lobos. Suprarrenais sobre o polo superior do rim, retroperitoneais; a veia suprarrenal esquerda drena na renal esquerda.</p>
+  <p class="full">Remanescentes: veia umbilical → ligamento redondo do fígado · ducto venoso → ligamento venoso · artérias umbilicais → ligamentos umbilicais mediais · úraco → ligamento umbilical mediano.</p>
 </section>
 
-<!-- ================= INTEGRAÇÃO ================= -->
-<section id="integra">
-  <div class="sh"><h2>Integração da DRC</h2><span class="prio p-mid">média</span></div>
-  <p>O roteiro da prática puxa estas lâminas da N1 para explicar os achados atuais. Saiba dizer o que identificar e a ligação com o rim.</p>
+<!-- ================= FÍGADO -->
+<section id="figado">
+  <div class="sh"><h2>Fígado, vesícula e vias biliares</h2><span class="prio p-max">muito alto</span></div>
+  <p class="eixo">O sangue vai do espaço porta à veia central, e a bile faz o caminho contrário. O trígono de Calot e o leito da vesícula são onde as duas vias se encontram na cirurgia.</p>
+  <h3>Anatomia</h3>
+  <ul>
+    <li>Hipocôndrio direito e epigástrio; 1,2 a 1,5 kg; envolto pela <b>cápsula de Glisson</b>.</li>
+    <li><b>Face visceral em "H"</b> <span class="src">AP</span>: perna direita = fossa da vesícula + sulco da VCI; perna esquerda = fissura do lig. redondo + fissura do lig. venoso; barra = <b>porta do fígado</b>. Lobo <b>quadrado</b> entre a vesícula e o lig. redondo; lobo <b>caudado</b> entre a VCI e o lig. venoso.</li>
+    <li><b>Couinaud</b>: 8 segmentos, cada um com pedículo glissoniano próprio (ramo portal, arterial e biliar), o que permite ressecar um segmento. I = caudado (drena direto na VCI) · II–III lateral esquerdo · IV (IVb = quadrado) · V e VIII anterior direito · VI e VII posterior direito. A <b>linha de Cantlie</b> (fossa da vesícula → VCI) tem a veia hepática média e não coincide com o falciforme.</li>
+    <li><b>Ligamentos:</b> falciforme (com o lig. redondo = veia umbilical na borda), venoso (ducto venoso), coronários (delimitam a área nua), triangulares, omento menor (hepatogástrico + <b>hepatoduodenal</b>).</li>
+    <li><b>Ligamento hepatoduodenal:</b> veia porta <b>posterior</b>, artéria hepática própria anterior-esquerda, colédoco anterior-direita. Atrás dele, o forame omental. A <b>manobra de Pringle</b> o comprime e para a entrada de sangue; se o sangramento continua, vem das veias hepáticas ou da VCI retro-hepática.</li>
+    <li><b>Irrigação dupla:</b> veia porta (~75% do fluxo) + artéria hepática própria (~25% do fluxo, ~50% do O₂). Drenagem pelas 3 veias hepáticas para a VCI.</li>
+    <li><b>Vesícula:</b> fundo, corpo, colo, infundíbulo (bolsa de Hartmann). Fundo no ponto cístico: <b>linha hemiclavicular D (ou borda lateral do reto) × rebordo costal, 9ª cartilagem</b>. Veias císticas vão direto ao fígado.</li>
+    <li><b>Vias biliares:</b> hepáticos D e E → hepático comum + cístico (pregas espirais de Heister) → colédoco (supraduodenal, retroduodenal, pancreática, intraduodenal; ~7–8 cm) → ampola hepatopancreática (Vater) com o ducto pancreático → papila maior (2ª porção), controlada pelo <b>esfíncter de Oddi</b>.</li>
+    <li><b>Trígono cistohepático (de Calot)</b> <span class="star">★</span>: ducto cístico + ducto hepático comum + face inferior do fígado. Contém a <b>artéria cística</b> (em geral da hepática direita) e o linfonodo cístico. Na descrição original de Calot, o terceiro limite era a própria a. cística.</li>
+    <li>Dor biliar: plexo celíaco (epigástrio) + n. frênico direito (ombro e escápula D).</li>
+  </ul>
+  <h3>Histologia</h3>
   <div class="tw"><table>
-    <tr><th>Achado</th><th>Estrutura para estudar</th><th>Ligação com o rim</th></tr>
-    <tr><td>PA 160×95</td><td>Artéria elástica × muscular × arteríola (íntima, média, adventícia)</td><td>Retenção de Na⁺/água + SRAA</td></tr>
-    <tr><td>Edema com cacifo</td><td>Capilar contínuo, fenestrado e sinusoide; vaso linfático</td><td>Hipervolemia + proteinúria + linfadenectomia</td></tr>
-    <tr><td>Hb 9,2, palidez</td><td>Medula óssea vermelha, linhagem eritroide, esfregaço</td><td>Menos EPO</td></tr>
-    <tr><td>Ca 8,1 · P 5,2</td><td>Osso (osteoblasto, osteócito, osteoclasto) + paratireoide</td><td>Menos calcitriol + fosfato retido → hiperparatireoidismo secundário (osteodistrofia renal)</td></tr>
-    <tr><td>Fraqueza, pele seca</td><td>Músculo estriado esquelético; epiderme e glândulas da pele</td><td>Uremia, acidose, anemia, desuso</td></tr>
+    <tr><th>Unidade</th><th>Forma e centro</th><th>Para que serve</th></tr>
+    <tr><td>Lóbulo clássico</td><td>Hexágono com <b>veia central</b>; espaços porta nos vértices</td><td>Fluxo de sangue</td></tr>
+    <tr><td>Lóbulo portal</td><td>Triângulo centrado no <b>espaço porta</b></td><td>Drenagem da bile</td></tr>
+    <tr><td>Ácino (Rappaport)</td><td>Losango entre 2 veias centrais, eixo nos ramos da tríade</td><td>Oxigênio: <b>zona 1</b> periportal (mais O₂) → <b>zona 3</b> centrolobular (menos O₂, sofre primeiro no choque e na IC; paracetamol e álcool)</td></tr>
   </table></div>
-  <p class="muted">Hematopoese: saco vitelino → fígado e baço → medula óssea.</p>
+  <ul>
+    <li><b>Espaço porta:</b> ramo da veia porta (luz grande, parede fina) + ramo da artéria hepática (parede muscular) + <b>ducto biliar de epitélio cúbico simples</b> + linfático.</li>
+    <li>Hepatócitos em cordões; <b>sinusoides</b> de endotélio fenestrado e descontínuo, sem membrana basal contínua; <b>células de Kupffer</b> (macrófagos) na luz.</li>
+    <li><b>Espaço de Disse:</b> entre o endotélio e os hepatócitos; tem as <b>células estreladas (de Ito)</b>, que guardam vitamina A e, na lesão crônica, viram miofibroblastos e depositam colágeno → fibrose → cirrose.</li>
+    <li>Bile: canalículo (entre hepatócitos) → canal de Hering → dúctulo → ducto do espaço porta. <b>Sentido oposto ao do sangue.</b></li>
+    <li>Lâmina de <b>fígado de porco</b>: septos conjuntivos visíveis contornando cada lóbulo.</li>
+  </ul>
+  <p><b>Vesícula:</b> mucosa pregueada, epitélio <b>colunar simples com microvilosidades</b> (absorve Na⁺ e água, concentra a bile 5–20×), lâmina própria, muscular lisa irregular, conjuntivo perimuscular, serosa (face livre) ou adventícia (face hepática). <b>Não tem muscular da mucosa, submucosa, caliciformes nem cílios.</b> Na colecistite crônica: seios de Rokitansky-Aschoff.</p>
+  <h3>Embriologia</h3>
+  <div class="tw"><table>
+    <tr><th>Embrião</th><th>Adulto</th></tr>
+    <tr><td>Divertículo hepático (4ª semana, <b>endoderma do intestino anterior distal</b>) cresce dentro do <b>septo transverso</b></td><td>Hepatócitos e epitélio biliar</td></tr>
+    <tr><td>Mesênquima do septo transverso</td><td>Cápsula de Glisson, conjuntivo, células hematopoéticas, Kupffer; parte vira o centro tendíneo do diafragma</td></tr>
+    <tr><td>Veias vitelinas e umbilicais</td><td>Sinusoides</td></tr>
+    <tr><td>Pars cystica</td><td>Vesícula e ducto cístico</td></tr>
+    <tr><td>Mesentério ventral</td><td>Omento menor e ligamento falciforme</td></tr>
+  </table></div>
+  <p>O fígado fetal é o principal órgão hematopoético no 2º trimestre (começa na 6ª semana); a bile surge na 12ª. As vias biliares passam por fase sólida e recanalizam; falha → <b>atresia biliar</b>.</p>
+  <h3>Bile, bilirrubina e icterícia <span class="src">AP</span></h3>
+  <p>Heme → biliverdina → <b>bilirrubina indireta</b> (lipossolúvel, ligada à albumina, não filtrada) → hepatócito conjuga com ácido glicurônico (UGT1A1) → <b>bilirrubina direta</b> (hidrossolúvel) → canalículo (MRP2) → intestino → urobilinogênio → estercobilina (cor das fezes).</p>
+  <div class="tw"><table>
+    <tr><th></th><th>Pré-hepática</th><th>Hepática</th><th>Pós-hepática (obstrutiva)</th></tr>
+    <tr><td>Exemplo</td><td>Hemólise, Gilbert</td><td>Hepatite, cirrose</td><td>Coledocolitíase, tumor de cabeça de pâncreas</td></tr>
+    <tr><td>Bilirrubina</td><td>Indireta ↑</td><td>Mista</td><td><b>Direta ↑</b></td></tr>
+    <tr><td>Urina</td><td>Sem colúria</td><td>Colúria</td><td><b>Colúria</b></td></tr>
+    <tr><td>Fezes</td><td>Normais</td><td>Normais ou claras</td><td><b>Acolia</b></td></tr>
+  </table></div>
+  <p>Tumor da cabeça do pâncreas comprime o colédoco: icterícia progressiva com vesícula palpável e indolor (Courvoisier-Terrier). Obstrução só do cístico (o caso) <b>não</b> dá icterícia.</p>
+  <h3 class="full">Hipertensão portal: as anastomoses portocava</h3>
+  <div class="tw full"><table>
+    <tr><th>Local</th><th>Portal ↔ Sistêmica</th><th>Consequência</th></tr>
+    <tr><td>Esôfago</td><td>Gástrica esquerda ↔ ázigos</td><td>Varizes esofágicas (hemorragia digestiva alta)</td></tr>
+    <tr><td>Reto</td><td>Retal superior ↔ retais média e inferior</td><td>Varizes anorretais</td></tr>
+    <tr><td>Umbigo</td><td>Paraumbilicais ↔ epigástricas</td><td>Cabeça de medusa</td></tr>
+    <tr><td>Retroperitônio</td><td>Cólicas ↔ veias da parede posterior</td><td>Colaterais retroperitoneais</td></tr>
+  </table></div>
 </section>
 
-<!-- ================= CHECKLIST ================= -->
-<section id="checklist">
-  <div class="sh"><h2>Checklist relâmpago da prática</h2><span class="mono muted">marque o que já sabe apontar</span></div>
-  <ul class="check" id="checkList">
-    <li><h4>Rim: peça e modelo K13</h4></li>
-    <li><label><input type="checkbox" id="c1"><span>Cápsula, córtex, pirâmide, coluna, papila</span></label></li>
-    <li><label><input type="checkbox" id="c2"><span>Cálices menor e maior, pelve, seio, hilo (V-A-P)</span></label></li>
-    <li><label><input type="checkbox" id="c3"><span>Aa. segmentar, interlobar, arqueada, interlobular</span></label></li>
-    <li><label><input type="checkbox" id="c4"><span>Néfron cortical × justamedular, vasos retos</span></label></li>
-    <li><label><input type="checkbox" id="c5"><span>Ureter (3 estreitamentos), bexiga, trígono</span></label></li>
-    <li><h4>Rim: lâmina</h4></li>
-    <li><label><input type="checkbox" id="c6"><span>Córtex × medula × raio medular</span></label></li>
-    <li><label><input type="checkbox" id="c7"><span>Corpúsculo: glomérulo, espaço e cápsula de Bowman, dois polos</span></label></li>
-    <li><label><input type="checkbox" id="c8"><span>TCP (3–5 núcleos) × TCD (6–8)</span></label></li>
-    <li><label><input type="checkbox" id="c9"><span>Mácula densa</span></label></li>
-    <li><label><input type="checkbox" id="c10"><span>Delgado × capilar, espesso, ducto coletor</span></label></li>
-    <li><label><input type="checkbox" id="c11"><span>Papila e cálice (urotélio)</span></label></li>
-    <li><label><input type="checkbox" id="c12"><span>Ureter (estrela) × bexiga</span></label></li>
-    <li><h4>Fígado e vesícula</h4></li>
-    <li><label><input type="checkbox" id="c13"><span>Peça: face visceral em "H", 4 lobos, porta, fossa da vesícula, VCI, ligg. redondo, venoso e falciforme</span></label></li>
-    <li><label><input type="checkbox" id="c31"><span>Couinaud: I caudado, II–III, IVa/IVb (quadrado), V–VIII; vesícula em IVb/V</span></label></li>
-    <li><label><input type="checkbox" id="c14"><span>Vesícula: fundo, corpo, colo; cístico, hepático comum, colédoco</span></label></li>
-    <li><label><input type="checkbox" id="c15"><span>Trígono de Calot e a. cística</span></label></li>
-    <li><label><input type="checkbox" id="c16"><span>Lâmina: lóbulo, veia central, espaço porta (tríade), sinusoides, Kupffer (porco: septos visíveis)</span></label></li>
-    <li><label><input type="checkbox" id="c17"><span>Lâmina de vesícula: sem submucosa e sem muscular da mucosa</span></label></li>
-    <li><h4>Pâncreas e duodeno</h4></li>
-    <li><label><input type="checkbox" id="c18"><span>Peça: cabeça, uncinado, colo, corpo, cauda; 4 porções do duodeno; papilas</span></label></li>
-    <li><label><input type="checkbox" id="c19"><span>Lâmina: ácino seroso, centroacinar, ilhota</span></label></li>
-    <li><h4>Tubo digestório</h4></li>
-    <li><label><input type="checkbox" id="c20"><span>Língua: filiforme, fungiforme, circunvalada, von Ebner</span></label></li>
-    <li><label><input type="checkbox" id="c21"><span>Parótida × submandibular × sublingual</span></label></li>
-    <li><label><input type="checkbox" id="c22"><span>Esôfago; estômago (parietal × principal); piloro</span></label></li>
-    <li><label><input type="checkbox" id="c23"><span>Duodeno (Brunner) × jejuno × íleo (Peyer) × colo</span></label></li>
-    <li><h4>Peritônio, genital, linfático</h4></li>
-    <li><label><input type="checkbox" id="c24"><span>Omentos, bolsa e forame omental (limites)</span></label></li>
-    <li><label><input type="checkbox" id="c25"><span>Camadas da parede abdominal, canal inguinal</span></label></li>
-    <li><label><input type="checkbox" id="c26"><span>Vulva, períneo (músculos superficiais), trígono femoral</span></label></li>
-    <li><label><input type="checkbox" id="c27"><span>Pelve masculina: testículo, epidídimo, deferente, vesícula seminal, próstata, uretra</span></label></li>
-    <li><label><input type="checkbox" id="c28"><span>Pelve feminina: útero, tubas, ovário, ligamentos</span></label></li>
-    <li><label><input type="checkbox" id="c29"><span>Lâmina: linfonodo (cordão × seio medular), pele, vagina</span></label></li>
-    <li><label><input type="checkbox" id="c32"><span>Lâmina: testículo × ovário, epidídimo, deferente, vesícula seminal, próstata</span></label></li>
-    <li><h4>Endócrino</h4></li>
-    <li><label><input type="checkbox" id="c30"><span>Adeno × neuro-hipófise; tireoide × paratireoide; camadas da suprarrenal</span></label></li>
+<!-- ================= PÂNCREAS -->
+<section id="pancreas">
+  <div class="sh"><h2>Pâncreas e duodeno</h2><span class="prio p-max">muito alto</span></div>
+  <p class="eixo">É uma glândula mista dentro do "C" do duodeno. O ácino faz enzimas, o ducto faz bicarbonato e a ilhota faz hormônio, e cada um tem seu controle.</p>
+  <h3>Anatomia</h3>
+  <ul>
+    <li>Secundariamente retroperitoneal (<b>exceto a cauda</b>, no ligamento esplenorrenal), em L1–L2, atrás do estômago e da bolsa omental.</li>
+    <li><b>Cabeça</b> no C duodenal, atravessada pelo colédoco na face posterior. <b>Processo uncinado</b> atrás da veia e da artéria mesentéricas superiores, à frente da aorta e da VCI. <b>Colo</b> à frente da confluência esplênica + mesentérica superior = <b>origem da veia porta</b>. <b>Corpo</b> cruza a aorta. <b>Cauda</b> no hilo do baço, anterior ao rim esquerdo.</li>
+    <li><b>Ductos:</b> principal (Wirsung) + colédoco → ampola → papila maior; acessório (Santorini) → papila menor.</li>
+    <li><b>Irrigação:</b> pancreaticoduodenais superiores (da gastroduodenal, tronco celíaco) e inferiores (da AMS) formam arcadas na transição intestino anterior/médio. Corpo e cauda: ramos da esplênica. Veias para o sistema porta.</li>
+    <li><b>Duodeno:</b> superior (bulbo, início intraperitoneal) · descendente (papila maior) · horizontal (entre AMS e aorta) · ascendente (flexura duodenojejunal, lig. de Treitz).</li>
+    <li>Dor da pancreatite: epigástrica, em faixa, irradiada para o dorso (retroperitoneal, perto do plexo celíaco). Cullen (umbigo) e Grey-Turner (flancos) = hemorragia retroperitoneal.</li>
+  </ul>
+  <h3>Histologia e fisiologia</h3>
+  <ul>
+    <li>Glândula acinosa composta <b>serosa</b>. Ácino: base <b>basófila</b> (RER), ápice <b>acidófilo</b> com grânulos de zimogênio.</li>
+    <li><b>Células centroacinares</b> (núcleos pálidos no centro do ácino) iniciam o ducto intercalar. Ductos: intercalar → intralobular → interlobular → principal.</li>
+    <li><b>Ilhotas de Langerhans</b>: ilhas pálidas e muito vascularizadas. β (~70%, insulina + amilina) · α (glucagon) · δ (somatostatina) · PP.</li>
+    <li><b>Pâncreas × parótida:</b> só o pâncreas tem centroacinares e ilhotas; só a parótida tem ductos estriados.</li>
+    <li><b>Secretina</b> (células S, pelo ácido) → bicarbonato pelas centroacinares e ductais (CFTR + trocador Cl⁻/HCO₃⁻). <b>CCK</b> (células I, pela gordura e aminoácidos) → enzimas + contração da vesícula. A ACh vagal potencializa as duas.</li>
+    <li><b>Contra a autodigestão:</b> proteases saem como zimogênios (tripsinogênio) + inibidor de tripsina (SPINK1); no duodeno a <b>enteropeptidase</b> ativa o tripsinogênio em tripsina, que ativa as demais. Lipase e amilase saem ativas.</li>
+    <li><b>Fibrose cística:</b> CFTR defeituoso → secreção espessa → ductos obstruídos → insuficiência exócrina (esteatorreia).</li>
+  </ul>
+  <h3>Embriologia</h3>
+  <div class="tw"><table>
+    <tr><th>Embrião</th><th>Adulto</th></tr>
+    <tr><td>Broto <b>ventral</b> (junto ao ducto biliar; gira para trás com a rotação do duodeno)</td><td><b>Parte inferior da cabeça + processo uncinado</b></td></tr>
+    <tr><td>Broto <b>dorsal</b> (no mesentério dorsal, maior)</td><td>Resto da cabeça, colo, corpo e cauda</td></tr>
+    <tr><td>Ducto ventral + parte distal do dorsal</td><td>Ducto principal (Wirsung)</td></tr>
+    <tr><td>Parte proximal do dorsal</td><td>Ducto acessório (Santorini)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Pâncreas anular:</b> broto ventral bífido abraça o duodeno → obstrução duodenal no RN.</li>
+    <li><b>Pâncreas divisum:</b> os ductos não se fundem; o dorsal (maior parte do órgão) drena pela papila menor, estreita → pancreatite recorrente.</li>
+    <li>Ilhotas aparecem no 3º mês; insulina a partir do 5º. Endócrino e exócrino vêm do mesmo endoderma.</li>
+  </ul>
+  <div class="box clin"><span class="tag">Clínica</span><ul>
+    <li>Tumor da cabeça → icterícia obstrutiva, colúria, acolia. Insuficiência exócrina → esteatorreia.</li>
+    <li>Pancreatite: ativação intrapancreática de tripsina → autodigestão, <b>necrose gordurosa</b> (saponificação consome cálcio → hipocalcemia aguda), coleção peripancreática.</li>
+    <li>Cálculo na ampola → icterícia + pancreatite biliar ao mesmo tempo (canal comum).</li></ul></div>
+</section>
+
+<!-- ================= PERITÔNIO -->
+<section id="peritonio">
+  <div class="sh"><h2>Peritônio, parede abdominal e canal inguinal</h2><span class="prio p-mid">médio</span></div>
+  <ul>
+    <li>Peritônio = <b>mesotélio</b> (pavimentoso simples) sobre conjuntivo. Parietal: dor somática, localizada. Visceral: dor difusa ou referida.</li>
+    <li><b>Intraperitoneais:</b> estômago, 1ª parte do duodeno, jejuno, íleo, transverso, sigmoide, fígado, vesícula, baço, cauda do pâncreas. <b>Retro primários:</b> rins, ureteres, suprarrenais, aorta, VCI. <b>Retro secundários:</b> duodeno II–IV, pâncreas, ascendente, descendente.</li>
+    <li><b>Forame omental (Winslow)</b>: anterior lig. hepatoduodenal · posterior VCI · superior lobo caudado · inferior 1ª porção do duodeno.</li>
+    <li><b>Recessos:</b> hepatorrenal (Morison, mais baixo em decúbito dorsal; FAST) · subfrênicos · goteiras paracólicas · escavação retouterina (Douglas, mais baixa em pé; culdocentese pelo fórnice posterior).</li>
+    <li><b>Parede anterolateral:</b> pele → Camper (gordurosa) → Scarpa (membranácea) → oblíquo externo → oblíquo interno → transverso → fáscia transversal → gordura extraperitoneal → peritônio. Reto do abdome na bainha; linha alba; abaixo da <b>linha arqueada</b> todas as aponeuroses passam à frente do reto <span class="cg">CG</span>.</li>
+  </ul>
+  <h3>Canal inguinal <span class="cg">CG</span></h3>
+  <div class="tw"><table>
+    <tr><th>Parede</th><th>Formada por</th></tr>
+    <tr><td>Anterior</td><td>Aponeurose do oblíquo externo (+ oblíquo interno lateralmente)</td></tr>
+    <tr><td>Posterior</td><td>Fáscia transversal (+ foice inguinal / tendão conjunto medialmente)</td></tr>
+    <tr><td>Teto</td><td>Fibras arqueadas do oblíquo interno e do transverso</td></tr>
+    <tr><td>Assoalho</td><td>Ligamento inguinal (+ lacunar medialmente)</td></tr>
+  </table></div>
+  <ul>
+    <li>Anel profundo: na fáscia transversal, <b>lateral</b> aos vasos epigástricos inferiores. Anel superficial: na aponeurose do oblíquo externo, acima do tubérculo púbico.</li>
+    <li>Hérnia <b>indireta</b>: entra pelo anel profundo, lateral aos epigástricos, segue o processo vaginal pérvio (congênita, jovem). Hérnia <b>direta</b>: medial aos epigástricos, pelo trígono de Hesselbach (fraqueza da parede posterior, idoso). Trígono de Hesselbach: vasos epigástricos inferiores, borda lateral do reto, ligamento inguinal.</li>
+    <li>Conteúdo: funículo espermático no homem; ligamento redondo do útero na mulher.</li>
   </ul>
 </section>
 
-<!-- ================= AUTOTESTE ================= -->
-<section id="teste">
-  <div class="sh"><h2>Autoteste</h2><span class="mono muted">metade objetiva, metade discursiva</span></div>
-  <p><b>Gabarito das 15 questões do roteiro do professor</b> (refaça antes de entrar):</p>
-  <div class="gab"><span>1 B</span><span>2 C</span><span>3 C</span><span>4 B</span><span>5 B</span><span>6 C</span><span>7 D</span><span>8 D</span><span>9 C</span><span>10 B</span><span>11 A</span><span>12 C</span><span>13 E</span><span>14 B</span><span>15 C</span></div>
-
-  <details><summary><span class="q-type">GE</span>15 perguntas prováveis do Guia de Estudo, com resposta curta</summary><div><ol>
-    <li>Limites e conteúdo do trígono de Calot? Ducto cístico, hepático comum e borda do fígado; contém a a. cística.</li>
-    <li>Por que a lesão hepática ocorreu ali? A vesícula fica na fossa entre os segmentos IVb e V, presa por adventícia, sem serosa nessa face.</li>
-    <li>O que fica atrás do colo do pâncreas? A formação da veia porta (VMS + esplênica).</li>
-    <li>Origem do processo uncinado? Broto pancreático ventral.</li>
-    <li>Quem produz renina? E EPO? Células justaglomerulares; fibroblastos intersticiais peritubulares do córtex.</li>
-    <li>Segmento do néfron que mais sofre na isquemia? TCP (e ramo espesso ascendente).</li>
-    <li>Por que Ca baixo e P alto? Menos calcitriol (1α-hidroxilase no TCP) e menos excreção de fosfato.</li>
-    <li>Para onde drena a vulva? Inguinais superficiais → profundos → ilíacos externos, dos dois lados.</li>
-    <li>Origem dos lábios maiores e menores? Saliências labioescrotais e pregas urogenitais.</li>
-    <li>Hormônio da dor após comida gordurosa? CCK (células I do duodeno).</li>
-    <li>Por que a dor da pancreatite vai para o dorso? O pâncreas é retroperitoneal e fica junto do plexo celíaco.</li>
-    <li>Origem do néfron e do ducto coletor? Blastema metanéfrico e broto ureteral.</li>
-    <li>Por que a perda de néfrons é definitiva? Não há nefrogênese depois de ~36 semanas de gestação.</li>
-    <li>Onde se acumula a coleção peripancreática? Bolsa omental, espaço pararrenal anterior.</li>
-    <li>O que é Murphy positivo? A inspiração para quando se palpa o ponto cístico (9ª cartilagem, borda do reto D).</li>
-  </ol></div></details>
-
-  <h3>Estações objetivas</h3>
-  <details><summary><span class="q-type">OBJ</span>Lâmina de rim a 10×: faixa de túbulos retos e paralelos, ladeada por regiões com corpúsculos. Que região é?</summary><div><p><b>Raio medular, que faz parte do córtex.</b> Existir corpúsculo nas laterais do campo já define córtex. É a armadilha que o professor mais destacou.</p></div></details>
-  <details><summary><span class="q-type">OBJ</span>Túbulo com luz irregular e "felpuda", citoplasma muito rosa e 4 núcleos na circunferência. Qual é, e qual a função dele que liga ao Ca 8,1 da paciente?</summary><div><p><b>TCP.</b> Borda em escova + poucos núcleos. Ele faz a <b>1α-hidroxilação</b> da vitamina D (calcitriol); com menos calcitriol, cai a absorção de cálcio.</p></div></details>
-  <details><summary><span class="q-type">OBJ</span>Órgão de mucosa pregueada, epitélio colunar simples, sem submucosa, sem muscular da mucosa e sem caliciformes. Qual é?</summary><div><p><b>Vesícula biliar.</b> O delgado teria vilosidades, caliciformes e submucosa.</p></div></details>
-  <details><summary><span class="q-type">OBJ</span>Glândula serosa com ilhas pálidas entre os ácinos e núcleos pálidos no centro dos ácinos. Qual é, e o que a separa da parótida?</summary><div><p><b>Pâncreas.</b> Tem ilhotas e células centroacinares e não tem ductos estriados.</p></div></details>
-  <details><summary><span class="q-type">OBJ</span>Peça de rim: qual estrutura do hilo é a mais posterior?</summary><div><p><b>Pelve renal.</b> De anterior para posterior: veia, artéria, pelve.</p></div></details>
-  <details><summary><span class="q-type">OBJ</span>Linfonodo: que nome têm as faixas de células da medula, e que nome têm os espaços claros entre elas?</summary><div><p>Faixas de células = <b>cordões medulares</b> (com plasmócitos). Espaços = <b>seios medulares</b> (por onde passa a linfa).</p></div></details>
-
-  <h3>Discursivas</h3>
-  <details><summary><span class="q-type">DISC</span>Explique, pela histologia, por que a paciente tem proteinúria.</summary><div><p>A barreira glomerular tem três camadas: endotélio fenestrado, membrana basal glomerular (colágeno IV, carga negativa) e fendas de filtração entre os pedicelos dos podócitos, fechadas por diafragmas com nefrina. Ela seleciona por tamanho e por carga. Na DRC, a glomeruloesclerose e a lesão dos podócitos desfazem as fendas e a carga negativa, e a albumina passa para a urina.</p></div></details>
-  <details><summary><span class="q-type">DISC</span>Cite as duas estruturas renais que explicam a anemia e a hipocalcemia.</summary><div><p><b>Anemia:</b> os fibroblastos intersticiais peritubulares do córtex produzem EPO; a fibrose da DRC reduz essa produção. <b>Hipocalcemia:</b> o TCP faz a 1α-hidroxilação da vitamina D; com menos calcitriol cai a absorção intestinal de cálcio, e o fosfato retido estimula a paratireoide (hiperparatireoidismo secundário).</p></div></details>
-  <details><summary><span class="q-type">DISC</span>Descreva o trígono de Calot e por que ele importa na colecistectomia.</summary><div><p>É limitado pelo ducto cístico, pelo ducto hepático comum e pela face visceral do fígado, e contém a artéria cística (ramo da hepática direita) e o linfonodo cístico. Identificar esses elementos antes de ligar evita lesar a via biliar principal e a artéria hepática.</p></div></details>
-  <details><summary><span class="q-type">DISC</span>Explique a origem embriológica da cabeça do pâncreas e uma anomalia ligada a ela.</summary><div><p>O pâncreas vem de dois brotos do endoderma duodenal. O ventral gira para trás com a rotação do duodeno e se funde ao dorsal. O ventral forma a parte inferior da cabeça e o processo uncinado; o dorsal forma o resto. O ducto principal = ducto ventral + parte distal do dorsal. Se o ventral for bífido e abraçar o duodeno, forma-se o pâncreas anular (obstrução duodenal). Se os ductos não se fundirem, forma-se o pâncreas divisum.</p></div></details>
-  <details><summary><span class="q-type">DISC</span>Ligue a lesão pancreática de 2024 à DRC de 2025, citando a estrutura renal mais sensível e o achado na lâmina.</summary><div><p>Enzimas extravasadas → pancreatite com necrose gordurosa → resposta inflamatória sistêmica e instabilidade hemodinâmica → hipoperfusão renal → necrose tubular aguda. Os mais sensíveis são o TCP e o ramo espesso da alça (medula externa), porque reabsorvem muito e gastam muito ATP. Na lâmina, o TCP perde a borda em escova e as células descamam para a luz. A LRA pode ter contribuído para a perda de néfrons e a DRC.</p></div></details>
-  <details><summary><span class="q-type">DISC</span>Por que a linfadenectomia inguinal ajuda a explicar o edema de membros inferiores, e para onde drena a vulva?</summary><div><p>A vulva drena para os linfonodos inguinais superficiais, depois para os profundos e os ilíacos externos, cruzando a linha média (por isso a cirurgia foi bilateral). Os mesmos linfonodos recebem a linfa dos membros inferiores; retirá-los e irradiar a região prejudica o retorno linfático. Soma-se à retenção de Na⁺/água e à hipoalbuminemia da DRC.</p></div></details>
-</section>
-
-<!-- ================= CUIDADOS ================= -->
-<section id="cuidados">
-  <div class="sh"><h2>Como responder sem errar no caso</h2><span class="mono muted">da página de divergências do MedLab</span></div>
-  <p>O prontuário oficial não traz alguns dados. Em discursiva, separe <b>o que está no prontuário</b>, <b>a relação anatômica</b> e <b>o mecanismo plausível</b>.</p>
+<!-- ================= URINÁRIO -->
+<section id="rim">
+  <div class="sh"><h2>Sistema urinário</h2><span class="prio p-max">muito alto</span></div>
+  <p class="eixo">O néfron é um filtro seguido de um tubo que corrige o filtrado. O rim também é glândula endócrina: renina, eritropoetina e calcitriol.</p>
+  <h3>Anatomia</h3>
+  <ul>
+    <li>Retroperitoneais, T12–L3; o direito é mais baixo (fígado). Polo superior com a 12ª costela e o diafragma.</li>
+    <li><b>Envoltórios</b> (de dentro para fora): cápsula fibrosa → gordura perirrenal → fáscia renal (Gerota) → gordura pararrenal. A suprarrenal fica dentro da fáscia de Gerota, em compartimento próprio.</li>
+    <li><b>Relações posteriores:</b> diafragma, psoas maior, quadrado do lombo, transverso; nn. subcostal, ílio-hipogástrico, ilioinguinal. <b>Anteriores:</b> rim D com fígado, 2ª porção do duodeno, flexura cólica D; rim E com estômago, baço, cauda do pâncreas, flexura cólica E, jejuno.</li>
+    <li><b>Hilo, de anterior para posterior: veia, artéria, pelve (VAP).</b></li>
+    <li>Corte: córtex, pirâmides (medula), colunas renais (de Bertin), papilas → cálices menores → maiores → pelve → ureter; seio renal.</li>
+    <li><b>Artérias:</b> renal → <b>segmentares (terminais, sem anastomose: oclusão = infarto do segmento)</b> → interlobares (nas colunas) → arqueadas (junção corticomedular) → interlobulares (radiadas corticais) → aferente → glomérulo → eferente → capilares peritubulares (corticais) ou <b>vasos retos</b> (justamedulares).</li>
+    <li>A <b>medula</b> recebe sangue quase só pelos vasos retos, que vêm das eferentes justamedulares (sangue que já passou por um capilar). Fluxo baixo e lento: preserva o gradiente, mas deixa a <b>papila vulnerável à isquemia</b> (necrose de papila com AINE e diabetes).</li>
+    <li><b>Veia renal esquerda:</b> longa, passa entre a aorta e a AMS ("quebra-nozes"), recebe a gonadal e a suprarrenal esquerdas.</li>
+    <li><b>Ureter:</b> desce sobre o psoas; 3 estreitamentos (junção ureteropélvica, cruzamento dos vasos ilíacos, junção ureterovesical). Na mulher passa <b>abaixo da a. uterina</b>, ao lado do colo (histerectomia); no homem, abaixo do ducto deferente. Irrigação por vários ramos: na porção abdominal chegam pelo lado <b>medial</b> (descole pelo lateral); na pélvica, pelo lateral.</li>
+    <li><b>Bexiga:</b> ápice, corpo, fundo, colo; <b>trígono</b> = 2 óstios ureterais + óstio uretral interno (liso, de origem mesonéfrica). Músculo detrusor.</li>
+    <li class="full"><b>Micção</b> <span class="cg">CG</span>: parassimpático S2–S4 (nn. esplâncnicos pélvicos) contrai o detrusor e abre o colo; simpático T11–L2 relaxa o detrusor e fecha o esfíncter interno (enchimento); n. pudendo (S2–S4) controla o esfíncter externo, voluntário.</li>
+    <li>Dor de cálculo ureteral: lombar, irradiada para a virilha (plexo renal, T10–L1).</li>
+  </ul>
+  <h3>Histologia</h3>
   <div class="tw"><table>
-    <tr><th>Tema</th><th>Pode afirmar</th><th>Não afirme como fato</th></tr>
-    <tr><td>LRA → DRC</td><td>Houve LRA em 2024; a equipe acha que ela <b>pode ter contribuído</b> para a DRC G4. Lesão tubular isquêmica é mecanismo plausível.</td><td>Necrose tubular aguda comprovada, ou a LRA como causa única</td></tr>
-    <tr><td>Anemia</td><td>Hb 9,2 = anemia; a falta de EPO é o mecanismo provável.</td><td>Classificação morfológica (VCM e ferro não foram dados)</td></tr>
-    <tr><td>Ca 8,1 · P 5,2</td><td>Retenção de fosfato e menor ativação da vitamina D.</td><td>Hiperparatireoidismo secundário confirmado (PTH não foi dosado). Diga "mecanismo a investigar".</td></tr>
-    <tr><td>Edema</td><td>Retenção de Na⁺ e água; proteinúria; linfadenectomia prévia como fator adicional.</td><td>Síndrome nefrótica ou edema só linfático (albumina e proteinúria não foram quantificadas)</td></tr>
-    <tr><td>Datas</td><td>Murphy é de 2024; TFG 19 e os exames são de 2025.</td><td>Misturar os anos</td></tr>
-    <tr><td>Trígono de Calot</td><td>Versão cirúrgica: cístico + hepático comum + face inferior do fígado.</td><td>Na descrição histórica de Calot, o terceiro limite era a a. cística. Se a questão citar "Calot original", é essa.</td></tr>
-    <tr><td>Ilhota</td><td>Reconhecer a ilhota pálida entre ácinos.</td><td>Apontar célula α ou β em HE pela posição (em humanos as células se misturam)</td></tr>
-    <tr><td>Células C</td><td>Chegam pelo corpo ultimobranquial (4ª bolsa).</td><td>"Crista neural" sem ressalva: estudos em camundongo mostram origem endodérmica</td></tr>
+    <tr><th>Estrutura</th><th>Epitélio</th><th>Como reconhecer</th></tr>
+    <tr><td>Corpúsculo renal</td><td>Folheto parietal: pavimentoso simples · visceral: <b>podócitos</b></td><td>Glomérulo + espaço de Bowman (não é artefato) + cápsula. Polo vascular (arteríolas) e polo urinário (abre no TCP). Só existe no córtex.</td></tr>
+    <tr><td>TCP</td><td>Cúbico alto com <b>borda em escova</b></td><td>Muito acidófilo (mitocôndrias), luz estreita e "suja", <b>3–5 núcleos</b>, limites pouco nítidos. Reabsorve ~65% do filtrado; faz a 1α-hidroxilação</td></tr>
+    <tr><td>Alça, delgado</td><td>Pavimentoso simples</td><td>Parece capilar, mas a parede é mais grossa e não tem hemácias</td></tr>
+    <tr><td>Alça, espesso</td><td>Cúbico, sem borda em escova</td><td>Bombeia NaCl sem deixar a água passar: cria o gradiente medular</td></tr>
+    <tr><td>TCD</td><td>Cúbico baixo</td><td>Mais pálido, luz ampla e limpa, <b>6–8 núcleos</b></td></tr>
+    <tr><td>Ducto coletor</td><td>Cúbico a colunar</td><td><b>Limites celulares nítidos</b>, citoplasma claro. Principais (ADH → aquaporina-2; aldosterona → ENaC) e intercaladas (ácido-base)</td></tr>
+    <tr><td>Vias urinárias</td><td><b>Urotélio</b> com células em guarda-chuva (uroplaquinas)</td><td>Ureter: luz <b>estrelada</b>, muscular longitudinal interna + circular externa. Bexiga: pregas largas, detrusor espesso</td></tr>
   </table></div>
-  <p class="muted" style="font-size:.85rem">O guia oficial é um prontuário e não lista as estações da prova. As "lâminas prováveis" do GE são sugestão de estudo, e não uma lista confirmada.</p>
+  <p>Regra do professor: <b>corpúsculo no campo = córtex</b>. Mas o <b>raio medular</b> (túbulos retos paralelos no meio do córtex) ainda é córtex. O néfron termina no túbulo conector; o coletor não faz parte dele.</p>
+  <div class="cols">
+    <div><h4>Barreira de filtração</h4><p>Luz → <b>endotélio fenestrado</b> (glicocálix) → <b>membrana basal glomerular</b> (colágeno IV α3-α4-α5, laminina, carga negativa) → <b>fendas entre os pedicelos</b> com diafragma de <b>nefrina</b> → espaço de Bowman. Seleciona por tamanho e por carga. Pedicelos, fenestras e diafragmas só aparecem à ME.</p></div>
+    <div><h4>Aparelho justaglomerular</h4><p><b>Mácula densa</b> (células altas do TCD, núcleos amontoados, junto ao polo vascular): sente NaCl. <b>Células justaglomerulares</b> (músculo liso modificado da <b>aferente</b>): renina; sentem a pressão. <b>Mesangiais extraglomerulares</b> (Lacis): ligam os dois. Em HE os grânulos de renina não aparecem.</p></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th></th><th>Néfron cortical</th><th>Néfron justamedular</th></tr>
+    <tr><td>Corpúsculo</td><td>Córtex superficial e médio</td><td>Junto à junção corticomedular</td></tr>
+    <tr><td>Alça</td><td>Curta</td><td>Longa, até a medula interna</td></tr>
+    <tr><td>Pós-glomerular</td><td>Capilares peritubulares</td><td><b>Vasos retos</b></td></tr>
+    <tr><td>Papel</td><td>Filtrar e processar</td><td>Criar o gradiente que concentra a urina</td></tr>
+  </table></div>
+  <h3>Fisiologia aplicada</h3>
+  <ul>
+    <li><b>SRAA:</b> ↓ NaCl na mácula ou ↓ pressão na aferente → renina → angiotensinogênio (fígado) → angiotensina I → ECA (pulmão) → <b>angiotensina II</b> (vasoconstrição, aldosterona, ADH, sede) → aldosterona nas principais: ↑ ENaC e Na⁺/K⁺-ATPase → retém Na⁺ e água, secreta K⁺ e H⁺.</li>
+    <li><b>ADH</b> é do hipotálamo, liberado pela neuro-hipófise; age no receptor V2 do coletor (AMPc → aquaporina-2).</li>
+    <li>TFG = Kf × (pressão capilar − pressão de Bowman − pressão oncótica). Normal ~125 mL/min. Estágios <span class="src">GE</span>: G1 ≥ 90 · G2 60–89 · G3a 45–59 · G3b 30–44 · <b>G4 15–29</b> · G5 &lt; 15.</li>
+    <li><b>Rim endócrino:</b> eritropoetina (<b>fibroblastos intersticiais peritubulares do córtex</b>), renina (células JG), calcitriol (1α-hidroxilase do <b>TCP</b>).</li>
+  </ul>
+  <h3>Embriologia</h3>
+  <div class="tw"><table>
+    <tr><th>Embrião</th><th>Adulto</th></tr>
+    <tr><td>Mesoderma intermediário</td><td>Pronefro (4ª semana, rudimentar) → mesonefro (funciona pouco, deixa o ducto mesonéfrico) → <b>metanefro</b> (5ª semana, rim definitivo)</td></tr>
+    <tr><td><b>Broto ureteral</b> (sai do ducto mesonéfrico)</td><td>Ureter, pelve, cálices, <b>ductos coletores</b></td></tr>
+    <tr><td><b>Blastema metanéfrico</b></td><td><b>Néfron</b>: cápsula de Bowman, TCP, alça, TCD</td></tr>
+    <tr><td>Seio urogenital (da cloaca)</td><td>Bexiga e uretra; trígono pela incorporação dos ductos mesonéfricos</td></tr>
+    <tr><td>Alantoide → úraco</td><td>Ligamento umbilical mediano</td></tr>
+  </table></div>
+  <p><b>Indução recíproca:</b> o broto induz o blastema e o blastema faz o broto ramificar (vesícula renal → corpo em S → néfron). O rim nasce na pelve e <b>sobe</b>, recebendo artérias cada vez mais altas (artérias acessórias são restos), e o hilo gira para medial. Os néfrons ficam prontos até ~36 semanas; <b>depois do nascimento não se formam néfrons novos</b>.</p>
+  <div class="tw"><table>
+    <tr><th>Anomalia</th><th>Mecanismo</th></tr>
+    <tr><td>Agenesia bilateral</td><td>Sem urina fetal → oligoidrâmnio → hipoplasia pulmonar (sequência de Potter)</td></tr>
+    <tr><td>Rim em ferradura</td><td>Polos inferiores fundidos; o istmo fica preso pela <b>AMI</b></td></tr>
+    <tr><td>Rim pélvico</td><td>Não subiu</td></tr>
+    <tr><td>Duplicação ureteral</td><td>Broto ureteral dividido cedo ou dois brotos</td></tr>
+    <tr><td>Rins policísticos, úraco pérvio</td><td>Cistos; urina pelo umbigo</td></tr>
+  </table></div>
+  <div class="box clin"><span class="tag">Clínica do bloco urinário</span><ul>
+    <li><b>Síndrome nefrótica:</b> lesão de podócitos/MBG → proteinúria &gt; 3,5 g/dia, albumina baixa, edema, hiperlipidemia. A creatinina pode estar normal: seletividade não é o mesmo que TFG.</li>
+    <li><b>Alport:</b> colágeno IV α3-α4-α5 da MBG → hematúria, MBG lamelada e surdez.</li>
+    <li><b>Necrose tubular aguda:</b> TCP (porção reta) e ramo espesso sofrem primeiro na isquemia: perdem a borda em escova e descamam.</li>
+    <li><b>Hematúria com cilindros hemáticos</b> aponta para o glomérulo (o cilindro se forma no túbulo).</li>
+    <li><b>Carcinoma urotelial:</b> multifocal (todo o urotélio exposto aos mesmos carcinógenos); tabagismo.</li>
+    <li><b>Hipertensão renovascular:</b> estenose da artéria renal → menos perfusão → renina ↑.</li></ul></div>
 </section>
 
-<!-- ================= AJUSTES ================= -->
+<!-- ================= MASCULINO -->
+<section id="masc">
+  <div class="sh"><h2>Sistema genital masculino</h2><span class="prio p-hi">alto</span></div>
+  <p class="eixo">O testículo nasce no abdome e desce. Por isso a artéria vem da aorta e a linfa vai aos linfonodos para-aórticos, enquanto a pele do escroto drena para a virilha.</p>
+  <h3>Anatomia</h3>
+  <ul>
+    <li><b>Testículo:</b> a. testicular (aorta, ~L2) + a. do ducto deferente + a. cremastérica. Veias: <b>plexo pampiniforme</b> (troca calor) → v. testicular D → VCI; <b>E → v. renal E em ângulo reto</b> → varicocele mais à esquerda (e quebra-nozes). Linfa → <b>lombares/para-aórticos</b>. Escroto → inguinais superficiais.</li>
+    <li><b>Escroto, camadas e origens:</b> pele · dartos (músculo liso; forma o septo escrotal) · fáscia espermática externa (oblíquo externo) · cremaster e fáscia cremastérica (oblíquo interno) · fáscia espermática interna (fáscia transversal) · túnica vaginal (peritônio do processo vaginal).</li>
+    <li><b>Funículo espermático:</b> ducto deferente, artérias testicular, do deferente e cremastérica, plexo pampiniforme, linfáticos, nervos (ramo genital do genitofemoral).</li>
+    <li><b>Ducto deferente:</b> cauda do epidídimo → funículo → canal inguinal → anel profundo → lateral aos epigástricos → cruza os vasos ilíacos externos → parede pélvica → <b>passa acima e à frente do ureter</b> → ampola → + ducto da vesícula seminal = <b>ducto ejaculatório</b> → uretra prostática (colículo seminal).</li>
+    <li><b>Vesículas seminais:</b> atrás da bexiga, acima da próstata, à frente do reto. <b>Bulbouretrais (Cowper):</b> no espaço perineal profundo, drenam na uretra esponjosa.</li>
+    <li><b>Próstata:</b> base no colo da bexiga · ápice no esfíncter externo · anterior a sínfise (espaço retropúbico) · posterior a ampola do reto (fáscia retoprostática: palpável no toque) · lateral os levantadores do ânus. <b>Zona periférica = carcinoma</b>; <b>zona de transição = hiperplasia benigna</b> (comprime a uretra). Sustentação <span class="cg">CG</span>: ligamentos puboprostáticos, fáscia endopélvica, levantador do ânus.</li>
+    <li><b>Uretra masculina:</b> intramural → prostática → <b>membranosa</b> (a mais estreita e fixa; rompe no trauma perineal) → esponjosa (bulbar e peniana).</li>
+    <li><b>Esfíncteres:</b> interno (liso, colo vesical, <b>simpático</b>, evita ejaculação retrógrada) × externo (esquelético, em volta da membranosa, <b>n. pudendo</b>, voluntário).</li>
+    <li><b>Pênis:</b> raiz = 2 ramos (isquiocavernosos) + bulbo (bulboesponjoso); corpo = 2 corpos cavernosos + corpo esponjoso (com a uretra); glande = expansão do esponjoso; coroa e colo da glande (sulco balanoprepucial). Artéria profunda (cavernosa, helicinas) → <b>ereção</b>; artéria dorsal → nutrição e glande. Nervo dorsal do pênis (pudendo) → sensibilidade (glande muito sensível). <b>Nervos cavernosos</b> (parassimpático S2–S4) → ereção; passam posterolaterais à próstata (prostatectomia). Ejaculação: simpático.</li>
+  </ul>
+  <h3>Histologia</h3>
+  <div class="tw"><table>
+    <tr><th>Estrutura</th><th>Como é</th><th>Função</th></tr>
+    <tr><td>Túnica albugínea</td><td>Conjuntivo denso; mediastino e septos em lóbulos</td><td>Cápsula</td></tr>
+    <tr><td>Túbulo seminífero</td><td>Epitélio germinativo (espermatogônias → espermatócitos → espermátides) + <b>Sertoli</b>; células mioides em volta</td><td>Espermatogênese</td></tr>
+    <tr><td>Sertoli</td><td>Altas, núcleo claro com nucléolo; <b>junções de oclusão entre si</b></td><td><b>Barreira hematotesticular</b> (compartimento basal × adluminal); FSH → ABP, inibina B; AMH no embrião</td></tr>
+    <tr><td>Leydig</td><td>No interstício, acidófilas, em grupos perto de capilares</td><td>LH → <b>testosterona</b></td></tr>
+    <tr><td>Epidídimo</td><td>Pseudoestratificado com <b>estereocílios</b></td><td>Maturação e armazenamento</td></tr>
+    <tr><td>Ducto deferente</td><td>Luz pequena, <b>muscular muito espessa</b> (3 camadas)</td><td>Propulsão</td></tr>
+    <tr><td>Vesícula seminal</td><td>Mucosa <b>muito pregueada</b></td><td>Líquido rico em frutose</td></tr>
+    <tr><td>Próstata</td><td>Glândulas tubuloalveolares em estroma fibromuscular, <b>concreções (corpos amiláceos)</b></td><td>PSA, líquido prostático</td></tr>
+  </table></div>
+  <p>Na puberdade surgem antígenos novos nas células pós-meióticas, depois da tolerância imunológica; por isso a barreira importa (trauma → orquite autoimune).</p>
+  <h3>Embriologia</h3>
+  <ul>
+    <li>Gônada indiferenciada (crista gonadal, mesoderma intermediário + células germinativas primordiais do saco vitelino).</li>
+    <li><b>SRY</b> → cordões sexuais penetram na medula → cordões testiculares, separados do epitélio pela <b>túnica albugínea</b> → túbulos seminíferos (sólidos até a puberdade), túbulos retos, rede testicular → dúctulos eferentes (túbulos mesonéfricos).</li>
+    <li><b>Sertoli → AMH</b> → regressão dos ductos de Müller. <b>Leydig → testosterona</b> → mantém os ductos de Wolff (epidídimo, deferente, vesícula seminal, ejaculatório). <b>DHT</b> (5α-redutase) → genitália externa + próstata.</li>
+    <li>Deficiência de 5α-redutase: ductos internos masculinos com genitália externa ambígua.</li>
+    <li>Descida do testículo guiada pelo <b>gubernáculo</b>, com o processo vaginal. Processo vaginal pérvio → hérnia inguinal indireta ou hidrocele comunicante.</li>
+  </ul>
+  <div class="box clin"><span class="tag">Clínica</span><ul>
+    <li>Torção testicular: testículo alto, doloroso, sem reflexo cremastérico e sem fluxo ao Doppler. Urgência.</li>
+    <li>Câncer de testículo metastatiza para linfonodos <b>retroperitoneais</b>; câncer da pele do escroto, para os inguinais.</li>
+    <li>HPB → sintomas do trato urinário inferior, bexiga de esforço. Carcinoma → nódulo duro no toque, PSA ↑.</li></ul></div>
+</section>
+
+<!-- ================= FEMININO -->
+<section id="fem">
+  <div class="sh"><h2>Sistema genital feminino, pelve e períneo</h2><span class="prio p-hi">alto</span></div>
+  <p class="eixo">Útero, tubas e parte superior da vagina vêm dos ductos de Müller; vulva e vestíbulo vêm do seio urogenital e da genitália indiferenciada. A linfa segue a origem.</p>
+  <h3>Anatomia</h3>
+  <ul>
+    <li><b>Útero:</b> fundo (acima das tubas), corpo, istmo e colo; em <b>anteversão e anteflexão</b>. Anterior: bexiga (escavação vesicouterina). Posterior: reto (<b>escavação retouterina, de Douglas</b>). Lateral: ligamentos largos, tubas, a. uterina e ureter. Inferior: vagina.</li>
+    <li><b>Sustentação:</b> diafragma da pelve + ligamentos <b>transversos do colo (cardinais)</b> e uterossacros. O ligamento redondo ajuda a manter a anteversão. Enfraquecimento → prolapso.</li>
+    <li><b>Ovário:</b> a. ovariana (aorta) pelo ligamento suspensor (infundibulopélvico), anastomose com a uterina; linfa → <b>lombares</b>; ureter perto dos vasos ovarianos.</li>
+    <li><b>Tuba</b> <span class="cg">CG</span>: infundíbulo (fímbrias), ampola (fertilização), istmo, porção intramural.</li>
+    <li><b>Vulva:</b> monte do púbis, lábios maiores e menores, clitóris, vestíbulo (óstios uretral e vaginal), bulbos do vestíbulo, <b>glândulas de Bartholin</b> (posterolaterais ao óstio vaginal; cisto e abscesso) e de Skene (junto à uretra).</li>
+    <li><b>Linfa da vulva:</b> inguinais superficiais → profundos → ilíacos externos; cruza a linha média. Linfonodo de Cloquet = o inguinal profundo mais alto.</li>
+  </ul>
+  <h3>Períneo e diafragma da pelve</h3>
+  <ul>
+    <li><b>Limites</b> (losango) <span class="cg">CG</span>: sínfise púbica, ramos isquiopúbicos, túberes isquiáticos, ligamentos sacrotuberais, cóccix. A linha entre os túberes divide em <b>trígono urogenital</b> (anterior) e <b>trígono anal</b> (posterior).</li>
+    <li><b>Espaço superficial</b> (abaixo da membrana do períneo): isquiocavernoso (cobre os ramos do clitóris/pênis; mantém a ereção), bulboesponjoso (cobre o bulbo; esvazia a uretra, ejaculação; na mulher comprime o vestíbulo), transverso superficial (fixa o centro tendíneo); glândulas de Bartholin na mulher.</li>
+    <li><b>Espaço profundo</b>: esfíncter externo da uretra, transverso profundo (homem), compressor da uretra e esfíncter uretrovaginal (mulher), glândulas bulbouretrais (homem).</li>
+    <li><b>Diafragma da pelve</b> <span class="cg">CG</span>: levantador do ânus (puborretal, pubococcígeo, iliococcígeo) + isquiococcígeo. Sustenta as vísceras e participa da continência.</li>
+    <li>Vasos e nervo: a. pudenda interna (ilíaca interna) pelo canal pudendo (Alcock); pudendas externas (femoral); <b>n. pudendo S2–S4</b>; anteriormente, ilioinguinal e genitofemoral.</li>
+    <li><b>Trígono femoral:</b> lig. inguinal, sartório, adutor longo. Lateral → medial: nervo, artéria, veia, canal femoral (o nervo fica fora da bainha femoral).</li>
+  </ul>
+  <h3>Histologia</h3>
+  <div class="tw"><table>
+    <tr><th>Órgão</th><th>Como é</th><th>Detalhe</th></tr>
+    <tr><td>Endométrio</td><td>Epitélio colunar + glândulas + estroma</td><td><b>Funcional</b> (artérias espiraladas, descama) × <b>basal</b> (artérias retas, regenera). Proliferativa (estrogênio) → secretora (progesterona) → queda da progesterona → as espiraladas contraem → menstruação</td></tr>
+    <tr><td>Miométrio · perimétrio</td><td>Músculo liso · serosa</td><td>—</td></tr>
+    <tr><td>Colo</td><td>Endocérvice colunar mucossecretora; ectocérvice estratificada</td><td><b>Zona de transformação</b> entre elas (alvo do HPV <span class="cg">CG</span>)</td></tr>
+    <tr><td>Vagina</td><td>Estratificado pavimentoso <b>não queratinizado</b>, rico em glicogênio</td><td><b>Sem glândulas</b></td></tr>
+    <tr><td>Tuba</td><td>Pregas, células ciliadas e secretoras</td><td>Transporte do ovócito</td></tr>
+    <tr><td>Ovário</td><td>Córtex com folículos (primordial, primário, secundário/antral, de Graaf) e corpo lúteo; medula vascular</td><td><b>Duas células:</b> teca (LH → andrógenos) → granulosa (FSH → aromatase → estradiol). Corpo lúteo → progesterona (~14 dias ou mantido pelo hCG)</td></tr>
+    <tr><td>Lábio maior × menor</td><td>Maior: pele queratinizada, pelos, gordura · menor: pouco queratinizado, sebáceas sem pelos, sem gordura</td><td>CEC de vulva nasce dos queratinócitos</td></tr>
+    <tr><td>Linfonodo</td><td>Cápsula → seio subcapsular → córtex (folículos B) → paracórtex (T, vênulas de endotélio alto) → medula</td><td><b>Cordão medular</b> (células) × <b>seio medular</b> (linfa)</td></tr>
+  </table></div>
+  <h3>Embriologia</h3>
+  <div class="tw"><table>
+    <tr><th>Indiferenciado</th><th>Mulher</th><th>Homem</th></tr>
+    <tr><td>Tubérculo genital</td><td>Clitóris</td><td>Glande e corpo do pênis</td></tr>
+    <tr><td>Pregas urogenitais</td><td>Lábios menores</td><td>Uretra esponjosa (falha → hipospádia)</td></tr>
+    <tr><td>Saliências labioescrotais</td><td>Lábios maiores</td><td>Escroto</td></tr>
+    <tr><td>Seio urogenital</td><td>Vestíbulo, Bartholin, 2/3 inferiores da vagina (bulbos sinovaginais)</td><td>Próstata, bulbouretrais, uretra</td></tr>
+    <tr><td>Ductos de Müller (paramesonéfricos)</td><td>Tubas (porção cranial), útero e 1/3 superior da vagina (porções caudais fundidas)</td><td>Regridem (AMH)</td></tr>
+    <tr><td>Ductos de Wolff (mesonéfricos)</td><td>Regridem</td><td>Epidídimo, deferente, vesícula seminal, ejaculatório</td></tr>
+  </table></div>
+  <p>Sem SRY e sem DHT, o desenvolvimento segue o feminino. Falhas de fusão dos ductos de Müller: <b>didelfo</b> (não fundiu), <b>bicorno</b> (fusão incompleta), <b>septado</b> (septo não reabsorvido).</p>
+  <div class="box clin"><span class="tag">Clínica</span><ul>
+    <li>Gravidez ectópica rota: sangue na escavação de Douglas, punção pelo fórnice posterior (culdocentese).</li>
+    <li>Histerectomia: risco de lesar o ureter sob a a. uterina. Ooforectomia: ureter junto aos vasos ovarianos.</li>
+    <li>Câncer de vulva → inguinais; câncer de ovário → para-aórticos.</li></ul></div>
+</section>
+
+<!-- ================= ENDÓCRINO -->
+<section id="endo">
+  <div class="sh"><h2>Sistema endócrino</h2><span class="prio p-hi">alto</span></div>
+  <p class="eixo">Para cada glândula, a anatomia (posição, origem e irrigação) explica como ela adoece. A química do hormônio define onde fica o receptor.</p>
+  <h3>Princípios <span class="src">END</span></h3>
+  <div class="tw"><table>
+    <tr><th>Classe</th><th>Exemplos</th><th>Comportamento</th></tr>
+    <tr><td>Peptídicos</td><td>Insulina, glucagon, PTH, ADH, ocitocina, hormônios hipofisários</td><td>Grânulos, circulam livres, meia-vida curta, receptor de <b>membrana</b></td></tr>
+    <tr><td>Esteroides</td><td>Cortisol, aldosterona, sexuais, calcitriol</td><td>Do colesterol, não armazenados, ligados a proteínas, receptor <b>intracelular</b></td></tr>
+    <tr><td>Aminas</td><td>Catecolaminas; T3/T4</td><td>Da tirosina. Catecolaminas agem como peptídicos; T3/T4 como esteroides (receptor nuclear)</td></tr>
+  </table></div>
+  <p class="full"><b>Segundos mensageiros:</b> Gs (↑AMPc): ACTH, TSH, FSH, LH, PTH, glucagon, ADH-V2, β · Gi (↓AMPc): somatostatina, dopamina D2, α2 · Gq (IP3/DAG/Ca²⁺): TRH, GnRH, ocitocina, ADH-V1, angiotensina II, α1 · tirosina-quinase: insulina, IGF-1 · JAK/STAT: GH, prolactina · guanilato-ciclase: ANP, NO. <b>Feedback negativo</b> é a regra; positivo é exceção (pico de estradiol → pico de LH; ocitocina no parto). Dosar trófico + periférico localiza a lesão: TSH ↑ + T4 ↓ = primário; TSH normal ou ↓ + T4 ↓ = central.</p>
+
+  <h3>Hipotálamo e hipófise</h3>
+  <ul>
+    <li>Sela túrcica do esfenoide. Acima: <b>quiasma óptico</b>; lados: seios cavernosos (carótida interna + III, IV, V1, V2, VI); abaixo: seio esfenoidal (acesso transesfenoidal).</li>
+    <li><b>Adeno-hipófise</b> = bolsa de Rathke (<b>ectoderma oral</b>, teto do estomodeu): pars distalis, intermedia e tuberalis. Restos → <b>craniofaringioma</b>. <b>Neuro-hipófise</b> = infundíbulo (<b>neuroectoderma do diencéfalo</b>), continua ligada ao hipotálamo.</li>
+    <li><b>Sistema porta:</b> aa. hipofisárias superiores → plexo primário na eminência mediana → veias porta na haste → plexo secundário na adeno. Os hormônios hipotalâmicos chegam concentrados.</li>
+    <li><b>Adeno, células:</b> acidófilas = somatotrofos (GH) e lactotrofos (PRL); basófilas = <b>FSH, LH, ACTH, TSH</b> ("B-FLAT"); cromófobas. ACTH vem da POMC.</li>
+    <li><b>Neuro:</b> <b>sem corpos de neurônios</b>; axônios amielínicos dos núcleos supraóptico (ADH) e paraventricular (ocitocina), <b>pituícitos</b> (glia) e <b>corpos de Herring</b> (dilatações com hormônio armazenado).</li>
+    <li><b>Hormônios hipotalâmicos:</b> TRH → TSH (e PRL) · CRH → ACTH · GnRH pulsátil → FSH/LH · GHRH → GH · somatostatina ↓ GH · <b>dopamina ↓ prolactina</b> (o único controle predominantemente inibitório: cortar a haste <b>aumenta</b> a PRL).</li>
+    <li>GH age via IGF-1 (fígado); excesso antes do fechamento epifisário = gigantismo, depois = acromegalia.</li>
+  </ul>
+  <div class="box clin"><span class="tag">Clínica da hipófise</span><ul>
+    <li>Macroadenoma suprasselar → comprime o centro do quiasma (fibras nasais) → <b>hemianopsia bitemporal</b>.</li>
+    <li><b>Sheehan:</b> hipófise aumentada na gestação + hemorragia pós-parto → necrose → falha da lactação (1º sinal).</li>
+    <li><b>Diabetes insípido</b> após lesão só da neuro-hipófise costuma ser <b>transitório</b>: os corpos celulares estão no hipotálamo, e os axônios voltam a liberar ADH mais acima (haste, eminência mediana). Lesão alta → permanente.</li>
+    <li>SIADH → hiponatremia euvolêmica com urina concentrada.</li></ul></div>
+
+  <h3>Pineal</h3>
+  <p>Pinealócitos + astrócitos + <b>areia cerebral</b> (corpora arenacea, calcificações). Melatonina, comandada pela luz: retina → núcleo supraquiasmático → simpático → pineal. Origem: teto do diencéfalo (epitálamo) <span class="cg">CG</span>. Tumor da pineal → síndrome de Parinaud.</p>
+
+  <h3>Tireoide</h3>
+  <ul>
+    <li><b>Anatomia:</b> C5–T1; istmo sobre o 2º–4º anel traqueal; lobo piramidal possível; presa pela fáscia pré-traqueal (sobe na deglutição). <b>A. tireoidiana superior</b> (1º ramo da carótida externa, junto do ramo externo do laríngeo superior) e <b>inferior</b> (tronco tireocervical, cruza o <b>laríngeo recorrente</b>, irriga as paratireoides); ima (~10%).</li>
+    <li><b>Embriologia:</b> a <b>1ª glândula endócrina</b> a se formar (~24º dia). Espessamento do <b>endoderma do assoalho da faringe</b>, entre tubérculo ímpar e cópula (futuro <b>forame cego</b>) → desce pelo <b>ducto tireoglosso</b> → posição na 7ª semana; folículos e coloide na 10ª–11ª. Restos: lobo piramidal, <b>cisto do ducto tireoglosso</b> (linha média, sobe ao protrair a língua), tireoide lingual. Células C: corpo ultimobranquial (4ª bolsa).</li>
+    <li><b>Histologia:</b> folículos de epitélio simples (cúbico; <b>achatado em repouso, colunar quando estimulado</b>) com coloide (tireoglobulina); <b>células C</b> claras entre os folículos (calcitonina).</li>
+    <li><b>Síntese:</b> NIS capta iodeto (basolateral) → pendrina (apical) → <b>TPO</b> oxida, organifica (MIT, DIT) e acopla (DIT+DIT = T4; MIT+DIT = T3) → endocitose → proteólise → ~90% T4 → desiodases periféricas fazem T3. O receptor de TSH fica na membrana <b>basolateral</b>.</li>
+    <li><b>Graves:</b> anticorpo que <b>estimula</b> o receptor de TSH → epitélio colunar, coloide escasso com bordas festonadas, T3/T4 ↑, TSH suprimido. <b>Hashimoto:</b> anti-TPO, hipotireoidismo.</li>
+    <li>Lesão do recorrente → rouquidão (bilateral → estridor). Ramo externo do laríngeo superior → perda dos agudos.</li>
+  </ul>
+
+  <h3>Paratireoides e cálcio</h3>
+  <ul>
+    <li>Geralmente 4, na face posterior da tireoide; irrigadas pela tireoidiana inferior.</li>
+    <li><b>Paradoxo embriológico:</b> superiores = <b>4ª bolsa</b>; inferiores = <b>3ª bolsa</b>, que descem junto com o timo (trajeto mais longo; podem parar no mediastino).</li>
+    <li><b>Histologia:</b> cordões compactos, <b>sem folículos e sem coloide</b>: células <b>principais</b> (pequenas, PTH), <b>oxífilas</b> (grandes, acidófilas, mitocôndrias), adipócitos no adulto.</li>
+    <li><b>PTH</b> (Ca²⁺ ionizado ↓, via CaSR): osso → osteoblastos ↑ RANKL → osteoclastos; rim distal → ↑ reabsorção de Ca²⁺; rim proximal → <b>fosfatúria</b> e ↑ 1α-hidroxilase; intestino via calcitriol.</li>
+    <li><b>Vitamina D:</b> pele (UVB) → fígado (25-OH) → rim, TCP (1α-OH = calcitriol).</li>
+    <li>Pós-tireoidectomia: hipocalcemia (Chvostek, Trousseau). Na DRC: hiperparatireoidismo secundário.</li>
+  </ul>
+
+  <h3>Suprarrenais</h3>
+  <ul>
+    <li>Retroperitoneais, no polo superomedial do rim, dentro da fáscia de Gerota. D piramidal (atrás da VCI); E semilunar.</li>
+    <li><b>Três artérias</b> (frênica inferior, aorta, renal) e <b>uma veia</b>: D → VCI (curta); E → veia renal E.</li>
+    <li><b>Origem dupla:</b> córtex = <b>mesoderma</b> (epitélio celômico); medula = <b>crista neural</b> (cromafins = neurônios simpáticos pós-ganglionares modificados).</li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th>Zona (fora → dentro)</th><th>Arranjo</th><th>Hormônio</th><th>Regulador</th></tr>
+    <tr><td>Glomerulosa</td><td>Arcos e ninhos sob a cápsula</td><td>Aldosterona</td><td><b>Angiotensina II e K⁺</b></td></tr>
+    <tr><td>Fasciculada</td><td>Cordões retos de células claras com lipídios (espongiócitos)</td><td>Cortisol</td><td>ACTH</td></tr>
+    <tr><td>Reticulada</td><td>Cordões anastomosados, células menores e escuras</td><td>Andrógenos</td><td>ACTH</td></tr>
+    <tr><td>Medula</td><td>Células cromafins basófilas, veia central</td><td>Adrenalina (~80%), noradrenalina</td><td>Simpático pré-ganglionar; o cortisol do córtex induz a PNMT</td></tr>
+  </table></div>
+  <p>Mnemônico: "sal, açúcar, sexo". <b>Addison</b>: hipotensão, hipoNa, hiperK, hiperpigmentação (ACTH ↑). <b>Cushing</b>: obesidade central, estrias, hiperglicemia. <b>Conn</b>: HAS + hipoK + <b>renina suprimida</b> (glomerulosa). <b>Feocromocitoma</b>: crises de HAS, cefaleia, sudorese, palpitação. Deficiência de 21-hidroxilase: virilização.</p>
+
+  <h3>Pâncreas endócrino</h3>
+  <ul>
+    <li>Ilhotas = 1–2% da massa, mais na cauda; drenam para a porta.</li>
+    <li><b>Secreção de insulina:</b> glicose entra pelo GLUT2 (material do professor; o MedLab aponta GLUT1 no humano) → ↑ ATP/ADP → <b>fecha o canal K⁺-ATP</b> → despolariza → abre canais de Ca²⁺ dependentes de voltagem → <b>influxo de Ca²⁺ dispara a exocitose</b>. Sulfonilureias fecham o K⁺-ATP. Pró-insulina → insulina + peptídeo C.</li>
+    <li>Insulina (tirosina-quinase): GLUT4 no músculo e na gordura, glicogênese, lipogênese, <b>leva K⁺ para dentro da célula</b>. Glucagon (Gs): glicogenólise, gliconeogênese, cetogênese.</li>
+    <li>DM1: autoimune, peptídeo C baixo, cetoacidose. DM2: resistência + falência de β.</li>
+  </ul>
+  <h3>Quadro-resumo <span class="src">END</span></h3>
+  <div class="tw"><table>
+    <tr><th>Glândula</th><th>Origem</th><th>Irrigação-chave</th><th>Correlação</th></tr>
+    <tr><td>Hipófise</td><td>Rathke (adeno); infundíbulo (neuro)</td><td>Hipofisárias; sistema porta</td><td>Hemianopsia bitemporal, Sheehan, craniofaringioma</td></tr>
+    <tr><td>Tireoide</td><td>Endoderma (forame cego)</td><td>Tireoidianas sup. e inf.</td><td>Recorrente, cisto tireoglosso</td></tr>
+    <tr><td>Paratireoides</td><td>3ª bolsa (inf.) e 4ª (sup.)</td><td>Tireoidiana inferior</td><td>Hipocalcemia pós-tireoidectomia; hiperPTH na DRC</td></tr>
+    <tr><td>Suprarrenal</td><td>Mesoderma (córtex); crista neural (medula)</td><td>3 artérias; veia D → VCI, E → renal E</td><td>Addison, Cushing, Conn, feocromocitoma</td></tr>
+    <tr><td>Pâncreas endócrino</td><td>Endoderma (brotos)</td><td>Gastroduodenal, AMS, esplênica</td><td>Diabetes, pâncreas anular</td></tr>
+    <tr><td>Testículo / ovário</td><td>Crista gonadal</td><td>Aorta; v. testicular E → renal E</td><td>Varicocele E; metástase para-aórtica</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= CASO -->
+<section id="caso">
+  <div class="sh"><h2>Caso M.S.A.: integração</h2><span class="prio p-hi">ponte</span></div>
+  <p>62 anos. CEC de vulva (2018) → colelitíase e colecistite crônica (2021–23) → colecistectomia com lesão do fígado e do pâncreas, pancreatite, LRA (2024) → DRC G4, HAS, anemia (2025–26).</p>
+  <div class="tw"><table>
+    <tr><th>Achado</th><th>Estrutura</th><th>Mecanismo</th></tr>
+    <tr><td>Dor após gordura, Murphy +, sem icterícia</td><td>Vesícula, CCK, colédoco pérvio</td><td>CCK contrai a vesícula contra o cálculo; o problema estava no cístico</td></tr>
+    <tr><td>Hematoma subcapsular</td><td>Cápsula de Glisson, leito (IVb/V)</td><td>Leito com adventícia, sem serosa</td></tr>
+    <tr><td>Pancreatite, coleção</td><td>Cabeça do pâncreas, bolsa omental, pararrenal anterior</td><td>Enzimas ativadas → necrose gordurosa → SIRS → hipoperfusão</td></tr>
+    <tr><td>LRA → DRC</td><td>TCP e ramo espesso</td><td>Isquemia tubular (plausível; sem biópsia) → perda de néfrons, que não se repõem</td></tr>
+    <tr><td>Proteinúria</td><td>Podócitos e MBG</td><td>Barreira lesada</td></tr>
+    <tr><td>PA 160×95</td><td>Células JG</td><td>SRAA + retenção de Na⁺ e água</td></tr>
+    <tr><td>Hb 9,2</td><td>Fibroblastos peritubulares</td><td>Menos EPO</td></tr>
+    <tr><td>Ca 8,1 · P 5,2</td><td>TCP + paratireoide</td><td>Menos calcitriol, fosfato retido → PTH ↑ (a investigar)</td></tr>
+    <tr><td>K 5,4</td><td>Ducto coletor</td><td>Menos secreção de K⁺</td></tr>
+    <tr><td>Edema</td><td>Rim + linfáticos</td><td>Retenção de Na⁺/água + proteinúria + linfadenectomia inguinal</td></tr>
+  </table></div>
+  <p class="muted" style="font-size:.86rem">Ao escrever: separe o que o prontuário mostra, a relação anatômica e o mecanismo plausível. Não afirme necrose tubular comprovada, síndrome nefrótica ou hiperparatireoidismo confirmado; esses dados não foram dosados.</p>
+</section>
+
+<!-- ================= AJUSTES -->
 <section id="ajustes">
-  <div class="sh"><h2>Ajustes nas suas anotações</h2><span class="mono muted">conferido contra o material do professor</span></div>
-  <div class="box fix"><span class="tag">Corrija antes da prova</span>
-  <ul>
-    <li><b>"Tireoide → 3º e 4º arco faríngeo"</b> (18/11): está errado. A tireoide vem do <b>assoalho da faringe</b>, no forame cego. 3ª e 4ª <b>bolsas</b> são as paratireoides (e o timo, na 3ª).</li>
-    <li><b>Intestino grosso "não possui glândulas, é tudo ducto"</b> (04/11): os espaços brancos são as <b>criptas</b> (glândulas intestinais) e o muco das caliciformes, e não ductos. O que falta no colo são as <b>vilosidades</b>.</li>
-    <li><b>Jejuno "diferenciar pela presença de glândulas na submucosa"</b>: glândula na submucosa é do <b>duodeno</b> (Brunner). O jejuno se reconhece justamente por não ter Brunner nem placas de Peyer.</li>
-    <li><b>"Células de GALT"</b>: GALT é o tecido linfoide associado ao intestino. O que você marcou na lâmina do duodeno é um <b>nódulo linfoide</b>, e não um tipo de célula.</li>
-    <li><b>Medula renal "epitélio simples cúbico"</b> (25/11): também tem o <b>pavimentoso</b> do segmento delgado. É o par que confunde com capilar.</li>
-    <li><b>Nomes:</b> Glisson (não "Lissow") · Kupffer (não "Kampfi") · von Ebner (não "Van Weber") · Brunner (não "Brenner").</li>
-    <li><b>Ordem dos ductos pancreáticos:</b> ácino → intercalar → intralobular → interlobular → principal.</li>
+  <div class="sh"><h2>Ajustes nas suas anotações</h2></div>
+  <div class="box fix"><span class="tag">Corrija antes da prova</span><ul>
+    <li>Tireoide vem do <b>assoalho da faringe</b> (forame cego), e não do "3º e 4º arco". As 3ª e 4ª <b>bolsas</b> formam as paratireoides.</li>
+    <li>Intestino grosso: os espaços claros são <b>criptas</b> e muco das caliciformes, e não ductos. O que falta no colo são as vilosidades.</li>
+    <li>Glândula na submucosa = <b>duodeno</b> (Brunner). O jejuno não tem.</li>
+    <li>GALT é tecido linfoide (nódulo), e não um tipo de célula.</li>
+    <li>Acidófilas e basófilas são da <b>adeno</b>-hipófise.</li>
+    <li>Nomes: Glisson, Kupffer, von Ebner, Brunner.</li>
   </ul></div>
-  <div class="box fix"><span class="tag">No caderno de histologia de 24 páginas (o que está no MedLab)</span>
-  <ul>
-    <li>Acidófilas e basófilas são células da <b>adeno-hipófise</b>. A anotação que as coloca na neuro-hipófise está errada; a neuro tem axônios, pituícitos e corpos de Herring.</li>
-    <li>A foto de embrião marcada "8 dias" não pode ter esse dia: com 8 dias não existem alça intestinal nem fígado. Use a foto só para reconhecer as estruturas.</li>
-    <li>Na foto da tireoide dá para ver folículos e coloide, mas não dá para garantir que uma célula específica seja célula C.</li>
-  </ul></div>
-  <p class="muted">Não encontrei conflito entre a apostila e o roteiro da prática. As duas são do mesmo professor e dizem a mesma coisa em todos os pontos que cruzei. O Guia de Estudo e a aula de anatomia também batem com elas. A única diferença é o ponto de Murphy, explicada na seção do fígado.</p>
 </section>
-
-<footer>
-  Fontes: Guia de Prova MAC II N2 (caso M.S.A.) · Roteiro de Estudo da Prova Prática e Apostila de Morfologia Aplicada (Prof. Dr. Adriano Rios) · slides de Histologia Renal · casos clínicos de anatomia da pelve · suas anotações de 21/10, 04/11, 18/11 e 25/11 e de embriologia urogenital. Do site MedLab do seu colega: Guia de Estudo MAC II N2 (GE), aula "Fígado, Vesícula Biliar e Pâncreas" da Dra. Patrícia G. de Andrade Wollmann (AP) e a página de revisão científica e divergências. Marcado com CG: conhecimento geral (Moore, Ross, Langman).
-</footer>
 </div>
 
+<!-- ======================================================= VÍDEOS -->
+<div class="panel" id="vid">
+  <section style="padding-top:1.2rem">
+    <div class="sh"><h2>Vídeos para reconhecimento visual</h2></div>
+    <p>Confirmei o <b>título e o canal</b> de cada vídeo pelo YouTube, e o assunto pela descrição. <b>Não consegui ler as transcrições</b>: o YouTube bloqueia leitura automática a partir deste ambiente. Assista conferindo com a revisão; se algo divergir, vale o material do professor.</p>
+    <p class="muted" style="font-size:.86rem">Ordem sugerida: primeiro os de lâmina (UFS, curtos), depois os de anatomia e por último os de embriologia. <span class="lang">EN</span> = em inglês, útil pela animação.</p>
+    <div id="videoList"></div>
+  </section>
+</div>
+
+<!-- ======================================================= SIMULADO -->
+<div class="panel" id="sim">
+  <section style="padding-top:1.2rem">
+    <div class="sh"><h2>Simulado objetivo</h2><span class="mono muted">estilo ENAMED, como a apostila</span></div>
+    <p>Marque uma alternativa: a correção abre na hora, com o porquê de cada opção. As respostas ficam salvas neste navegador.</p>
+    <div class="score" id="score"></div>
+    <div class="bar" id="fTema"></div>
+    <div class="bar" id="fLvl"></div>
+    <div class="bar" id="fOther"></div>
+    <div id="qs"></div>
+  </section>
+</div>
+
+<!-- ======================================================= DISCURSIVAS -->
+<div class="panel" id="dis">
+  <section style="padding-top:1.2rem">
+    <div class="sh"><h2>Discursivas</h2></div>
+    <p>Escreva a resposta antes de abrir o modelo. Os critérios seguem o formato de pontuação por item (0,5 + 0,5). Seu rascunho fica salvo neste navegador.</p>
+    <div id="ds"></div>
+  </section>
+</div>
+
+<div class="wrap"><footer>
+  Fontes: Guia de Prova MAC II N2 · Roteiro da Prova Prática e Apostila de Morfologia Aplicada (Prof. Dr. Adriano Rios) · slides de Histologia Renal · casos de anatomia da pelve · suas anotações · do site MedLab: Guia de Estudo N2 (GE), aula de fígado, vesícula e pâncreas da Dra. Patrícia G. de Andrade Wollmann (AP), apostila e aula de Sistema Endócrino (END), revisão de divergências. CG: Moore, Ross & Pawlina, Langman.
+</footer></div>
+
+<script src="revisao-n2-q.js"></script>
+<script src="revisao-n2-d.js"></script>
 <script>
 (function(){
-  var KEY_FAST='n2-fast', KEY_CHECK='n2-check';
-  function get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }
-  function set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
-  var btn=document.getElementById('fastBtn');
-  function applyFast(on){ document.body.classList.toggle('fast',on); btn.setAttribute('aria-pressed',on?'true':'false') }
-  applyFast(get(KEY_FAST)==='1');
-  btn.addEventListener('click',function(){ var on=btn.getAttribute('aria-pressed')!=='true'; applyFast(on); set(KEY_FAST,on?'1':'0') });
-  var saved={}; try{ saved=JSON.parse(get(KEY_CHECK)||'{}')||{} }catch(e){ saved={} }
-  var boxes=document.querySelectorAll('#checkList input[type=checkbox]');
-  boxes.forEach(function(b){ if(saved[b.id]) b.checked=true; b.addEventListener('change',function(){ saved[b.id]=b.checked; set(KEY_CHECK,JSON.stringify(saved)) }) });
-  window.addEventListener('beforeprint',function(){ document.querySelectorAll('details').forEach(function(d){ d.open=true }); document.body.classList.remove('fast') });
+  var $=function(s){return document.querySelector(s)};
+  var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  /* abas */
+  var tabs=document.querySelectorAll('.tabs button[role=tab]');
+  function show(p){tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.p===p))});document.querySelectorAll('.panel').forEach(function(x){x.classList.toggle('on',x.id===p)});store.set('n2-tab',p)}
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.p);window.scrollTo(0,0)})});
+  var saved=store.get('n2-tab','rev'); if(document.getElementById(saved)) show(saved);
+  /* rápido */
+  var fb=$('#fastBtn');
+  function applyFast(on){document.body.classList.toggle('fast',on);fb.setAttribute('aria-pressed',on?'true':'false')}
+  applyFast(store.get('n2-fast',false));
+  fb.addEventListener('click',function(){var on=fb.getAttribute('aria-pressed')!=='true';applyFast(on);store.set('n2-fast',on)});
+  window.addEventListener('beforeprint',function(){document.body.classList.remove('fast');document.querySelectorAll('details').forEach(function(d){d.open=true})});
+
+  /* vídeos */
+  var V=[
+   ["Urinário",[
+    ["kbSIMYMnvdU","Sistema Excretor 02 · Histologia dos Rins P1 (Néfrons)","Medicina Resumida","Néfron, corpúsculo e túbulos: base da barreira e do TCP × TCD."],
+    ["DwtBDpRZ3T0","Histologia do Sistema Urinário","Rafael Gianella Mondadori (UFPel)","Rim, ureter, bexiga, glomérulo e aparelho justaglomerular em lâmina."],
+    ["warSSvgDyPU","Sistema Excretor 01 · Introdução e Anatomia","Medicina Resumida","Rins, ureteres, bexiga e uretra: posição, envoltórios, hilo."],
+    ["qtF4j0dXl8c","Anatomia dos rins e bexiga (aula prática)","Anatomia Kura","Córtex, medula, pirâmides e colunas na peça."],
+    ["cLepFhXJ2zY","Embriologia do sistema urinário","Profa. Veronica Villar","Pronefro, mesonefro, metanefro, broto ureteral e blastema."],
+    ["i9K-TyQ5u-8","Lockdown Embryology #14: Urinary System","Alice Roberts","Rim definitivo do metanefro e sistema coletor do broto ureteral.",1]]],
+   ["Digestório",[
+    ["Z23j5qp-c9c","Sistema Digestório 12 · Histologia e Fisiologia do estômago","Medicina Resumida","Glândulas fúndicas, parietal × principal, secreção ácida."],
+    ["fUgnZm7bf0s","Histologia da parede do estômago","Kenhub","As quatro túnicas e as células da mucosa gástrica."],
+    ["1tWENzDh2ds","Histologia do Intestino Delgado","LabMeM UFS Lagarto","Lâmina em HE: vilosidades, criptas, Brunner."],
+    ["luD36O2R_IQ","Histologia do Intestino Grosso","LabMeM UFS Lagarto","Lâmina em HE: criptas retas e caliciformes."],
+    ["8KNLSaDizHs","Embriologia do Sistema Digestório · Intestino médio","Profa. Veronica Villar","Alça intestinal, herniação e rotação."],
+    ["owKnUgoFqiA","3D Midgut Embryology · Rotation of Midgut","MedicoVisual","Animação da rotação de 270° em torno da AMS. Um comentário aponta diferença com o Langman na ordem das rotações: confira com a revisão.",1]]],
+   ["Fígado, vias biliares e pâncreas",[
+    ["_t8YLv4jg3o","Histologia do Fígado · Lâmina","LabMeM UFS Lagarto","Lóbulo, veia central, espaço porta em HE."],
+    ["P_Zfd1h7H0w","Fígado e anatomia segmentar hepática","Dissecando · PUC Minas Betim","Couinaud e linha de Cantlie."],
+    ["WOmBCdSZpzA","Anatomia do fígado e ligamentos + vesícula e ductos biliares","Anatomia e Arte","Peça: ligamentos, face visceral, vias biliares."],
+    ["uaaMprJ63k0","Resumão de Anatomia das Vias Biliares","Prof. Dr. Marcos M. Junior","Vias biliares com correlação clínica (Calot, colédoco)."],
+    ["LXOwBipjH6Q","Sistema Digestório 4/5 · Fígado, Vesícula Biliar e Pâncreas","Natalia Reinecke","Anatomia dos órgãos anexos."],
+    ["Ga074hC67_E","Histologia do Pâncreas: Ácinos e Ilhotas","Prof. Roberval Moraes · MedAulas","Ácinos, ductos e ilhotas."],
+    ["5jVwYgqSXGA","Histologia do Pâncreas","LabMeM UFS Lagarto","Lâmina em HE."],
+    ["yNZdW-b9FHI","Embriologia do Sistema Digestório · Fígado, vias biliares e pâncreas","Profa. Veronica Villar","Divertículo hepático e brotos pancreáticos."]]],
+   ["Genital, pelve e períneo",[
+    ["-RvP5GPfhqk","Embriologia · Ductos de Müller e de Wolff","Paula Medeiros","Origem dos aparelhos masculino e feminino."],
+    ["M3M6tmfG4gQ","Embriologia do sistema reprodutor · Testículo e ovário","Profa. Veronica Villar","Gônada indiferenciada, SRY, diferenciação."],
+    ["DGVVii8c-A4","Histologia do Testículo e do Epidídimo","Rafael Gianella Mondadori (UFPel)","Túbulo seminífero, Sertoli, Leydig, epidídimo."],
+    ["ZD11FiLhvFc","Canal Inguinal","Monitoria de Anatomia PUCPR","Limites, conteúdo, trígono de Hesselbach."],
+    ["v_P7rjj3N5s","Anatomia da região inguinal e hérnias inguinais","Kleber Sayeg","Hérnia direta, indireta e femoral."],
+    ["aAtA6ruoweU","Assoalho da Pelve","MedCanal","Diafragma da pelve e relação com o períneo."]]],
+   ["Endócrino e cabeça/pescoço",[
+    ["dPta97rx6ho","Histologia da Hipófise","LabMeM UFS Lagarto","Adeno × neuro-hipófise em HE."],
+    ["g6fQuNdEAFo","Histologia da Tireoide","LAPAT Bahiana","Folículos, coloide, células C."],
+    ["sE1TD6_KFh4","Sistema Endócrino 05 · Suprarrenais","Medicina Resumida","Anatomia, zonas do córtex e medula."],
+    ["zCrpGo7IG6c","Histology of Thyroid, Parathyroid, Adrenal, and Pineal","DaVinci Academy","As quatro glândulas em lâmina, numa aula só.",1],
+    ["JYrUbXpids0","Embriologia das glândulas endócrinas","Profa. Veronica Villar","Hipófise, tireoide e suprarrenal."],
+    ["BI5qBm4txO4","Sistema Nervoso 10 · Bulbo e os pares IX, X, XI e XII","Medicina Resumida","Base do capítulo 1 da apostila."],
+    ["5PWODdwhyOk","Elevação da úvula e reflexo do vômito","Semiologia em Foco","Como o exame do palato localiza a lesão do IX e do X."]]]
+  ];
+  var n=0;
+  $('#videoList').innerHTML=V.map(function(g){return '<h3>'+g[0]+'</h3><div class="vg">'+g[1].map(function(v){n++;return '<div class="vid"><span class="n">'+String(n).padStart(2,'0')+'</span><a href="https://www.youtube.com/watch?v='+v[0]+'" target="_blank" rel="noopener">'+v[1]+'</a>'+(v[4]?'<span class="lang">EN</span>':'')+'<span class="ch">'+v[2]+'</span><span class="why">'+v[3]+'</span></div>'}).join('')+'</div>'}).join('');
+
+  /* simulado */
+  var Q=window.Q||[], D=window.D||[];
+  var KEY='n2-teorica-resp'; var ans=store.get(KEY,{});
+  var F={t:'Todos',n:0,wrong:false,open:false};
+  var LV={1:'Fácil',2:'Médio',3:'Difícil'}, L='ABCDE';
+  var TEMAS=['Todos','Cabeça e pescoço','Digestório','Fígado e pâncreas','Urinário','Genital e pelve','Endócrino','Caso'];
+  Q.sort(function(a,b){return a.n-b.n});
+  Q.forEach(function(q,i){q.num=i+1});
+  function chips(el,items,key){el.innerHTML=items.map(function(it){return '<button class="chip" data-v="'+it[0]+'" aria-pressed="'+(String(F[key])===String(it[0]))+'">'+it[1]+'</button>'}).join('');el.querySelectorAll('button').forEach(function(b){b.onclick=function(){F[key]=key==='n'?+b.dataset.v:b.dataset.v;render()}})}
+  function card(q){
+    var a=ans[q.id], done=a!==undefined;
+    var opts=q.o.map(function(t,i){var c='';if(done){if(i===q.c)c='ok';else if(i===a)c='bad'}return '<button class="opt '+c+'" data-q="'+q.id+'" data-i="'+i+'" '+(done?'disabled':'')+'><span class="L">'+L[i]+'</span><span>'+t+'</span></button>'}).join('');
+    var fbk='';
+    if(done){var ok=a===q.c;fbk='<div class="fb"><div class="v '+(ok?'ok':'bad')+'">'+(ok?'Acertou':'Errou: você marcou '+L[a]+', a correta é '+L[q.c])+'</div><ol>'+q.e.map(function(t,i){return '<li class="'+(i===q.c?'c':'w')+'"><span class="L">'+L[i]+'</span>'+t+'</li>'}).join('')+'</ol><div class="key"><b>Para fixar:</b> '+q.k+'</div></div>'}
+    return '<article class="q" id="q-'+q.id+'"><div class="qh"><span class="n">Questão '+q.num+'</span><span class="tema">'+q.t+'</span>'+(q.caso?'<span class="caso">caso M.S.A.</span>':'')+'<span>'+q.sub+'</span></div><p class="s">'+q.s+'</p><div class="opts">'+opts+'</div>'+fbk+'</article>';
+  }
+  function score(){
+    var ids=Object.keys(ans).filter(function(id){return Q.some(function(q){return q.id===id})});
+    var ok=ids.filter(function(id){var q=Q.find(function(x){return x.id===id});return q.c===ans[id]}).length;
+    var by=function(n){var qs=Q.filter(function(q){return q.n===n&&q.id in ans});var k=qs.filter(function(q){return ans[q.id]===q.c}).length;return qs.length?k+'/'+qs.length:'—'};
+    $('#score').innerHTML='<span>Respondidas <b>'+ids.length+'</b>/'+Q.length+'</span><span>Acertos <b>'+ok+'</b>'+(ids.length?' ('+Math.round(ok/ids.length*100)+'%)':'')+'</span><span>Fácil '+by(1)+'</span><span>Médio '+by(2)+'</span><span>Difícil '+by(3)+'</span>';
+  }
+  function render(){
+    chips($('#fTema'),TEMAS.map(function(t){return [t,t]}),'t');
+    chips($('#fLvl'),[[0,'Todos os níveis'],[1,'Fácil'],[2,'Médio'],[3,'Difícil']],'n');
+    $('#fOther').innerHTML='<button class="chip" id="bWrong" aria-pressed="'+F.wrong+'">Só as que errei</button><button class="chip" id="bOpen" aria-pressed="'+F.open+'">Só não respondidas</button><button class="chip" id="bReset">Zerar respostas</button>';
+    $('#bWrong').onclick=function(){F.wrong=!F.wrong;render()};
+    $('#bOpen').onclick=function(){F.open=!F.open;render()};
+    $('#bReset').onclick=function(e){if(e.target.dataset.c){ans={};store.set(KEY,ans);render()}else{e.target.dataset.c=1;e.target.textContent='Toque de novo para confirmar'}};
+    var list=Q.filter(function(q){return (F.t==='Todos'||(F.t==='Caso'?q.caso:q.t===F.t))&&(!F.n||q.n===F.n)&&(!F.wrong||(q.id in ans&&ans[q.id]!==q.c))&&(!F.open||!(q.id in ans))});
+    var html='',lv=0;
+    list.forEach(function(q){if(q.n!==lv){lv=q.n;html+='<div class="lvl">'+LV[lv]+' <span class="star">'+'★'.repeat(lv)+'</span></div>'}html+=card(q)});
+    $('#qs').innerHTML=html||'<div class="empty">Nenhuma questão com esses filtros.</div>';
+    $('#qs').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var id=b.dataset.q;if(id in ans)return;ans[id]=+b.dataset.i;store.set(KEY,ans);var q=Q.find(function(x){return x.id===id});b.closest('.q').outerHTML=card(q);score()}});
+    score();
+  }
+  render();
+
+  /* discursivas */
+  $('#ds').innerHTML=D.map(function(d,i){return '<article class="q disc"><div class="qh"><span class="n">Discursiva '+(i+1)+'</span><span class="tema">'+d.t+'</span></div><p class="s">'+d.s+'</p><label class="muted" for="dr-'+d.id+'" style="font-size:.8rem">Sua resposta</label><textarea id="dr-'+d.id+'" data-k="'+d.id+'" placeholder="Escreva aqui…"></textarea><details><summary>Ver resposta-modelo e critérios</summary><div><p>'+d.r+'</p><div class="key"><b>Critérios:</b> '+d.crit+'</div></div></details></article>'}).join('');
+  var drafts=store.get('n2-disc',{});
+  document.querySelectorAll('#ds textarea').forEach(function(t){t.value=drafts[t.dataset.k]||'';t.addEventListener('input',function(){drafts[t.dataset.k]=t.value;store.set('n2-disc',drafts)})});
 })();
 </script>
