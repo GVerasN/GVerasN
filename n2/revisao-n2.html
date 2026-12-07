@@ -129,7 +129,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
 <header class="top">
   <span class="mono eyebrow">MAC II · Avaliação N2 · prova teórica</span>
   <h1>Revisão N2: toda a matéria</h1>
-  <p class="lead">Histologia, embriologia e anatomia dos sistemas <b>digestório, urinário, genital e endócrino</b>, mais os nervos IX, X e XII da apostila. O caso da Sra. M.S.A. continua sendo a ponte, mas a prova pode cobrar qualquer parte do conteúdo. A prova teórica tem no mínimo 8 questões, metade objetivas e metade discursivas.</p>
+  <p class="lead">Histologia, embriologia e anatomia dos sistemas <b>digestório, urinário, genital e endócrino</b>, mais os nervos IX, X e XII da apostila. O caso da Sra. M.S.A. continua sendo a ponte, mas a prova pode cobrar qualquer parte do conteúdo. A prova do semestre passado teve 20 objetivas (casos clínicos com correlação anatomo-histo-embriológica) e 5 discursivas com itens a/b/c, incluindo fisiologia (ereção, ovulação). O simulado segue esse padrão.</p>
   <p class="muted" style="font-size:.84rem">Legenda: <span class="star">★</span> destacado pelo professor · <span class="cg">CG</span> completei com conhecimento geral · <span class="src">GE</span> Guia de Estudo N2 · <span class="src">AP</span> aula de anatomia da Dra. Patrícia · <span class="src">END</span> apostila de Sistema Endócrino · botão <b>Rápido</b> esconde os detalhes.</p>
 </header>
 
@@ -770,8 +770,9 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
 <!-- ======================================================= SIMULADO -->
 <div class="panel" id="sim">
   <section style="padding-top:1.2rem">
-    <div class="sh"><h2>Simulado objetivo</h2><span class="mono muted">estilo ENAMED, como a apostila</span></div>
-    <p>Marque uma alternativa: a correção abre na hora, com o porquê de cada opção. As respostas ficam salvas neste navegador.</p>
+    <div class="sh"><h2>Simulado objetivo</h2><span class="mono muted">no padrão da prova anterior</span></div>
+    <p>100 questões no formato da prova do semestre passado: caso clínico curto e quatro afirmações de correlação anatomo-histo-embriológica, com só uma correta. As 20 objetivas daquela prova estão incluídas (chip <b>Prova anterior</b>, com o gabarito oficial corrigido) e as outras 80 são novas.</p>
+    <p class="muted" style="font-size:.86rem">Em <b>Todos</b> a ordem é aleatória. Ao escolher um sistema, as questões vão do fácil ao difícil. <b>Sortear prova</b> monta 20 questões como a prova real (0,10 nas 10 primeiras, 0,15 nas 10 últimas). A correção abre na hora e as respostas ficam salvas neste navegador.</p>
     <div class="score" id="score"></div>
     <div class="bar" id="fTema"></div>
     <div class="bar" id="fLvl"></div>
@@ -784,7 +785,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
 <div class="panel" id="dis">
   <section style="padding-top:1.2rem">
     <div class="sh"><h2>Discursivas</h2></div>
-    <p>Escreva a resposta antes de abrir o modelo. Os critérios seguem o formato de pontuação por item (0,5 + 0,5). Seu rascunho fica salvo neste navegador.</p>
+    <p>No formato da prova anterior: caso clínico e itens a/b/c com o valor de cada um. As 5 primeiras são as discursivas da prova do semestre passado, com resposta-modelo; as outras 15 são novas. Escreva antes de abrir o modelo. Seu rascunho fica salvo neste navegador.</p>
     <div id="ds"></div>
   </section>
 </div>
@@ -857,19 +858,20 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
 
   /* simulado */
   var Q=window.Q||[], D=window.D||[];
-  var KEY='n2-teorica-resp'; var ans=store.get(KEY,{});
-  var F={t:'Todos',n:0,wrong:false,open:false};
+  var KEY='n2-teorica-resp2'; var ans=store.get(KEY,{});
+  var F={t:'Todos',n:0,wrong:false,open:false,exam:null};
   var LV={1:'Fácil',2:'Médio',3:'Difícil'}, L='ABCDE';
-  var TEMAS=['Todos','Cabeça e pescoço','Digestório','Fígado e pâncreas','Urinário','Genital e pelve','Endócrino','Caso'];
-  Q.sort(function(a,b){return a.n-b.n});
-  Q.forEach(function(q,i){q.num=i+1});
-  function chips(el,items,key){el.innerHTML=items.map(function(it){return '<button class="chip" data-v="'+it[0]+'" aria-pressed="'+(String(F[key])===String(it[0]))+'">'+it[1]+'</button>'}).join('');el.querySelectorAll('button').forEach(function(b){b.onclick=function(){F[key]=key==='n'?+b.dataset.v:b.dataset.v;render()}})}
+  var TEMAS=['Todos','Prova anterior','Digestório','Fígado e pâncreas','Urinário','Genital e pelve','Endócrino','Cabeça e pescoço'];
+  /* ordem: "Todos" = aleatória (embaralha de novo no botão); tema = fácil → difícil; prova anterior = ordem original */
+  var R={};function shuffle(){Q.forEach(function(q){R[q.id]=Math.random()})}shuffle();
+  function pick20(){var a=Q.slice().sort(function(){return Math.random()-.5});var e=a.filter(function(q){return q.n<3}).slice(0,10),h=a.filter(function(q){return q.n>1&&e.indexOf(q)<0}).slice(0,10);return e.concat(h).map(function(q){return q.id})}
+  function chips(el,items,key){el.innerHTML=items.map(function(it){return '<button class="chip" data-v="'+it[0]+'" aria-pressed="'+(String(F[key])===String(it[0]))+'">'+it[1]+'</button>'}).join('');el.querySelectorAll('button').forEach(function(b){b.onclick=function(){F[key]=key==='n'?+b.dataset.v:b.dataset.v;F.exam=null;render()}})}
   function card(q){
     var a=ans[q.id], done=a!==undefined;
     var opts=q.o.map(function(t,i){var c='';if(done){if(i===q.c)c='ok';else if(i===a)c='bad'}return '<button class="opt '+c+'" data-q="'+q.id+'" data-i="'+i+'" '+(done?'disabled':'')+'><span class="L">'+L[i]+'</span><span>'+t+'</span></button>'}).join('');
     var fbk='';
     if(done){var ok=a===q.c;fbk='<div class="fb"><div class="v '+(ok?'ok':'bad')+'">'+(ok?'Acertou':'Errou: você marcou '+L[a]+', a correta é '+L[q.c])+'</div><ol>'+q.e.map(function(t,i){return '<li class="'+(i===q.c?'c':'w')+'"><span class="L">'+L[i]+'</span>'+t+'</li>'}).join('')+'</ol><div class="key"><b>Para fixar:</b> '+q.k+'</div></div>'}
-    return '<article class="q" id="q-'+q.id+'"><div class="qh"><span class="n">Questão '+q.num+'</span><span class="tema">'+q.t+'</span>'+(q.caso?'<span class="caso">caso M.S.A.</span>':'')+'<span>'+q.sub+'</span></div><p class="s">'+q.s+'</p><div class="opts">'+opts+'</div>'+fbk+'</article>';
+    return '<article class="q" id="q-'+q.id+'"><div class="qh"><span class="n">Questão '+q.num+'</span><span class="tema">'+q.t+'</span>'+(q.p?'<span class="caso">prova anterior · Q'+(+q.id.slice(2))+'</span>':'')+(q.caso?'<span class="caso">caso M.S.A.</span>':'')+'<span>'+q.sub+'</span></div><p class="s">'+q.s+'</p><div class="opts">'+opts+'</div>'+fbk+'</article>';
   }
   function score(){
     var ids=Object.keys(ans).filter(function(id){return Q.some(function(q){return q.id===id})});
@@ -878,15 +880,23 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
     $('#score').innerHTML='<span>Respondidas <b>'+ids.length+'</b>/'+Q.length+'</span><span>Acertos <b>'+ok+'</b>'+(ids.length?' ('+Math.round(ok/ids.length*100)+'%)':'')+'</span><span>Fácil '+by(1)+'</span><span>Médio '+by(2)+'</span><span>Difícil '+by(3)+'</span>';
   }
   function render(){
-    chips($('#fTema'),TEMAS.map(function(t){return [t,t]}),'t');
+    chips($('#fTema'),TEMAS.map(function(t){return [t,t==='Todos'?'Todos (aleatório)':t]}),'t');
     chips($('#fLvl'),[[0,'Todos os níveis'],[1,'Fácil'],[2,'Médio'],[3,'Difícil']],'n');
-    $('#fOther').innerHTML='<button class="chip" id="bWrong" aria-pressed="'+F.wrong+'">Só as que errei</button><button class="chip" id="bOpen" aria-pressed="'+F.open+'">Só não respondidas</button><button class="chip" id="bReset">Zerar respostas</button>';
+    $('#fOther').innerHTML='<button class="chip" id="bExam" aria-pressed="'+!!F.exam+'">'+(F.exam?'Sair da prova sorteada':'Sortear prova (20 questões)')+'</button><button class="chip" id="bShuf">Embaralhar de novo</button><button class="chip" id="bWrong" aria-pressed="'+F.wrong+'">Só as que errei</button><button class="chip" id="bOpen" aria-pressed="'+F.open+'">Só não respondidas</button><button class="chip" id="bReset">Zerar respostas</button>';
+    $('#bExam').onclick=function(){F.exam=F.exam?null:pick20();if(F.exam){F.t='Todos';F.n=0;F.wrong=false;F.open=false}render();$('#sim').scrollIntoView()};
+    $('#bShuf').onclick=function(){shuffle();if(F.exam)F.exam=pick20();render()};
     $('#bWrong').onclick=function(){F.wrong=!F.wrong;render()};
     $('#bOpen').onclick=function(){F.open=!F.open;render()};
     $('#bReset').onclick=function(e){if(e.target.dataset.c){ans={};store.set(KEY,ans);render()}else{e.target.dataset.c=1;e.target.textContent='Toque de novo para confirmar'}};
-    var list=Q.filter(function(q){return (F.t==='Todos'||(F.t==='Caso'?q.caso:q.t===F.t))&&(!F.n||q.n===F.n)&&(!F.wrong||(q.id in ans&&ans[q.id]!==q.c))&&(!F.open||!(q.id in ans))});
+    var list=F.exam?Q.filter(function(q){return F.exam.indexOf(q.id)>=0}):Q.filter(function(q){return (F.t==='Todos'||(F.t==='Prova anterior'?q.p:q.t===F.t))&&(!F.n||q.n===F.n)&&(!F.wrong||(q.id in ans&&ans[q.id]!==q.c))&&(!F.open||!(q.id in ans))});
+    var byLvl=!F.exam&&F.t!=='Todos'&&F.t!=='Prova anterior';
+    if(F.exam)list.sort(function(a,b){return F.exam.indexOf(a.id)-F.exam.indexOf(b.id)});
+    else if(F.t==='Prova anterior')list.sort(function(a,b){return a.id<b.id?-1:1});
+    else if(byLvl)list.sort(function(a,b){return a.n-b.n||(a.p?0:1)-(b.p?0:1)||(a.id<b.id?-1:1)});
+    else list.sort(function(a,b){return R[a.id]-R[b.id]});
     var html='',lv=0;
-    list.forEach(function(q){if(q.n!==lv){lv=q.n;html+='<div class="lvl">'+LV[lv]+' <span class="star">'+'★'.repeat(lv)+'</span></div>'}html+=card(q)});
+    if(F.exam){var done=list.filter(function(q){return q.id in ans}),ok=done.filter(function(q){return ans[q.id]===q.c}).length;html+='<div class="key" style="margin-bottom:.8rem"><b>Prova sorteada:</b> 20 questões, 10 entre fácil e médio e 10 entre médio e difícil, como na prova anterior. '+(done.length?'Até agora: '+ok+'/'+done.length+'.':'')+' Já respondidas antes aparecem corrigidas; use “Zerar respostas” para refazer do zero.</div>'}
+    list.forEach(function(q,i){q.num=i+1;if(byLvl&&q.n!==lv){lv=q.n;html+='<div class="lvl">'+LV[lv]+' <span class="star">'+'★'.repeat(lv)+'</span></div>'}html+=card(q)});
     $('#qs').innerHTML=html||'<div class="empty">Nenhuma questão com esses filtros.</div>';
     $('#qs').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var id=b.dataset.q;if(id in ans)return;ans[id]=+b.dataset.i;store.set(KEY,ans);var q=Q.find(function(x){return x.id===id});b.closest('.q').outerHTML=card(q);score()}});
     score();
@@ -894,7 +904,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
   render();
 
   /* discursivas */
-  $('#ds').innerHTML=D.map(function(d,i){return '<article class="q disc"><div class="qh"><span class="n">Discursiva '+(i+1)+'</span><span class="tema">'+d.t+'</span></div><p class="s">'+d.s+'</p><label class="muted" for="dr-'+d.id+'" style="font-size:.8rem">Sua resposta</label><textarea id="dr-'+d.id+'" data-k="'+d.id+'" placeholder="Escreva aqui…"></textarea><details><summary>Ver resposta-modelo e critérios</summary><div><p>'+d.r+'</p><div class="key"><b>Critérios:</b> '+d.crit+'</div></div></details></article>'}).join('');
+  $('#ds').innerHTML=D.map(function(d,i){return '<article class="q disc"><div class="qh"><span class="n">Discursiva '+(i+1)+'</span><span class="tema">'+d.t+'</span>'+(d.p?'<span class="caso">prova anterior · Q'+d.id.slice(2)+'</span>':'')+'</div><p class="s">'+d.s+'</p><label class="muted" for="dr-'+d.id+'" style="font-size:.8rem">Sua resposta</label><textarea id="dr-'+d.id+'" data-k="'+d.id+'" placeholder="Escreva aqui…"></textarea><details><summary>Ver resposta-modelo e critérios</summary><div><p>'+d.r+'</p><div class="key"><b>Critérios:</b> '+d.crit+'</div></div></details></article>'}).join('');
   var drafts=store.get('n2-disc',{});
   document.querySelectorAll('#ds textarea').forEach(function(t){t.value=drafts[t.dataset.k]||'';t.addEventListener('input',function(){drafts[t.dataset.k]=t.value;store.set('n2-disc',drafts)})});
 })();
