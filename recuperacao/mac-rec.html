@@ -1,0 +1,569 @@
+<title>Recuperação MAC II</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Mesmo sistema visual da Revisão N2: escuro na tela, claro na impressão, cores da coloração H&E. */
+:root{
+  --bg:#12131b; --surface:#1a1c27; --surface2:#222534; --line:#2e3244;
+  --fg:#e7e5f0; --muted:#a2a3b8; --eosin:#f290b4; --hema:#ab9dff;
+  --hot:#ff8170; --warm:#f3b85e; --cool:#62cbb3; --ok:#5fd38d; --okbg:#173326; --bad:#ff8a80; --badbg:#3a1c1c;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+:root[data-theme="dark"]{ color-scheme:dark }
+@media print{
+  :root{ --bg:#fff; --surface:#fff; --surface2:#f4f3f8; --line:#cfcde0; --fg:#16161f; --muted:#555468;
+    --eosin:#b0356a; --hema:#5a45c8; --hot:#c0392b; --warm:#a8670a; --cool:#127a63; --ok:#16733f; --okbg:#e3f5ea; --bad:#b3261e; --badbg:#fbe4e2; color-scheme:light }
+  .tabs, body::before, .noprint{ display:none !important }
+  .box, table{ break-inside:avoid }
+  .tw{ overflow:visible }
+}
+*{ box-sizing:border-box }
+body{ background:var(--bg); color:var(--fg); font:15px/1.65 var(--f-body); margin:0 }
+body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg) }
+.wrap{ max-width:880px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:0 4rem }
+h1,h2,h3{ font-family:var(--f-display); text-wrap:balance; line-height:1.15; margin:0 }
+h1{ font-size:clamp(1.8rem,5vw,2.5rem); font-weight:700 }
+h2{ font-size:1.45rem; font-weight:700 }
+h3{ font-size:1.12rem; font-weight:700; color:var(--hema); margin-top:1.8rem }
+h4{ font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--eosin); font-weight:500; margin:1.1rem 0 .2rem }
+p{ margin:.55rem 0; max-width:70ch }
+ul,ol{ margin:.4rem 0; padding-left:1.2rem } li{ margin:.22rem 0 }
+b,strong{ color:#fff; font-weight:700 }
+@media print{ b,strong{ color:var(--fg) } }
+a{ color:var(--hema) }
+.mono,.tag{ font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase }
+.muted{ color:var(--muted) }
+header.top{ padding-block:2rem .8rem; display:grid; gap:.6rem }
+.eyebrow{ color:var(--eosin) }
+.lead{ max-width:70ch }
+.goals{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.6rem; margin:.4rem 0 }
+.goal{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.65rem .85rem }
+.goal .k{ font-family:var(--f-mono); font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
+.goal .v{ font-family:var(--f-display); font-size:1.35rem; font-weight:700; font-variant-numeric:tabular-nums }
+.goal .v small{ font-size:.85rem; color:var(--muted); font-weight:500 }
+
+.tabs{ position:sticky; top:env(safe-area-inset-top,0px); z-index:6; background:var(--bg); border-bottom:1px solid var(--line); margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px))); padding:.55rem max(16px, env(safe-area-inset-left,0px)); display:flex; gap:.4rem; overflow-x:auto; scrollbar-width:none }
+.tabs::-webkit-scrollbar{ display:none }
+.tabs button{ font:600 .85rem var(--f-body); background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:8px; padding:.4rem .8rem; cursor:pointer; white-space:nowrap; min-height:38px }
+.tabs button[aria-selected="true"]{ background:var(--eosin); color:#1a0c13; border-color:var(--eosin) }
+button:focus-visible, summary:focus-visible, a:focus-visible{ outline:2px solid var(--hema); outline-offset:2px }
+.panel{ display:none } .panel.on{ display:block }
+section{ padding-top:1.4rem; scroll-margin-top:3.6rem }
+.sh{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem 1rem; border-bottom:1px solid var(--line); padding-bottom:.5rem; margin-bottom:.4rem }
+
+.tw{ overflow-x:auto; margin:.6rem 0; border:1px solid var(--line); border-radius:8px }
+table{ border-collapse:collapse; width:100%; font-size:.86rem; min-width:520px }
+th,td{ text-align:left; vertical-align:top; padding:.45rem .6rem; border-bottom:1px solid var(--line) }
+th{ font-family:var(--f-mono); font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); background:var(--surface); font-weight:500 }
+tr:last-child td{ border-bottom:0 }
+td:first-child{ font-weight:700 }
+.box{ border:1px dashed var(--line); border-radius:8px; padding:.7rem .9rem; margin:.9rem 0; background:var(--surface) }
+.box > .tag{ display:block; margin-bottom:.25rem }
+.trap > .tag{ color:var(--eosin) } .clin > .tag{ color:var(--cool) } .fix > .tag{ color:var(--warm) } .emb > .tag{ color:var(--hema) }
+.box p, .box li{ max-width:none }
+.cg,.src{ font-family:var(--f-mono); font-size:.6rem; border:1px solid currentColor; border-radius:3px; padding:0 .25rem; margin-left:.2rem; vertical-align:2px; white-space:nowrap }
+.cg{ color:var(--warm) } .src{ color:var(--hema) }
+pre.dg{ font:12.5px/1.55 var(--f-mono); background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.7rem .9rem; overflow-x:auto; margin:.7rem 0; color:var(--fg); white-space:pre }
+
+/* plano */
+.day{ background:var(--surface); border:1px solid var(--line); border-radius:12px; margin:.9rem 0; overflow:hidden }
+.day > summary{ list-style:none; cursor:pointer; padding:.75rem 1rem; display:flex; flex-wrap:wrap; gap:.3rem .8rem; align-items:baseline }
+.day > summary::-webkit-details-marker{ display:none }
+.day > summary h3{ margin:0; color:var(--fg); font-size:1.08rem }
+.day > summary .meta{ font-size:.82rem; color:var(--muted) }
+.day > summary .prog{ margin-left:auto; font:500 .72rem var(--f-mono); color:var(--cool) }
+.day.today{ border-color:var(--eosin) }
+.day.today > summary h3::after{ content:" · hoje"; color:var(--eosin); font-size:.8rem }
+.blk{ display:grid; grid-template-columns:auto 5.6rem 1fr; gap:.15rem .7rem; align-items:start; padding:.55rem 1rem; border-top:1px solid var(--line) }
+.blk input{ width:1.15rem; height:1.15rem; margin:.2rem 0 0; accent-color:var(--ok) }
+.blk .h{ font:500 .78rem var(--f-mono); color:var(--muted); padding-top:.15rem; font-variant-numeric:tabular-nums }
+.blk .w b{ display:block }
+.blk .w span{ font-size:.86rem; color:var(--muted) }
+.blk.done .w{ opacity:.55 } .blk.done .w b{ text-decoration:line-through }
+.blk.now{ background:color-mix(in srgb, var(--eosin) 9%, transparent) }
+.k-mac{ color:var(--eosin) } .k-aes{ color:var(--cool) } .k-body{ color:var(--warm) } .k-rev{ color:var(--hema) }
+.pill{ font:500 .62rem var(--f-mono); letter-spacing:.05em; text-transform:uppercase; border:1px solid currentColor; border-radius:3px; padding:0 .3rem; margin-right:.35rem; vertical-align:1px }
+@media (max-width:520px){ .blk{ grid-template-columns:auto 1fr } .blk .h{ grid-column:2 } .blk .w{ grid-column:2 } }
+
+/* leitura */
+.chaps{ display:grid; gap:.45rem; margin:.6rem 0 }
+.chap{ display:grid; grid-template-columns:auto 1fr auto; gap:.2rem .7rem; align-items:center; text-align:left; width:100%; padding:.6rem .8rem; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--fg); font:inherit; cursor:pointer }
+.chap[disabled]{ cursor:default; opacity:.6 }
+.chap .num{ font:700 .75rem var(--f-mono); color:var(--eosin) }
+.chap .ti{ font-weight:700 }
+.chap .st{ font:500 .66rem var(--f-mono); text-transform:uppercase; letter-spacing:.05em; color:var(--muted); white-space:nowrap }
+.chap .st.ok{ color:var(--ok) } .chap .st.go{ color:var(--hema) }
+.chap .sub{ grid-column:2/4; font-size:.8rem; color:var(--muted) }
+.reader{ font-size:1.02rem; line-height:1.75 }
+.reader.big{ font-size:1.14rem }
+.reader p, .reader li{ max-width:68ch }
+.pre{ border:1px solid var(--hema); border-radius:10px; padding:.8rem 1rem; margin:1rem 0; background:color-mix(in srgb, var(--hema) 7%, transparent) }
+.pre .tag{ color:var(--hema) }
+.pre ol{ margin:.4rem 0 }
+.rbar{ display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin:.8rem 0 }
+
+/* chips, questões */
+.bar{ display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin:.5rem 0 }
+.chip{ font:600 .8rem var(--f-body); background:var(--surface); color:var(--fg); border:1px solid var(--line); border-radius:999px; padding:.3rem .75rem; cursor:pointer; min-height:34px }
+.chip[aria-pressed="true"]{ background:var(--surface2); border-color:var(--hema); color:var(--hema) }
+.score{ display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.6rem .9rem; margin:.8rem 0; font-size:.88rem; font-variant-numeric:tabular-nums }
+.score b{ font-size:1.05rem }
+.lvl{ font-family:var(--f-display); font-size:1.1rem; margin:1.6rem 0 .6rem; padding-bottom:.3rem; border-bottom:2px solid var(--line) }
+.q{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem; margin-bottom:.8rem }
+.qh{ display:flex; flex-wrap:wrap; gap:.3rem .6rem; align-items:center; font-size:.78rem; color:var(--muted); margin-bottom:.4rem }
+.qh .n{ color:var(--fg); font-weight:700 }
+.qh .tema{ font-family:var(--f-mono); font-size:.64rem; letter-spacing:.05em; text-transform:uppercase; color:var(--hema); border:1px solid var(--hema); border-radius:3px; padding:0 .3rem }
+.qh .caso{ font-family:var(--f-mono); font-size:.64rem; color:var(--warm); border:1px solid var(--warm); border-radius:3px; padding:0 .3rem }
+.q p.s{ margin:0 0 .7rem; max-width:none }
+.opts{ display:grid; gap:.45rem }
+.opt{ display:flex; gap:.6rem; align-items:flex-start; text-align:left; width:100%; padding:.55rem .7rem; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--fg); font:inherit; font-size:.92rem; cursor:pointer; min-height:42px }
+.opt:hover:not([disabled]){ border-color:var(--hema) }
+.opt .L{ flex:none; width:1.6rem; height:1.6rem; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font:700 .75rem var(--f-mono) }
+.opt[disabled]{ cursor:default }
+.opt.ok{ background:var(--okbg); border-color:var(--ok) } .opt.ok .L{ background:var(--ok); color:#06140c; border-color:var(--ok) }
+.opt.bad{ background:var(--badbg); border-color:var(--bad) } .opt.bad .L{ background:var(--bad); color:#1d0606; border-color:var(--bad) }
+.fb{ margin-top:.7rem; border-top:1px dashed var(--line); padding-top:.6rem; font-size:.9rem }
+.fb .v{ font-weight:700; margin-bottom:.3rem } .fb .v.ok{ color:var(--ok) } .fb .v.bad{ color:var(--bad) }
+.fb ol{ list-style:none; padding:0; margin:.3rem 0 }
+.fb li{ position:relative; padding-left:1.9rem; margin:.35rem 0 }
+.fb li .L{ position:absolute; left:0; top:.1rem; width:1.4rem; text-align:center; border-radius:4px; font:700 .72rem var(--f-mono); background:var(--surface2) }
+.fb li.c .L{ background:var(--ok); color:#06140c }
+.key{ background:var(--surface2); border-radius:6px; padding:.45rem .7rem; margin-top:.5rem }
+.deep{ display:inline-block; margin-top:.5rem; font-size:.86rem }
+.disc textarea{ width:100%; min-height:140px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); font:inherit; padding:.6rem }
+.disc details{ margin-top:.5rem; border:1px solid var(--line); border-radius:8px; background:var(--bg) }
+.disc summary{ cursor:pointer; padding:.5rem .7rem; font-weight:700; color:var(--hema) }
+.disc details > div{ padding:0 .8rem .7rem }
+.empty{ color:var(--muted); text-align:center; padding:2rem }
+.steps{ counter-reset:s; list-style:none; padding:0 }
+.steps > li{ counter-increment:s; position:relative; padding:.55rem .8rem .55rem 2.6rem; margin:.45rem 0; background:var(--surface); border:1px solid var(--line); border-radius:8px; max-width:none }
+.steps > li::before{ content:counter(s); position:absolute; left:.75rem; top:.55rem; font:700 .8rem var(--f-mono); color:var(--eosin) }
+.vg{ display:grid; gap:.6rem; margin:.6rem 0 }
+.vid{ display:grid; grid-template-columns:auto 1fr; gap:.2rem .8rem; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.6rem .8rem }
+.vid .n{ font:700 .75rem var(--f-mono); color:var(--eosin); grid-row:span 3; padding-top:.15rem }
+.vid a{ font-weight:700; color:var(--fg); text-decoration-color:var(--hema) }
+.vid .ch{ font-size:.8rem; color:var(--muted) }
+.vid .why{ font-size:.86rem }
+.lang{ font-family:var(--f-mono); font-size:.6rem; color:var(--cool); border:1px solid var(--cool); border-radius:3px; padding:0 .25rem; margin-left:.3rem }
+footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px solid var(--line); padding-top:1rem }
+@media (prefers-reduced-motion:no-preference){ html{ scroll-behavior:smooth } }
+</style>
+
+<div class="wrap">
+<header class="top">
+  <span class="mono eyebrow">MAC II · Recuperação · prova teórica na segunda 14/12, de manhã</span>
+  <h1>Recuperação MAC II</h1>
+  <p class="lead">Quatro dias, o semestre inteiro (N1 + N2), discursiva valendo metade. Este é o centro de comando: o <b>plano</b> hora a hora, a <b>leitura longa</b> para aprender de verdade, as <b>questões</b> e <b>discursivas</b> no padrão das provas reais, e o roteiro da <b>véspera e do dia da prova</b>.</p>
+  <div class="goals">
+    <div class="goal"><div class="k">MAC · nota mínima</div><div class="v">6,35 <small>/ 10</small></div></div>
+    <div class="goal"><div class="k">MAC · alvo de estudo</div><div class="v">8,0 <small>com folga</small></div></div>
+    <div class="goal"><div class="k">AES · mínimo (com arredondamento)</div><div class="v">~5,8 <small>/ 10</small></div></div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Abas">
+  <button role="tab" data-p="plano" aria-selected="true">Plano</button>
+  <button role="tab" data-p="metodo" aria-selected="false">Método</button>
+  <button role="tab" data-p="leitura" aria-selected="false">Leitura</button>
+  <button role="tab" data-p="sim" aria-selected="false">Questões</button>
+  <button role="tab" data-p="dis" aria-selected="false">Discursivas</button>
+  <button role="tab" data-p="prova" aria-selected="false">Véspera e prova</button>
+  <button role="tab" data-p="vid" aria-selected="false">Vídeos</button>
+</nav>
+
+<!-- ======================================================= PLANO -->
+<div class="panel on" id="plano">
+<section>
+  <div class="sh"><h2>Plano hora a hora</h2><span class="mono muted">qua 09 → seg 14</span></div>
+  <p>Cada linha é um <b>bloco de 30 minutos</b> (ou um par de blocos), como no ARPP. Marque ao concluir: o progresso fica salvo neste navegador. O dia de hoje vem aberto e o bloco do horário atual fica destacado.</p>
+  <p class="muted" style="font-size:.86rem"><span class="pill k-mac">MAC N1</span><span class="pill k-mac">MAC N2</span> conteúdo de MAC · <span class="pill k-aes">AES</span> tutoria (entra quando o material chegar) · <span class="pill k-rev">Rev</span> revisão · <span class="pill k-body">Corpo</span> treino, refeição, sono. As discursivas ficam <b>no meio da tarde</b>, com a cabeça descansada; as fechadas abrem e fecham o período.</p>
+  <div id="days"></div>
+</section>
+<section>
+  <div class="sh"><h2>Por que essa ordem</h2></div>
+  <ul>
+    <li><b>Intercalado</b>: nenhum dia é de um tema só. Cada manhã mistura um tema da N1, um da N2 e a AES, com no máximo 4 blocos seguidos no mesmo tema.</li>
+    <li><b>Leitura antes de questão</b>: primeiro o contato completo com o texto, depois as questões daquele tema, e só então as discursivas.</li>
+    <li><b>Peso</b>: urinário, digestório (com fígado e pâncreas) e coração/circulação fetal entram primeiro, porque caíram nas duas provas e valeram discursiva.</li>
+    <li><b>Domingo é de prova</b>: simulado completo de manhã, erradas à tarde, e véspera à noite. Nada de conteúdo novo no domingo à noite.</li>
+    <li><b>Sono</b>: você rende com 6 a 6,5 h. Mantive isso até sábado, mas na noite de domingo o plano dá 7 h ou mais, porque é na noite antes da prova que o sono mais pesa na memória.</li>
+  </ul>
+</section>
+</div>
+
+<!-- ======================================================= MÉTODO -->
+<div class="panel" id="metodo">
+<section>
+  <div class="sh"><h2>ARPP em 4 dias</h2></div>
+  <p>Li as transcrições do método. O núcleo dele é o <b>sanduíche leitura → questões → leitura</b>, seguido de simulado, caderno de erros e revisão de véspera. Ele foi pensado para 60 dias; aqui cada fase encolhe, mas a ordem fica.</p>
+  <div class="tw"><table>
+    <tr><th>Fase ARPP</th><th>No método original</th><th>Aqui, em 4 dias</th></tr>
+    <tr><td>0 · Pré-teste</td><td>100 questões antes de estudar (melhora 20–30% o desempenho)</td><td><b>3 perguntas no topo de cada capítulo</b>. Tente responder de cabeça, 1–2 min, sem olhar. Errar aqui é bom: o cérebro fica procurando a resposta enquanto lê.</td></tr>
+    <tr><td>1 · Resumo de entrada</td><td>Leitura pra frente, sem marcar nada, sem parar</td><td><b>Leitura longa</b> (aba Leitura). Lê de uma vez, sem marcar e sem voltar. Dúvida? Segue: as questões vão pegar.</td></tr>
+    <tr><td>2 · Múltiplas (M5)</td><td>Questões do tema, comentário, <b>notas racionais</b></td><td><b>Fechadas do tema</b> logo depois da leitura. Leia o comentário e anote no caderno <b>só o que você quer ver na manhã da prova</b> (exceção, número, troca que te pegou). Nota curta, não resumo bonito.</td></tr>
+    <tr><td>3 · Resumo de saída</td><td>Material mais completo, marcado de verde e azul, revisado à noite</td><td><b>Releitura do mesmo capítulo</b> (o método permite usar o mesmo texto), agora <b>marcando</b>: verde = conceito central, azul = detalhe que a banca troca. Fecha com um <b>mapa mental de 1 página</b> à mão.</td></tr>
+    <tr><td>4 · Simulado</td><td>Modo aleatório, em busca de lacunas</td><td><b>Domingo de manhã</b>: prova sorteada no formato real, cronometrada, com discursivas à mão.</td></tr>
+    <tr><td>5 · Questões erradas</td><td>Caderno só com as erradas, questão a questão</td><td>Botão <b>"Só as que errei"</b> na aba Questões + refazer as discursivas em que faltou elemento.</td></tr>
+    <tr><td>6 · E-book</td><td>Material em tópicos para revisão ativa de véspera</td><td><b>Domingo à noite</b>: notas racionais + mapas mentais + as "notas racionais sugeridas" no fim de cada capítulo.</td></tr>
+  </table></div>
+  <h3>As regras que mantive</h3>
+  <ol class="steps">
+    <li><b>Bloco de 30 min</b>, depois 10 de pausa (ou encaixe uma refeição, banho, treino no meio de dois blocos).</li>
+    <li><b>No máximo 4 blocos seguidos</b> no mesmo tema; depois troca.</li>
+    <li><b>Pelo menos 3 "matérias" por dia</b>: aqui são MAC N1, MAC N2 e AES.</li>
+    <li><b>Revisão à noite</b>, antes de dormir, só do que você marcou e anotou naquele dia (10–20 min). <b>De manhã</b>, folha em branco: escreve de memória o que estudou ontem e só depois confere.</li>
+    <li><b>Áudio e vídeo contam</b>: no cardio e no jantar, um vídeo do tema do dia (lista na aba Vídeos).</li>
+  </ol>
+  <h3>O que ficou de fora, e por quê</h3>
+  <ul>
+    <li>Plataforma TEC, ciclos de 60 dias, livro-ata de 100 folhas, faixas de áudio: não cabem em 4 dias ou não se aplicam. O banco de questões daqui faz o papel da plataforma, e cada questão tem o link <b>"Aprofundar na leitura"</b> que leva ao trecho do capítulo, como o "comentário do professor" de lá.</li>
+    <li>Suplementação: fora do escopo do método de estudo. Comento só o essencial na aba Véspera e prova.</li>
+  </ul>
+  <h3>Pegadinhas: aprenda a descartar</h3>
+  <p>Nas duas provas, a alternativa errada quase sempre tinha uma destas marcas. Treine caçá-las em toda questão, até nas que você sabe:</p>
+  <div class="tw"><table>
+    <tr><th>Marca</th><th>Exemplos reais</th><th>O que fazer</th></tr>
+    <tr><td>Palavra absoluta</td><td>"<b>diretamente</b>", "<b>exclusivamente</b>", "<b>todos</b> os segmentos", "rede <b>única</b>", "anastomoses <b>abundantes</b>", "<b>independentemente</b> da rotação"</td><td>Desconfie. Em biologia quase tudo tem exceção, e a banca usa o absoluto para esconder o erro.</td></tr>
+    <tr><td>Troca de quem faz</td><td>mácula densa "libera renina"; túbulo coletor "libera ADH"</td><td>Pergunte: essa célula <b>produz</b> ou só <b>sinaliza</b>? Esse hormônio vem de onde?</td></tr>
+    <tr><td>Troca de onde age</td><td>angiotensina II "no túbulo coletor, aumentando permeabilidade à água"</td><td>Associe cada hormônio a <b>um</b> alvo principal.</td></tr>
+    <tr><td>Direção invertida</td><td>neuro-hipófise "projeção <b>ascendente</b>" do diencéfalo (é descendente); fluxo "do ventrículo para o átrio"</td><td>Desenhe a seta na margem da prova.</td></tr>
+    <tr><td>Origem trocada</td><td>"ducto venoso do 4º arco"; tubo digestório "do tronco celíaco" no segmento errado</td><td>Use as tabelas "de onde vem" de cada capítulo.</td></tr>
+  </table></div>
+</section>
+</div>
+
+<!-- ======================================================= LEITURA -->
+<div class="panel" id="leitura">
+<section>
+  <div class="sh"><h2>Leitura longa</h2><span class="mono muted">para aprender, não só revisar</span></div>
+  <p>Um capítulo por sistema, escrito para ler com calma: o porquê de cada coisa, o que caiu nas provas, discursivas-modelo no formato tudo-ou-nada e as notas racionais do fim. Os capítulos chegam <b>um dia antes</b> do bloco em que você vai lê-los.</p>
+  <p class="muted" style="font-size:.86rem">Legenda: <span class="src">AP</span> apostila do Prof. Adriano · <span class="src">HR</span> slides de histologia renal · <span class="cg">CG</span> completei com conhecimento geral. Termos de clínica (doenças, exames) vêm traduzidos em português simples; o que a prova cobra é a base morfofuncional.</p>
+  <div class="chaps" id="chaps"></div>
+</section>
+<section id="readerSec" hidden>
+  <div class="rbar noprint"><button class="chip" id="backList">← Capítulos</button><button class="chip" id="bigTxt" aria-pressed="false">Letra maior</button><button class="chip" id="markRead" aria-pressed="false">Marcar como lido</button></div>
+  <div class="reader" id="reader"></div>
+  <div class="rbar noprint"><button class="chip" id="backList2">← Capítulos</button><button class="chip" id="goQs">Fazer as questões deste tema →</button></div>
+</section>
+</div>
+
+<!-- ======================================================= QUESTÕES -->
+<div class="panel" id="sim">
+<section>
+  <div class="sh"><h2>Questões objetivas</h2></div>
+  <p>Em <b>Todos</b> a ordem é aleatória. Ao escolher um tema, vão do fácil ao difícil. A correção abre na hora, com o comentário de cada alternativa e o link para aprofundar na leitura. As respostas ficam salvas neste navegador.</p>
+  <p class="muted" style="font-size:.86rem">Hoje o banco tem as 100 objetivas da revisão N2 (incluindo a prova do semestre passado). <b>Entrando nas próximas horas:</b> as provas reais deste semestre (N1 e N2, com gabarito comentado), questões de N1 e os formatos que faltavam (asserção-razão e I–IV).</p>
+  <div class="score" id="score"></div>
+  <div class="bar" id="fTema"></div>
+  <div class="bar" id="fLvl"></div>
+  <div class="bar" id="fOther"></div>
+  <div id="qs"></div>
+</section>
+</div>
+
+<!-- ======================================================= DISCURSIVAS -->
+<div class="panel" id="dis">
+<section>
+  <div class="sh"><h2>Discursivas</h2><span class="mono muted">metade da nota</span></div>
+  <div class="box fix"><span class="tag">A regra do tudo-ou-nada</span>
+    <p>Na correção, cada item (a, b, c) só pontua se trouxer <b>todos</b> os elementos pedidos. Esquecer um zera o item. O treino aqui é de <b>formato</b>, tanto quanto de conteúdo:</p>
+    <ol class="steps">
+      <li><b>Sublinhe o verbo e o número</b> do enunciado: identifique / descreva / explique / relacione; "duas camadas", "três componentes", "quatro direções".</li>
+      <li><b>Responda em lista numerada</b>, um elemento por linha, na ordem do enunciado. Para "relações" use as direções como rótulo (Superior: … / Inferior: … / Anterior: … / Posterior: … / Lateral: …).</li>
+      <li><b>Nome + uma característica</b>: "Folheto visceral: podócitos, células com pedicelos que envolvem os capilares."</li>
+      <li><b>"Explique" = cadeia de 3 passos</b>: causa → mecanismo → consequência, com setas.</li>
+      <li><b>Repita o termo do enunciado</b> na resposta, para o corretor bater o olho e achar.</li>
+      <li><b>Confira a contagem</b> antes de passar para a próxima: pediu 3, tem 3?</li>
+      <li>Não encha linguiça com o que você não tem certeza: um erro conceitual no meio pode custar o item.</li>
+    </ol>
+  </div>
+  <p>Escreva <b>à mão</b>, como na prova, e cronometre (cerca de 8 min por item de 0,30). Depois abra o modelo e confira elemento por elemento. Mande foto aqui no chat se quiser que eu corrija pela rubrica.</p>
+  <p class="muted" style="font-size:.86rem">Hoje: 20 discursivas da revisão N2. As discursivas-modelo da N1 Q15 e da N2 Q17/Q20 estão dentro dos capítulos de leitura. <b>Entrando:</b> as discursivas das provas deste semestre com checklist de elementos e muitas novas no mesmo estilo.</p>
+  <div id="ds"></div>
+</section>
+</div>
+
+<!-- ======================================================= VÉSPERA E PROVA -->
+<div class="panel" id="prova">
+<section>
+  <div class="sh"><h2>Véspera (domingo)</h2></div>
+  <ul>
+    <li><b>Manhã</b>: simulado completo no formato real, cronometrado (2 h). É a última vez que você estuda "pegando" conteúdo.</li>
+    <li><b>Tarde</b>: só erradas e discursivas fracas. Nada de capítulo novo.</li>
+    <li><b>Noite</b>: notas racionais, mapas mentais e as notas do fim de cada capítulo. Ler o que <b>você</b> escreveu rende mais que vídeo novo, porque é revisão ativa do seu próprio raciocínio.</li>
+    <li><b>Comida</b>: o de sempre, sem experimento. Jantar com carboidrato e proteína, nada muito gorduroso nem pesado. Água ao longo do dia.</li>
+    <li><b>Cafeína</b>: depois das ~15 h ela atrapalha o sono da noite. O sono dessa noite vale mais que uma hora a mais de estudo.</li>
+    <li><b>Mochila pronta</b> antes das 21 h: documento, canetas pretas/azuis (2–3), lápis, borracha, relógio simples, água, um lanche.</li>
+    <li>Dormir até <b>22h30</b>, para ter 7 h ou mais.</li>
+  </ul>
+  <div class="box clin"><span class="tag">Sobre o Neurobooster e o energético</span>
+    <p>Não conheço a fórmula exata desse produto, então não tenho como dizer se ajuda. Regra prática: <b>nada novo no dia da prova</b>. Se for usar, teste a mesma dose no domingo de manhã para ver como você reage (palpitação, tremor, ansiedade, estômago). Na segunda, tome cerca de 30–45 min antes da prova, <b>junto com o café da manhã</b>, e não some vários estimulantes (energético + café + pré-treino). Cafeína demais piora a ansiedade e a letra na discursiva.</p>
+  </div>
+</section>
+<section>
+  <div class="sh"><h2>Manhã da prova</h2></div>
+  <ol class="steps">
+    <li>Acorde com <b>pelo menos 1h30</b> de antecedência. Café da manhã que você já conhece.</li>
+    <li><b>15–20 min</b> só das notas racionais e da lista de pegadinhas. Nada de conteúdo novo, nada de vídeo novo.</li>
+    <li>Repasse de cabeça os <b>esqueletos de discursiva</b>: barreira de filtração (3), Bowman (2), atalhos fetais (3), divisões do útero (4), relações em 4–5 direções.</li>
+    <li>Chegue cedo. Se a segunda prova (AES) for logo depois, leve um lanche e água para o intervalo.</li>
+  </ol>
+</section>
+<section>
+  <div class="sh"><h2>Durante a prova: pega-varetas</h2></div>
+  <ol class="steps">
+    <li><b>Primeira passada</b> pelas objetivas: responda só as que você sabe de cara. Travou? Marque e siga.</li>
+    <li><b>Discursivas em seguida</b>, com a cabeça ainda fresca: valem metade. Sublinhe verbo e número, responda em lista numerada, confira a contagem.</li>
+    <li><b>Volte às objetivas difíceis</b> e raciocine com calma.</li>
+    <li><b>Nas que não souber</b>: elimine as alternativas com palavra absoluta, troca de quem faz, troca de onde age, direção invertida. Entre as que sobram, escolha a mais "moderada" e completa.</li>
+    <li><b>Nunca deixe em branco.</b> Em branco é zero garantido; um chute com duas alternativas eliminadas tem 50%.</li>
+    <li>Últimos 10 min: confira se a contagem de cada discursiva bate com o enunciado.</li>
+  </ol>
+</section>
+</div>
+
+<!-- ======================================================= VÍDEOS -->
+<div class="panel" id="vid">
+<section>
+  <div class="sh"><h2>Vídeos para o cardio e o jantar</h2></div>
+  <p>Os mesmos vídeos conferidos na revisão N2 (título e canal confirmados no YouTube). Os de N1 entram quando eu verificar. Use no cardio da manhã e no jantar; conta como bloco de estudo leve.</p>
+  <div id="videoList"></div>
+</section>
+</div>
+
+<footer>Recuperação MAC II · plano, leitura, questões e discursivas montados a partir das provas N1 e N2 deste semestre, da apostila do Prof. Adriano e dos materiais da N2. Conteúdo marcado <span class="cg">CG</span> foi completado com conhecimento geral.</footer>
+</div>
+
+<script src="banco-q.js"></script>
+<script src="banco-d.js"></script>
+<script src="leitura.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+  /* abas */
+  var tabs=document.querySelectorAll('.tabs button[role=tab]');
+  function show(p){tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.p===p))});document.querySelectorAll('.panel').forEach(function(x){x.classList.toggle('on',x.id===p)});store.set('rec-tab',p)}
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.p);window.scrollTo(0,0)})});
+  var saved=store.get('rec-tab','plano'); if(document.getElementById(saved)) show(saved);
+
+  /* ---------------- PLANO ---------------- */
+  /* [início, fim, tipo, título, detalhe] · tipos: mac, aes, rev, body */
+  var PLAN=[
+   {d:'2026-12-09',t:'Quarta 09/12',m:'Hoje: treino, jantar com vídeo e as duas primeiras leituras',b:[
+    ['19:00','20:00','body','Treino','Musculação, 1 h.'],
+    ['20:00','20:30','rev','Jantar + vídeo','"Histologia dos Rins P1 (Néfrons)", Medicina Resumida (aba Vídeos). Só assistir, sem anotar.'],
+    ['20:30','21:30','mac','N2 · Leitura: Sistema urinário','2 blocos. Faça as 3 perguntas do topo, de cabeça. Depois leia pra frente, sem marcar, sem parar.'],
+    ['21:30','21:40','body','Pausa','Água, levantar, sem celular.'],
+    ['21:40','22:40','mac','N1 · Leitura: Circulação fetal','2 blocos. Mesmo esquema: pré-teste, leitura de uma vez.'],
+    ['22:40','23:00','rev','Fechamento de memória','Folha em branco, 5 min cada: desenhe a barreira de filtração e o caminho do sangue fetal. Não confira agora; amanhã cedo você confere.'],
+    ['23:00','06:00','body','Dormir','']]},
+   {d:'2026-12-10',t:'Quinta 10/12',m:'Dia cheio: 3 leituras novas, primeiras questões e discursivas',b:[
+    ['06:00','06:25','body','Cardio em jejum + vídeo','15–20 min. Vídeo: "Embriologia do sistema urinário", Profa. Veronica Villar.'],
+    ['06:25','07:00','rev','Revisão de ontem','Confira a folha de ontem contra o texto. Agora sim marque (verde/azul) nos capítulos de urinário e circulação fetal: eles viram "resumo de saída".'],
+    ['07:00','07:30','body','Café da manhã',''],
+    ['07:30','09:30','mac','N1 · Leitura: Coração, pericárdio e mediastino','4 blocos com pausas de 10 min. Inclui embriologia do coração.'],
+    ['09:40','11:10','mac','N2 · Leitura: Tubo digestório','3 blocos. Estômago (parietal × principal) e colo caíram na N2.'],
+    ['11:10','12:00','aes','AES · Leitura','2 blocos com o material da tutoria (entra quando você mandar).'],
+    ['12:00','13:30','body','Almoço + descanso','Cochilo de até 20 min, se quiser.'],
+    ['13:30','14:30','mac','Fechadas · urinário, fetal, coração','2 blocos. Notas racionais no caderno, só o que quer ver na manhã da prova.'],
+    ['14:30','15:30','mac','Discursivas · urinário e fetal','2 blocos, à mão, cronometrado. Confira elemento por elemento.'],
+    ['15:30','15:40','body','Pausa',''],
+    ['15:40','16:40','mac','N1 · Leitura: Fisiologia cardiovascular','2 blocos: automatismo, ECG, autonômico, pressão arterial.'],
+    ['16:40','17:30','mac','Fechadas · digestório e fisiologia','1–2 blocos.'],
+    ['17:30','19:00','body','Treino + banho',''],
+    ['19:00','19:30','rev','Jantar + vídeo','"Histologia e Fisiologia do estômago", Medicina Resumida.'],
+    ['19:30','20:30','aes','AES','2 blocos.'],
+    ['20:30','21:30','mac','N2 · Leitura: Cabeça e pescoço (IX, X, XII)','Capítulo curto + fechadas do tema.'],
+    ['21:30','22:00','mac','Fechadas mistas','Tudo o que já foi lido, em ordem aleatória.'],
+    ['22:00','22:30','rev','Revisão noturna','Só o marcado e as notas racionais do dia.'],
+    ['22:30','06:00','body','Dormir','']]},
+   {d:'2026-12-11',t:'Sexta 11/12',m:'Estudo até o fim da tarde (pôr do sol ~18h40)',b:[
+    ['06:00','06:25','body','Cardio + vídeo','"Resumão de Anatomia das Vias Biliares", Prof. Marcos M. Junior.'],
+    ['06:25','07:00','rev','Revisão de quinta','Folha em branco: coração, digestório, fisiologia. Depois confere e marca.'],
+    ['07:00','07:30','body','Café da manhã',''],
+    ['07:30','09:30','mac','N2 · Leitura: Fígado, vias biliares e pâncreas','4 blocos. Trígono hepatocístico, cabeça do pâncreas, ácinos e secretina.'],
+    ['09:40','11:10','mac','N1 · Leitura: Sistema respiratório','3 blocos: traqueia e mediastino, histologia, embriologia, mecânica (pressões) e hematose.'],
+    ['11:10','12:00','mac','Discursivas · fígado/pâncreas e estômago','2 blocos à mão.'],
+    ['12:00','13:00','body','Almoço',''],
+    ['13:00','14:00','aes','AES','2 blocos.'],
+    ['14:00','15:00','mac','N1 · Leitura: Vasos/aorta + Linfático, músculo e pele','2 capítulos curtos.'],
+    ['15:00','16:00','mac','Discursivas · respiratório e fisiologia CV','2 blocos.'],
+    ['16:00','17:00','mac','Fechadas mistas','Tudo o que já foi lido.'],
+    ['17:00','17:40','rev','Revisão da semana','Marcado + notas racionais de quarta a sexta. Fecha antes do pôr do sol.'],
+    ['17:40','18:40','body','Treino (se for treinar) e preparo do sábado','']]},
+   {d:'2026-12-12',t:'Sábado 12/12',m:'Descanso de dia; estudo só depois do pôr do sol',b:[
+    ['18:45','19:15','body','Jantar leve',''],
+    ['19:15','21:15','mac','N2 · Leitura: Genital masculino e feminino','4 blocos. Útero (divisões e relações), próstata, testículo, embriologia das gônadas.'],
+    ['21:15','21:25','body','Pausa',''],
+    ['21:25','22:55','mac','N2 · Leitura: Endócrino','3 blocos. Hipófise (I–IV caiu na N2), tireoide, suprarrenal.'],
+    ['22:55','23:55','aes','AES','2 blocos.'],
+    ['23:55','00:45','mac','Fechadas · genital e endócrino + revisão noturna','Sem discursiva a essa hora.'],
+    ['00:45','07:15','body','Dormir','6,5 h.']]},
+   {d:'2026-12-13',t:'Domingo 13/12',m:'Simulado, erradas e véspera. Nada de conteúdo novo à noite',b:[
+    ['07:15','07:40','body','Cardio leve + vídeo',''],
+    ['07:40','08:10','body','Café da manhã','Se for testar o Neurobooster/energético, é agora, na mesma dose de segunda.'],
+    ['08:10','10:10','mac','SIMULADO completo · formato real','Prova sorteada + discursivas à mão, 2 h cronometradas, sem consulta.'],
+    ['10:10','11:30','mac','Correção + erradas','Botão "Só as que errei". Refaça as discursivas em que faltou elemento.'],
+    ['11:30','15:00','body','Almoço com o amigo',''],
+    ['15:00','16:30','aes','AES','3 blocos.'],
+    ['16:30','17:30','mac','Discursivas fracas','As 2–3 que mais custaram no simulado, de novo, do zero.'],
+    ['17:30','18:30','body','Caminhada ou treino leve + banho','Opcional.'],
+    ['18:30','19:00','body','Jantar','O de sempre. Sem cafeína.'],
+    ['19:00','20:30','rev','Véspera MAC','Notas racionais, mapas mentais, notas do fim de cada capítulo, pegadinhas.'],
+    ['20:30','21:30','aes','Véspera AES',''],
+    ['21:30','22:30','body','Mochila pronta e desligar','Dormir até 22h30.']]},
+   {d:'2026-12-14',t:'Segunda 14/12',m:'Prova de manhã',b:[
+    ['—','—','rev','Manhã da prova','Roteiro na aba Véspera e prova: 15–20 min de notas racionais, esqueletos de discursiva, pega-varetas.']]}
+  ];
+  var KIND={mac:['k-mac','MAC'],aes:['k-aes','AES'],rev:['k-rev','Rev'],body:['k-body','Corpo']};
+  var chk=store.get('rec-plan',{});
+  function nowInfo(){var p={};try{new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value})}catch(e){var d=new Date();p={year:d.getFullYear(),month:String(d.getMonth()+1).padStart(2,'0'),day:String(d.getDate()).padStart(2,'0'),hour:String(d.getHours()).padStart(2,'0'),minute:String(d.getMinutes()).padStart(2,'0')}}return {d:p.year+'-'+p.month+'-'+p.day,m:(+p.hour%24)*60+(+p.minute)}}
+  function mins(h){var a=h.split(':');return a.length<2?-1:(+a[0])*60+(+a[1])}
+  function renderPlan(){
+    var now=nowInfo();
+    $('#days').innerHTML=PLAN.map(function(day){
+      var done=day.b.filter(function(x,i){return chk[day.d+'#'+i]}).length;
+      var isToday=day.d===now.d;
+      var rows=day.b.map(function(x,i){
+        var k=KIND[x[2]],id=day.d+'#'+i,s=mins(x[0]),e=mins(x[1]);if(e>=0&&e<=s)e+=1440;
+        var cur=isToday&&s>=0&&now.m>=s&&now.m<e;
+        return '<label class="blk'+(chk[id]?' done':'')+(cur?' now':'')+'"><input type="checkbox" data-id="'+id+'"'+(chk[id]?' checked':'')+'><span class="h">'+x[0]+'–'+x[1]+'</span><span class="w"><b><span class="pill '+k[0]+'">'+k[1]+'</span>'+x[3]+'</b>'+(x[4]?'<span>'+x[4]+'</span>':'')+'</span></label>';
+      }).join('');
+      return '<details class="day'+(isToday?' today':'')+'"'+(isToday||(now.d<PLAN[0].d&&day===PLAN[0])?' open':'')+'><summary><h3>'+day.t+'</h3><span class="meta">'+day.m+'</span><span class="prog">'+done+'/'+day.b.length+'</span></summary>'+rows+'</details>';
+    }).join('');
+    $('#days').querySelectorAll('input').forEach(function(c){c.onchange=function(){chk[c.dataset.id]=c.checked;store.set('rec-plan',chk);var l=c.closest('.blk');l.classList.toggle('done',c.checked);var det=c.closest('details');det.querySelector('.prog').textContent=det.querySelectorAll('input:checked').length+'/'+det.querySelectorAll('input').length}});
+  }
+  renderPlan();
+
+  /* ---------------- LEITURA ---------------- */
+  var CAPS=window.LCAPS||[], TXT=window.LTXT||{};
+  var readSt=store.get('rec-read',{});
+  function renderChaps(){
+    $('#chaps').innerHTML=CAPS.map(function(c){var ok=!!TXT[c.id];var st=readSt[c.id]?'<span class="st ok">lido</span>':ok?'<span class="st go">disponível</span>':'<span class="st">chega '+c.quando.split(' ').slice(0,2).join(' ')+'</span>';
+      return '<button class="chap" data-id="'+c.id+'"'+(ok?'':' disabled')+'><span class="num">'+c.bloco+'</span><span class="ti">'+c.t+'</span>'+st+'<span class="sub">Bloco de leitura: '+c.quando+'</span></button>'}).join('');
+    $('#chaps').querySelectorAll('.chap:not([disabled])').forEach(function(b){b.onclick=function(){openChap(b.dataset.id)}});
+  }
+  var curChap=null;
+  function openChap(id){
+    var c=CAPS.find(function(x){return x.id===id}),t=TXT[id];if(!t)return;curChap=id;
+    $('#reader').innerHTML='<span class="mono eyebrow">'+c.bloco+' · leitura longa</span><h2 style="margin:.3rem 0 .4rem">'+c.t+'</h2><p class="muted" style="font-size:.86rem">'+t.fonte+'</p><div class="pre"><span class="tag">Antes de ler · pré-teste (2 min, de cabeça)</span><ol>'+t.pre.map(function(q){return '<li>'+q+'</li>'}).join('')+'</ol><p class="muted" style="font-size:.84rem;margin:0">Não precisa acertar. As respostas estão no texto.</p></div>'+t.html;
+    $('#markRead').setAttribute('aria-pressed',String(!!readSt[id]));$('#markRead').textContent=readSt[id]?'Lido ✓':'Marcar como lido';
+    $('#readerSec').hidden=false;$('#chaps').closest('section').hidden=true;store.set('rec-chap',id);window.scrollTo(0,0);
+  }
+  function closeChap(){$('#readerSec').hidden=true;$('#chaps').closest('section').hidden=false;curChap=null;store.set('rec-chap',null);renderChaps();window.scrollTo(0,0)}
+  $('#backList').onclick=closeChap;$('#backList2').onclick=closeChap;
+  var big=store.get('rec-big',false);function applyBig(){$('#reader').classList.toggle('big',big);$('#bigTxt').setAttribute('aria-pressed',String(big))}applyBig();
+  $('#bigTxt').onclick=function(){big=!big;store.set('rec-big',big);applyBig()};
+  $('#markRead').onclick=function(){if(!curChap)return;readSt[curChap]=!readSt[curChap];store.set('rec-read',readSt);$('#markRead').setAttribute('aria-pressed',String(readSt[curChap]));$('#markRead').textContent=readSt[curChap]?'Lido ✓':'Marcar como lido'};
+  renderChaps();var lastChap=store.get('rec-chap',null);if(lastChap&&TXT[lastChap])openChap(lastChap);
+
+  /* ---------------- QUESTÕES ---------------- */
+  var Q=window.Q||[], D=window.D||[];
+  var T2C={'Urinário':'urin','Digestório':'dig','Fígado e pâncreas':'fig','Genital e pelve':'gen','Endócrino':'endo','Cabeça e pescoço':'cp','Circulação fetal':'fetal','Coração e mediastino':'cor','Fisiologia cardiovascular':'fisiocv','Respiratório':'resp','Vasos':'vasos','Linfático, músculo e pele':'tecidos'};
+  var C2T={};Object.keys(T2C).forEach(function(k){C2T[T2C[k]]=k});
+  var KEY='rec-resp'; var ans=store.get(KEY,{});
+  var F={t:'Todos',n:0,wrong:false,open:false,exam:null};
+  var LV={1:'Fácil',2:'Médio',3:'Difícil'}, L='ABCDE';
+  var temas=['Todos','Provas reais'];Q.forEach(function(q){if(temas.indexOf(q.t)<0)temas.push(q.t)});
+  var R={};function shuffle(){Q.forEach(function(q){R[q.id]=Math.random()})}shuffle();
+  function pick20(){var a=Q.slice().sort(function(){return Math.random()-.5});var e=a.filter(function(q){return q.n<3}).slice(0,10),h=a.filter(function(q){return q.n>1&&e.indexOf(q)<0}).slice(0,10);return e.concat(h).map(function(q){return q.id})}
+  function srcTag(q){if(q.src)return '<span class="caso">'+q.src+'</span>';if(q.p)return '<span class="caso">prova sem. passado · Q'+(+q.id.slice(2))+'</span>';return ''}
+  function deep(q){var cid=T2C[q.t];if(!cid)return '';var c=CAPS.find(function(x){return x.id===cid});if(TXT[cid])return '<a href="#" class="deep" data-c="'+cid+'">Aprofundar na leitura: '+c.t+' →</a>';return c?'<span class="deep muted">Leitura deste tema chega '+c.quando+'.</span>':''}
+  function chips(el,items,key){el.innerHTML=items.map(function(it){return '<button class="chip" data-v="'+it[0]+'" aria-pressed="'+(String(F[key])===String(it[0]))+'">'+it[1]+'</button>'}).join('');el.querySelectorAll('button').forEach(function(b){b.onclick=function(){F[key]=key==='n'?+b.dataset.v:b.dataset.v;F.exam=null;render()}})}
+  function card(q){
+    var a=ans[q.id], done=a!==undefined;
+    var opts=q.o.map(function(t,i){var c='';if(done){if(i===q.c)c='ok';else if(i===a)c='bad'}return '<button class="opt '+c+'" data-q="'+q.id+'" data-i="'+i+'" '+(done?'disabled':'')+'><span class="L">'+L[i]+'</span><span>'+t+'</span></button>'}).join('');
+    var fbk='';
+    if(done){var ok=a===q.c;fbk='<div class="fb"><div class="v '+(ok?'ok':'bad')+'">'+(ok?'Acertou':'Errou: você marcou '+L[a]+', a correta é '+L[q.c])+'</div><ol>'+q.e.map(function(t,i){return '<li class="'+(i===q.c?'c':'w')+'"><span class="L">'+L[i]+'</span>'+t+'</li>'}).join('')+'</ol><div class="key"><b>Para fixar:</b> '+q.k+'</div>'+deep(q)+'</div>'}
+    return '<article class="q" id="q-'+q.id+'"><div class="qh"><span class="n">Questão '+q.num+'</span><span class="tema">'+q.t+'</span>'+srcTag(q)+'<span>'+(q.sub||'')+'</span></div><p class="s">'+q.s+'</p><div class="opts">'+opts+'</div>'+fbk+'</article>';
+  }
+  function score(){
+    var ids=Object.keys(ans).filter(function(id){return Q.some(function(q){return q.id===id})});
+    var ok=ids.filter(function(id){var q=Q.find(function(x){return x.id===id});return q.c===ans[id]}).length;
+    var by=function(n){var qs=Q.filter(function(q){return q.n===n&&q.id in ans});var k=qs.filter(function(q){return ans[q.id]===q.c}).length;return qs.length?k+'/'+qs.length:'—'};
+    $('#score').innerHTML='<span>Respondidas <b>'+ids.length+'</b>/'+Q.length+'</span><span>Acertos <b>'+ok+'</b>'+(ids.length?' ('+Math.round(ok/ids.length*100)+'%)':'')+'</span><span>Fácil '+by(1)+'</span><span>Médio '+by(2)+'</span><span>Difícil '+by(3)+'</span>';
+  }
+  function bindDeep(root){root.querySelectorAll('a.deep').forEach(function(a){a.onclick=function(e){e.preventDefault();show('leitura');openChap(a.dataset.c)}})}
+  function render(){
+    chips($('#fTema'),temas.map(function(t){return [t,t==='Todos'?'Todos (aleatório)':t]}),'t');
+    chips($('#fLvl'),[[0,'Todos os níveis'],[1,'Fácil'],[2,'Médio'],[3,'Difícil']],'n');
+    $('#fOther').innerHTML='<button class="chip" id="bExam" aria-pressed="'+!!F.exam+'">'+(F.exam?'Sair da prova sorteada':'Sortear prova (20 questões)')+'</button><button class="chip" id="bShuf">Embaralhar de novo</button><button class="chip" id="bWrong" aria-pressed="'+F.wrong+'">Só as que errei</button><button class="chip" id="bOpen" aria-pressed="'+F.open+'">Só não respondidas</button><button class="chip" id="bReset">Zerar respostas</button>';
+    $('#bExam').onclick=function(){F.exam=F.exam?null:pick20();if(F.exam){F.t='Todos';F.n=0;F.wrong=false;F.open=false}render();$('#sim').scrollIntoView()};
+    $('#bShuf').onclick=function(){shuffle();if(F.exam)F.exam=pick20();render()};
+    $('#bWrong').onclick=function(){F.wrong=!F.wrong;render()};
+    $('#bOpen').onclick=function(){F.open=!F.open;render()};
+    $('#bReset').onclick=function(e){if(e.target.dataset.c){ans={};store.set(KEY,ans);render()}else{e.target.dataset.c=1;e.target.textContent='Toque de novo para confirmar'}};
+    var list=F.exam?Q.filter(function(q){return F.exam.indexOf(q.id)>=0}):Q.filter(function(q){return (F.t==='Todos'||(F.t==='Provas reais'?(q.src||q.p):q.t===F.t))&&(!F.n||q.n===F.n)&&(!F.wrong||(q.id in ans&&ans[q.id]!==q.c))&&(!F.open||!(q.id in ans))});
+    var byLvl=!F.exam&&F.t!=='Todos'&&F.t!=='Provas reais';
+    if(F.exam)list.sort(function(a,b){return F.exam.indexOf(a.id)-F.exam.indexOf(b.id)});
+    else if(F.t==='Provas reais')list.sort(function(a,b){return a.id<b.id?-1:1});
+    else if(byLvl)list.sort(function(a,b){return a.n-b.n||(a.p?0:1)-(b.p?0:1)||(a.id<b.id?-1:1)});
+    else list.sort(function(a,b){return R[a.id]-R[b.id]});
+    var html='',lv=0;
+    if(F.exam){var dn=list.filter(function(q){return q.id in ans}),ok=dn.filter(function(q){return ans[q.id]===q.c}).length;html+='<div class="key" style="margin-bottom:.8rem"><b>Prova sorteada:</b> 20 questões, 10 entre fácil e médio e 10 entre médio e difícil. '+(dn.length?'Até agora: '+ok+'/'+dn.length+'.':'')+' Já respondidas antes aparecem corrigidas; use "Zerar respostas" para refazer do zero.</div>'}
+    list.forEach(function(q,i){q.num=i+1;if(byLvl&&q.n!==lv){lv=q.n;html+='<div class="lvl">'+LV[lv]+'</div>'}html+=card(q)});
+    $('#qs').innerHTML=html||'<div class="empty">Nenhuma questão com esses filtros.</div>';
+    bindDeep($('#qs'));
+    $('#qs').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var id=b.dataset.q;if(id in ans)return;ans[id]=+b.dataset.i;store.set(KEY,ans);var q=Q.find(function(x){return x.id===id});var art=b.closest('.q');art.outerHTML=card(q);bindDeep(document.getElementById('q-'+id));score()}});
+    score();
+  }
+  render();
+  $('#goQs').onclick=function(){var t=C2T[curChap];if(t&&temas.indexOf(t)>=0){F.t=t;F.n=0;F.exam=null;render()}show('sim');window.scrollTo(0,0)};
+
+  /* ---------------- DISCURSIVAS ---------------- */
+  $('#ds').innerHTML=D.map(function(d,i){return '<article class="q disc"><div class="qh"><span class="n">Discursiva '+(i+1)+'</span><span class="tema">'+d.t+'</span>'+(d.src?'<span class="caso">'+d.src+'</span>':d.p?'<span class="caso">prova sem. passado · Q'+d.id.slice(2)+'</span>':'')+'</div><p class="s">'+d.s+'</p><label class="muted" for="dr-'+d.id+'" style="font-size:.8rem">Sua resposta (ou escreva à mão e use este campo só para notas)</label><textarea id="dr-'+d.id+'" data-k="'+d.id+'" placeholder="Escreva aqui…"></textarea><details><summary>Ver resposta-modelo e critérios</summary><div><p>'+d.r+'</p><div class="key"><b>Critérios:</b> '+d.crit+'</div></div></details></article>'}).join('');
+  var drafts=store.get('rec-disc',{});
+  document.querySelectorAll('#ds textarea').forEach(function(t){t.value=drafts[t.dataset.k]||'';t.addEventListener('input',function(){drafts[t.dataset.k]=t.value;store.set('rec-disc',drafts)})});
+
+  /* ---------------- VÍDEOS ---------------- */
+  var V=[
+   ["Urinário",[
+    ["kbSIMYMnvdU","Sistema Excretor 02 · Histologia dos Rins P1 (Néfrons)","Medicina Resumida","Néfron, corpúsculo e túbulos: base da barreira e do TCP × TCD."],
+    ["DwtBDpRZ3T0","Histologia do Sistema Urinário","Rafael Gianella Mondadori (UFPel)","Rim, ureter, bexiga, glomérulo e aparelho justaglomerular em lâmina."],
+    ["warSSvgDyPU","Sistema Excretor 01 · Introdução e Anatomia","Medicina Resumida","Rins, ureteres, bexiga e uretra: posição, envoltórios, hilo."],
+    ["qtF4j0dXl8c","Anatomia dos rins e bexiga (aula prática)","Anatomia Kura","Córtex, medula, pirâmides e colunas na peça."],
+    ["cLepFhXJ2zY","Embriologia do sistema urinário","Profa. Veronica Villar","Pronefro, mesonefro, metanefro, broto ureteral e blastema."],
+    ["i9K-TyQ5u-8","Lockdown Embryology #14: Urinary System","Alice Roberts","Rim definitivo do metanefro e sistema coletor do broto ureteral.",1]]],
+   ["Digestório",[
+    ["Z23j5qp-c9c","Sistema Digestório 12 · Histologia e Fisiologia do estômago","Medicina Resumida","Glândulas fúndicas, parietal × principal, secreção ácida."],
+    ["fUgnZm7bf0s","Histologia da parede do estômago","Kenhub","As quatro túnicas e as células da mucosa gástrica."],
+    ["1tWENzDh2ds","Histologia do Intestino Delgado","LabMeM UFS Lagarto","Lâmina em HE: vilosidades, criptas, Brunner."],
+    ["luD36O2R_IQ","Histologia do Intestino Grosso","LabMeM UFS Lagarto","Lâmina em HE: criptas retas e caliciformes."],
+    ["8KNLSaDizHs","Embriologia do Sistema Digestório · Intestino médio","Profa. Veronica Villar","Alça intestinal, herniação e rotação."],
+    ["owKnUgoFqiA","3D Midgut Embryology · Rotation of Midgut","MedicoVisual","Animação da rotação de 270° em torno da AMS. Um comentário aponta diferença com o Langman na ordem das rotações: confira com a revisão.",1]]],
+   ["Fígado, vias biliares e pâncreas",[
+    ["_t8YLv4jg3o","Histologia do Fígado · Lâmina","LabMeM UFS Lagarto","Lóbulo, veia central, espaço porta em HE."],
+    ["P_Zfd1h7H0w","Fígado e anatomia segmentar hepática","Dissecando · PUC Minas Betim","Couinaud e linha de Cantlie."],
+    ["WOmBCdSZpzA","Anatomia do fígado e ligamentos + vesícula e ductos biliares","Anatomia e Arte","Peça: ligamentos, face visceral, vias biliares."],
+    ["uaaMprJ63k0","Resumão de Anatomia das Vias Biliares","Prof. Dr. Marcos M. Junior","Vias biliares com correlação clínica (Calot, colédoco)."],
+    ["LXOwBipjH6Q","Sistema Digestório 4/5 · Fígado, Vesícula Biliar e Pâncreas","Natalia Reinecke","Anatomia dos órgãos anexos."],
+    ["Ga074hC67_E","Histologia do Pâncreas: Ácinos e Ilhotas","Prof. Roberval Moraes · MedAulas","Ácinos, ductos e ilhotas."],
+    ["5jVwYgqSXGA","Histologia do Pâncreas","LabMeM UFS Lagarto","Lâmina em HE."],
+    ["yNZdW-b9FHI","Embriologia do Sistema Digestório · Fígado, vias biliares e pâncreas","Profa. Veronica Villar","Divertículo hepático e brotos pancreáticos."]]],
+   ["Genital, pelve e períneo",[
+    ["-RvP5GPfhqk","Embriologia · Ductos de Müller e de Wolff","Paula Medeiros","Origem dos aparelhos masculino e feminino."],
+    ["M3M6tmfG4gQ","Embriologia do sistema reprodutor · Testículo e ovário","Profa. Veronica Villar","Gônada indiferenciada, SRY, diferenciação."],
+    ["DGVVii8c-A4","Histologia do Testículo e do Epidídimo","Rafael Gianella Mondadori (UFPel)","Túbulo seminífero, Sertoli, Leydig, epidídimo."],
+    ["ZD11FiLhvFc","Canal Inguinal","Monitoria de Anatomia PUCPR","Limites, conteúdo, trígono de Hesselbach."],
+    ["v_P7rjj3N5s","Anatomia da região inguinal e hérnias inguinais","Kleber Sayeg","Hérnia direta, indireta e femoral."],
+    ["aAtA6ruoweU","Assoalho da Pelve","MedCanal","Diafragma da pelve e relação com o períneo."]]],
+   ["Endócrino e cabeça/pescoço",[
+    ["dPta97rx6ho","Histologia da Hipófise","LabMeM UFS Lagarto","Adeno × neuro-hipófise em HE."],
+    ["g6fQuNdEAFo","Histologia da Tireoide","LAPAT Bahiana","Folículos, coloide, células C."],
+    ["sE1TD6_KFh4","Sistema Endócrino 05 · Suprarrenais","Medicina Resumida","Anatomia, zonas do córtex e medula."],
+    ["zCrpGo7IG6c","Histology of Thyroid, Parathyroid, Adrenal, and Pineal","DaVinci Academy","As quatro glândulas em lâmina, numa aula só.",1],
+    ["JYrUbXpids0","Embriologia das glândulas endócrinas","Profa. Veronica Villar","Hipófise, tireoide e suprarrenal."],
+    ["BI5qBm4txO4","Sistema Nervoso 10 · Bulbo e os pares IX, X, XI e XII","Medicina Resumida","Base do capítulo 1 da apostila."],
+    ["5PWODdwhyOk","Elevação da úvula e reflexo do vômito","Semiologia em Foco","Como o exame do palato localiza a lesão do IX e do X."]]]
+  ];
+  var n=0;
+
+  $('#videoList').innerHTML=V.map(function(g){return '<h3>'+g[0]+'</h3><div class="vg">'+g[1].map(function(v){n++;return '<div class="vid"><span class="n">'+String(n).padStart(2,'0')+'</span><a href="https://www.youtube.com/watch?v='+v[0]+'" target="_blank" rel="noopener">'+v[1]+'</a>'+(v[4]?'<span class="lang">EN</span>':'')+'<span class="ch">'+v[2]+'</span><span class="why">'+v[3]+'</span></div>'}).join('')+'</div>'}).join('');
+})();
+</script>
