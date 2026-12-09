@@ -182,7 +182,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
 <section>
   <div class="sh"><h2>Plano hora a hora</h2><span class="mono muted">qua 09 → seg 14</span></div>
   <p>Cada linha é um <b>bloco de 30 minutos</b> (ou um par de blocos), como no ARPP. Marque ao concluir: o progresso fica salvo neste navegador. O dia de hoje vem aberto e o bloco do horário atual fica destacado.</p>
-  <p class="muted" style="font-size:.86rem"><span class="pill k-mac">MAC N1</span><span class="pill k-mac">MAC N2</span> conteúdo de MAC · <span class="pill k-aes">AES</span> tutoria (o conteúdo de cada bloco está na <a href="aes-rec.html">página de AES</a>) · <span class="pill k-rev">Rev</span> revisão · <span class="pill k-body">Corpo</span> treino, refeição, sono. As discursivas ficam <b>no meio da tarde</b>, com a cabeça descansada; as fechadas abrem e fecham o período.</p>
+  <p class="muted" style="font-size:.86rem"><span class="pill k-mac">MAC N1</span><span class="pill k-mac">MAC N2</span> conteúdo de MAC · <span class="pill k-aes">AES</span> tutoria (o conteúdo de cada bloco está na <a href="aes-rec.html" data-art="https://claude.ai/artifact/9bfzBfd1sTcLk7jrsr62rQ">página de AES</a>) · <span class="pill k-rev">Rev</span> revisão · <span class="pill k-body">Corpo</span> treino, refeição, sono. As discursivas ficam <b>no meio da tarde</b>, com a cabeça descansada; as fechadas abrem e fecham o período.</p>
   <div id="days"></div>
 </section>
 <section>
@@ -568,3 +568,4 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
   $('#videoList').innerHTML=V.map(function(g){return '<h3>'+g[0]+'</h3><div class="vg">'+g[1].map(function(v){n++;return '<div class="vid"><span class="n">'+String(n).padStart(2,'0')+'</span><a href="https://www.youtube.com/watch?v='+v[0]+'" target="_blank" rel="noopener">'+v[1]+'</a>'+(v[4]?'<span class="lang">EN</span>':'')+'<span class="ch">'+v[2]+'</span><span class="why">'+v[3]+'</span></div>'}).join('')+'</div>'}).join('');
 })();
 </script>
+<script>(function(){if(!/githack|github|^file:/.test(location.href))document.querySelectorAll("a[data-art]").forEach(function(a){a.href=a.dataset.art;a.target="_blank";a.rel="noopener"})})();</script>

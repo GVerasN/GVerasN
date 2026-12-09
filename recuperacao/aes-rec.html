@@ -175,7 +175,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
 <header class="top">
   <span class="mono eyebrow">AES 06 · Regulação e Excreção · Recuperação na segunda 14/12</span>
   <h1>Recuperação AES 06</h1>
-  <p class="lead">Os seis problemas da tutoria num lugar só: a <b>leitura</b> completa que você produziu (P01 a P06), as <b>revisões rápidas</b> da N1 e da N2, <b>82 objetivas</b> comentadas e <b>8 discursivas</b> com critérios de correção. O plano hora a hora continua na <a href="mac-rec.html">página de MAC</a>; aqui está o que fazer em cada bloco de AES.</p>
+  <p class="lead">Os seis problemas da tutoria num lugar só: a <b>leitura</b> completa que você produziu (P01 a P06), as <b>revisões rápidas</b> da N1 e da N2, <b>82 objetivas</b> comentadas e <b>8 discursivas</b> com critérios de correção. O plano hora a hora continua na <a href="mac-rec.html" data-art="https://claude.ai/artifact/ETxwszgVqPu4rSCCdQXNqZ">página de MAC</a>; aqui está o que fazer em cada bloco de AES.</p>
   <div class="goals">
     <div class="goal"><div class="k">AES · mínimo (com arredondamento)</div><div class="v">~5,8 <small>/ 10</small></div></div>
     <div class="goal"><div class="k">AES · alvo de estudo</div><div class="v">8,0 <small>com folga</small></div></div>
@@ -404,3 +404,4 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
   document.querySelectorAll('#ds textarea').forEach(function(t){t.value=drafts[t.dataset.k]||'';t.addEventListener('input',function(){drafts[t.dataset.k]=t.value;store.set('aes-disc',drafts)})});
 })();
 </script>
+<script>(function(){if(!/githack|github|^file:/.test(location.href))document.querySelectorAll("a[data-art]").forEach(function(a){a.href=a.dataset.art;a.target="_blank";a.rel="noopener"})})();</script>
