@@ -1,0 +1,406 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperação AES 06</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Mesmo sistema visual da Revisão N2: escuro na tela, claro na impressão, cores da coloração H&E. */
+:root{
+  --bg:#12131b; --surface:#1a1c27; --surface2:#222534; --line:#2e3244;
+  --fg:#e7e5f0; --muted:#a2a3b8; --eosin:#f290b4; --hema:#ab9dff;
+  --hot:#ff8170; --warm:#f3b85e; --cool:#62cbb3; --ok:#5fd38d; --okbg:#173326; --bad:#ff8a80; --badbg:#3a1c1c;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+:root[data-theme="dark"]{ color-scheme:dark }
+@media print{
+  :root{ --bg:#fff; --surface:#fff; --surface2:#f4f3f8; --line:#cfcde0; --fg:#16161f; --muted:#555468;
+    --eosin:#b0356a; --hema:#5a45c8; --hot:#c0392b; --warm:#a8670a; --cool:#127a63; --ok:#16733f; --okbg:#e3f5ea; --bad:#b3261e; --badbg:#fbe4e2; color-scheme:light }
+  .tabs, body::before, .noprint{ display:none !important }
+  .box, table{ break-inside:avoid }
+  .tw{ overflow:visible }
+}
+*{ box-sizing:border-box }
+body{ background:var(--bg); color:var(--fg); font:15px/1.65 var(--f-body); margin:0 }
+body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg) }
+.wrap{ max-width:880px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:0 4rem }
+h1,h2,h3{ font-family:var(--f-display); text-wrap:balance; line-height:1.15; margin:0 }
+h1{ font-size:clamp(1.8rem,5vw,2.5rem); font-weight:700 }
+h2{ font-size:1.45rem; font-weight:700 }
+h3{ font-size:1.12rem; font-weight:700; color:var(--hema); margin-top:1.8rem }
+h4{ font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--eosin); font-weight:500; margin:1.1rem 0 .2rem }
+p{ margin:.55rem 0; max-width:70ch }
+ul,ol{ margin:.4rem 0; padding-left:1.2rem } li{ margin:.22rem 0 }
+b,strong{ color:#fff; font-weight:700 }
+@media print{ b,strong{ color:var(--fg) } }
+a{ color:var(--hema) }
+.mono,.tag{ font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase }
+.muted{ color:var(--muted) }
+header.top{ padding-block:2rem .8rem; display:grid; gap:.6rem }
+.eyebrow{ color:var(--eosin) }
+.lead{ max-width:70ch }
+.goals{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.6rem; margin:.4rem 0 }
+.goal{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.65rem .85rem }
+.goal .k{ font-family:var(--f-mono); font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
+.goal .v{ font-family:var(--f-display); font-size:1.35rem; font-weight:700; font-variant-numeric:tabular-nums }
+.goal .v small{ font-size:.85rem; color:var(--muted); font-weight:500 }
+
+.tabs{ position:sticky; top:env(safe-area-inset-top,0px); z-index:6; background:var(--bg); border-bottom:1px solid var(--line); margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px))); padding:.55rem max(16px, env(safe-area-inset-left,0px)); display:flex; gap:.4rem; overflow-x:auto; scrollbar-width:none }
+.tabs::-webkit-scrollbar{ display:none }
+.tabs button{ font:600 .85rem var(--f-body); background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:8px; padding:.4rem .8rem; cursor:pointer; white-space:nowrap; min-height:38px }
+.tabs button[aria-selected="true"]{ background:var(--eosin); color:#1a0c13; border-color:var(--eosin) }
+button:focus-visible, summary:focus-visible, a:focus-visible{ outline:2px solid var(--hema); outline-offset:2px }
+.panel{ display:none } .panel.on{ display:block }
+section{ padding-top:1.4rem; scroll-margin-top:3.6rem }
+.sh{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem 1rem; border-bottom:1px solid var(--line); padding-bottom:.5rem; margin-bottom:.4rem }
+
+.tw{ overflow-x:auto; margin:.6rem 0; border:1px solid var(--line); border-radius:8px }
+table{ border-collapse:collapse; width:100%; font-size:.86rem; min-width:520px }
+th,td{ text-align:left; vertical-align:top; padding:.45rem .6rem; border-bottom:1px solid var(--line) }
+th{ font-family:var(--f-mono); font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); background:var(--surface); font-weight:500 }
+tr:last-child td{ border-bottom:0 }
+td:first-child{ font-weight:700 }
+.box{ border:1px dashed var(--line); border-radius:8px; padding:.7rem .9rem; margin:.9rem 0; background:var(--surface) }
+.box > .tag{ display:block; margin-bottom:.25rem }
+.trap > .tag{ color:var(--eosin) } .clin > .tag{ color:var(--cool) } .fix > .tag{ color:var(--warm) } .emb > .tag{ color:var(--hema) }
+.box p, .box li{ max-width:none }
+.cg,.src{ font-family:var(--f-mono); font-size:.6rem; border:1px solid currentColor; border-radius:3px; padding:0 .25rem; margin-left:.2rem; vertical-align:2px; white-space:nowrap }
+.cg{ color:var(--warm) } .src{ color:var(--hema) }
+pre.dg{ font:12.5px/1.55 var(--f-mono); background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.7rem .9rem; overflow-x:auto; margin:.7rem 0; color:var(--fg); white-space:pre }
+
+/* plano */
+.day{ background:var(--surface); border:1px solid var(--line); border-radius:12px; margin:.9rem 0; overflow:hidden }
+.day > summary{ list-style:none; cursor:pointer; padding:.75rem 1rem; display:flex; flex-wrap:wrap; gap:.3rem .8rem; align-items:baseline }
+.day > summary::-webkit-details-marker{ display:none }
+.day > summary h3{ margin:0; color:var(--fg); font-size:1.08rem }
+.day > summary .meta{ font-size:.82rem; color:var(--muted) }
+.day > summary .prog{ margin-left:auto; font:500 .72rem var(--f-mono); color:var(--cool) }
+.day.today{ border-color:var(--eosin) }
+.day.today > summary h3::after{ content:" · hoje"; color:var(--eosin); font-size:.8rem }
+.blk{ display:grid; grid-template-columns:auto 5.6rem 1fr; gap:.15rem .7rem; align-items:start; padding:.55rem 1rem; border-top:1px solid var(--line) }
+.blk input{ width:1.15rem; height:1.15rem; margin:.2rem 0 0; accent-color:var(--ok) }
+.blk .h{ font:500 .78rem var(--f-mono); color:var(--muted); padding-top:.15rem; font-variant-numeric:tabular-nums }
+.blk .w b{ display:block }
+.blk .w span{ font-size:.86rem; color:var(--muted) }
+.blk.done .w{ opacity:.55 } .blk.done .w b{ text-decoration:line-through }
+.blk.now{ background:color-mix(in srgb, var(--eosin) 9%, transparent) }
+.k-mac{ color:var(--eosin) } .k-aes{ color:var(--cool) } .k-body{ color:var(--warm) } .k-rev{ color:var(--hema) }
+.pill{ font:500 .62rem var(--f-mono); letter-spacing:.05em; text-transform:uppercase; border:1px solid currentColor; border-radius:3px; padding:0 .3rem; margin-right:.35rem; vertical-align:1px }
+@media (max-width:520px){ .blk{ grid-template-columns:auto 1fr } .blk .h{ grid-column:2 } .blk .w{ grid-column:2 } }
+
+/* leitura */
+.chaps{ display:grid; gap:.45rem; margin:.6rem 0 }
+.chap{ display:grid; grid-template-columns:auto 1fr auto; gap:.2rem .7rem; align-items:center; text-align:left; width:100%; padding:.6rem .8rem; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--fg); font:inherit; cursor:pointer }
+.chap[disabled]{ cursor:default; opacity:.6 }
+.chap .num{ font:700 .75rem var(--f-mono); color:var(--eosin) }
+.chap .ti{ font-weight:700 }
+.chap .st{ font:500 .66rem var(--f-mono); text-transform:uppercase; letter-spacing:.05em; color:var(--muted); white-space:nowrap }
+.chap .st.ok{ color:var(--ok) } .chap .st.go{ color:var(--hema) }
+.chap .sub{ grid-column:2/4; font-size:.8rem; color:var(--muted) }
+.reader{ font-size:1.02rem; line-height:1.75 }
+.reader.big{ font-size:1.14rem }
+.reader p, .reader li{ max-width:68ch }
+.pre{ border:1px solid var(--hema); border-radius:10px; padding:.8rem 1rem; margin:1rem 0; background:color-mix(in srgb, var(--hema) 7%, transparent) }
+.pre .tag{ color:var(--hema) }
+.pre ol{ margin:.4rem 0 }
+.rbar{ display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin:.8rem 0 }
+
+/* chips, questões */
+.bar{ display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin:.5rem 0 }
+.chip{ font:600 .8rem var(--f-body); background:var(--surface); color:var(--fg); border:1px solid var(--line); border-radius:999px; padding:.3rem .75rem; cursor:pointer; min-height:34px }
+.chip[aria-pressed="true"]{ background:var(--surface2); border-color:var(--hema); color:var(--hema) }
+.score{ display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.6rem .9rem; margin:.8rem 0; font-size:.88rem; font-variant-numeric:tabular-nums }
+.score b{ font-size:1.05rem }
+.lvl{ font-family:var(--f-display); font-size:1.1rem; margin:1.6rem 0 .6rem; padding-bottom:.3rem; border-bottom:2px solid var(--line) }
+.q{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem; margin-bottom:.8rem }
+.qh{ display:flex; flex-wrap:wrap; gap:.3rem .6rem; align-items:center; font-size:.78rem; color:var(--muted); margin-bottom:.4rem }
+.qh .n{ color:var(--fg); font-weight:700 }
+.qh .tema{ font-family:var(--f-mono); font-size:.64rem; letter-spacing:.05em; text-transform:uppercase; color:var(--hema); border:1px solid var(--hema); border-radius:3px; padding:0 .3rem }
+.qh .caso{ font-family:var(--f-mono); font-size:.64rem; color:var(--warm); border:1px solid var(--warm); border-radius:3px; padding:0 .3rem }
+.q p.s{ margin:0 0 .7rem; max-width:none }
+.opts{ display:grid; gap:.45rem }
+.opt{ display:flex; gap:.6rem; align-items:flex-start; text-align:left; width:100%; padding:.55rem .7rem; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--fg); font:inherit; font-size:.92rem; cursor:pointer; min-height:42px }
+.opt:hover:not([disabled]){ border-color:var(--hema) }
+.opt .L{ flex:none; width:1.6rem; height:1.6rem; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font:700 .75rem var(--f-mono) }
+.opt[disabled]{ cursor:default }
+.opt.ok{ background:var(--okbg); border-color:var(--ok) } .opt.ok .L{ background:var(--ok); color:#06140c; border-color:var(--ok) }
+.opt.bad{ background:var(--badbg); border-color:var(--bad) } .opt.bad .L{ background:var(--bad); color:#1d0606; border-color:var(--bad) }
+.fb{ margin-top:.7rem; border-top:1px dashed var(--line); padding-top:.6rem; font-size:.9rem }
+.fb .v{ font-weight:700; margin-bottom:.3rem } .fb .v.ok{ color:var(--ok) } .fb .v.bad{ color:var(--bad) }
+.fb ol{ list-style:none; padding:0; margin:.3rem 0 }
+.fb li{ position:relative; padding-left:1.9rem; margin:.35rem 0 }
+.fb li .L{ position:absolute; left:0; top:.1rem; width:1.4rem; text-align:center; border-radius:4px; font:700 .72rem var(--f-mono); background:var(--surface2) }
+.fb li.c .L{ background:var(--ok); color:#06140c }
+.key{ background:var(--surface2); border-radius:6px; padding:.45rem .7rem; margin-top:.5rem }
+.deep{ display:inline-block; margin-top:.5rem; font-size:.86rem }
+.disc textarea{ width:100%; min-height:140px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); font:inherit; padding:.6rem }
+.disc details{ margin-top:.5rem; border:1px solid var(--line); border-radius:8px; background:var(--bg) }
+.disc summary{ cursor:pointer; padding:.5rem .7rem; font-weight:700; color:var(--hema) }
+.disc details > div{ padding:0 .8rem .7rem }
+.empty{ color:var(--muted); text-align:center; padding:2rem }
+.steps{ counter-reset:s; list-style:none; padding:0 }
+.steps > li{ counter-increment:s; position:relative; padding:.55rem .8rem .55rem 2.6rem; margin:.45rem 0; background:var(--surface); border:1px solid var(--line); border-radius:8px; max-width:none }
+.steps > li::before{ content:counter(s); position:absolute; left:.75rem; top:.55rem; font:700 .8rem var(--f-mono); color:var(--eosin) }
+.vg{ display:grid; gap:.6rem; margin:.6rem 0 }
+.vid{ display:grid; grid-template-columns:auto 1fr; gap:.2rem .8rem; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.6rem .8rem }
+.vid .n{ font:700 .75rem var(--f-mono); color:var(--eosin); grid-row:span 3; padding-top:.15rem }
+.vid a{ font-weight:700; color:var(--fg); text-decoration-color:var(--hema) }
+.vid .ch{ font-size:.8rem; color:var(--muted) }
+.vid .why{ font-size:.86rem }
+.lang{ font-family:var(--f-mono); font-size:.6rem; color:var(--cool); border:1px solid var(--cool); border-radius:3px; padding:0 .25rem; margin-left:.3rem }
+footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px solid var(--line); padding-top:1rem }
+@media (prefers-reduced-motion:no-preference){ html{ scroll-behavior:smooth } }
+/* extra: leitura em Markdown convertido */
+.reader h1{ font-size:1.5rem; margin:1.6rem 0 .5rem }
+.reader h2{ font-size:1.3rem; margin:2rem 0 .5rem; padding-top:.6rem; border-top:1px solid var(--line) }
+.reader h3{ font-size:1.12rem; margin:1.6rem 0 .4rem; color:var(--cool) }
+.reader h4{ font-family:var(--f-display); font-size:1.02rem; margin:1.3rem 0 .3rem; color:var(--eosin) }
+.reader h5,.reader h6{ font-size:.95rem; margin:1rem 0 .2rem; color:var(--hema) }
+.reader blockquote{ margin:1rem 0; padding:.6rem .9rem; border-left:3px solid var(--warm); border-radius:0 10px 10px 0; background:var(--surface2) }
+.reader blockquote p{ margin:.35rem 0 }
+.reader pre{ overflow-x:auto; background:var(--surface2); border:1px solid var(--line); border-radius:8px; padding:.7rem; font:12px/1.45 var(--f-mono); max-width:100% }
+.reader code{ font-family:var(--f-mono); font-size:.88em }
+.reader table{ font-size:.88rem }
+.reader hr{ border:0; border-top:1px solid var(--line); margin:1.6rem 0 }
+.toc{ display:flex; flex-direction:column; gap:.15rem; border:1px solid var(--line); border-radius:10px; padding:.7rem .9rem; margin:1rem 0; font-size:.86rem; max-height:16rem; overflow:auto }
+.toc b{ font-family:var(--f-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:.2rem }
+.toc a{ color:var(--fg); text-decoration:none } .toc a.l3{ padding-left:.8rem } .toc a.l4{ padding-left:1.6rem; color:var(--muted) }
+.toc a:hover{ color:var(--cool) }
+.chap .num{ color:var(--cool) }
+</style>
+<div class="wrap">
+<header class="top">
+  <span class="mono eyebrow">AES 06 · Regulação e Excreção · Recuperação na segunda 14/12</span>
+  <h1>Recuperação AES 06</h1>
+  <p class="lead">Os seis problemas da tutoria num lugar só: a <b>leitura</b> completa que você produziu (P01 a P06), as <b>revisões rápidas</b> da N1 e da N2, <b>82 objetivas</b> comentadas e <b>8 discursivas</b> com critérios de correção. O plano hora a hora continua na <a href="mac-rec.html">página de MAC</a>; aqui está o que fazer em cada bloco de AES.</p>
+  <div class="goals">
+    <div class="goal"><div class="k">AES · mínimo (com arredondamento)</div><div class="v">~5,8 <small>/ 10</small></div></div>
+    <div class="goal"><div class="k">AES · alvo de estudo</div><div class="v">8,0 <small>com folga</small></div></div>
+    <div class="goal"><div class="k">Formato provável</div><div class="v" style="font-size:1rem">4 discursivas + 16 objetivas <small>(padrão da N1)</small></div></div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Abas">
+  <button role="tab" data-p="plano" aria-selected="true">Blocos de AES</button>
+  <button role="tab" data-p="leitura" aria-selected="false">Leitura</button>
+  <button role="tab" data-p="sim" aria-selected="false">Questões</button>
+  <button role="tab" data-p="dis" aria-selected="false">Discursivas</button>
+  <button role="tab" data-p="prova" aria-selected="false">Na prova</button>
+</nav>
+
+<div class="panel on" id="plano">
+<section>
+  <div class="sh"><h2>O que fazer em cada bloco</h2><span class="mono muted">~6 h no total</span></div>
+  <p>São seis problemas e cerca de seis horas de AES até a prova. Não dá para reler os Produtos 1 inteiros (o do P05 sozinho tem 20 páginas). Por isso a base são as <b>revisões rápidas</b> (Rev N1 e Rev N2), que já condensam tudo. O Produto 1 completo de cada problema entra só para tapar buraco: errou uma questão, toque em "Aprofundar" e leia aquele trecho.</p>
+  <div id="days"></div>
+</section>
+<section>
+  <div class="sh"><h2>Por que assim</h2></div>
+  <ul>
+    <li><b>Revisão antes do texto longo</b>: você já estudou esses problemas na tutoria. A revisão reativa a memória mais rápido; o texto longo é para o que não voltar.</li>
+    <li><b>Questão logo depois</b>: cada bloco termina com objetivas do mesmo problema, que é onde aparecem os furos.</li>
+    <li><b>Pegadinhas da N1</b>: a tabela "erro × correção" (Rev N1, seção 7) é onde a revisão diz que mais se perde ponto. Ela entra duas vezes: quinta e domingo à noite.</li>
+    <li><b>Discursivas</b>: na N1 eram 4 de 1,0 em até 5 linhas, cobrando mecanismo. Treine escrevendo à mão a cadeia causa → mecanismo → consequência.</li>
+  </ul>
+</section>
+</div>
+
+<div class="panel" id="leitura">
+<section>
+  <div class="sh"><h2>Leitura</h2><span class="mono muted">o seu material da tutoria, na íntegra</span></div>
+  <p>Comece pelas <b>revisões rápidas</b> (as duas primeiras). Os capítulos P01 a P06 trazem os objetivos, o Produto 1 completo, os termos-chave e os "pontos que mais caem". Cada capítulo abre com um sumário clicável para pular direto ao objetivo que você precisa.</p>
+  <p class="muted" style="font-size:.86rem">Legenda do material: ★ importante · ★★ muito cobrado · ★★★ cai quase sempre · [+] além do objetivo/Guyton. O P03 veio de um PDF e está em formato mais simples.</p>
+  <div class="chaps" id="chaps"></div>
+</section>
+<section id="readerSec" hidden>
+  <div class="rbar noprint"><button class="chip" id="backList">← Capítulos</button><button class="chip" id="bigTxt" aria-pressed="false">Letra maior</button><button class="chip" id="markRead" aria-pressed="false">Marcar como lido</button></div>
+  <div class="reader" id="reader"></div>
+  <div class="rbar noprint"><button class="chip" id="backList2">← Capítulos</button><button class="chip" id="goQs">Fazer as questões deste problema →</button></div>
+</section>
+</div>
+
+<div class="panel" id="sim">
+<section>
+  <div class="sh"><h2>Questões objetivas</h2></div>
+  <p>61 objetivas da revisão N2 (P04–P06, com comentário de todas as alternativas) e 21 do simulado da N1 (P01–P03). Em <b>Todos</b> a ordem é aleatória; ao escolher um problema, vão do fácil ao difícil. As erradas costumam <b>trocar uma peça só</b> (a célula, o receptor, a enzima, a zona da glândula): leia as quatro antes de marcar.</p>
+  <div class="score" id="score"></div>
+  <div class="bar" id="fTema"></div>
+  <div class="bar" id="fLvl"></div>
+  <div class="bar" id="fOther"></div>
+  <div id="qs"></div>
+</section>
+</div>
+
+<div class="panel" id="dis">
+<section>
+  <div class="sh"><h2>Discursivas</h2><span class="mono muted">4 × 1,0 na N1</span></div>
+  <div class="box fix"><span class="tag">Como escrever em 5 linhas</span>
+    <ol class="steps">
+      <li><b>Sublinhe o verbo</b> (explique, justifique) e conte quantas coisas o enunciado pede. A Q01 da N1 tinha itens A e B.</li>
+      <li><b>Cadeia de mecanismo</b>: estímulo → receptor/célula → segundo mensageiro ou transporte → efeito → consequência no caso. Use setas.</li>
+      <li><b>Cite o nome da peça</b> (GLUT2, K_ATP, TRAb, CPT-1, NHE3, mácula densa): é isso que o critério de correção procura.</li>
+      <li><b>Feche ligando ao caso</b> ("por isso o TSH está suprimido…").</li>
+    </ol>
+  </div>
+  <p>Escreva à mão, cronometre (~10 min cada), depois abra o modelo e confira pelos critérios, que trazem o peso de cada elemento.</p>
+  <div id="ds"></div>
+</section>
+</div>
+
+<div class="panel" id="prova">
+<section>
+  <div class="sh"><h2>Domingo à noite (20h30–21h30)</h2></div>
+  <ol class="steps">
+    <li><b>Pegadinhas</b>: Rev N1 seção 7 (erro × correção) e os "Pontos que mais caem" do fim de cada problema.</li>
+    <li><b>Números e fórmulas</b>: Rev N1 seção 6 (ânion gap, Winter, cálcio corrigido) e, na Rev N2, os números da filtração (PEF 60 − 18 − 32 = 10; TFG 125 mL/min; FF 20%).</li>
+    <li><b>Esqueletos de discursiva</b> de cabeça: secreção de insulina (GLUT2 → glicocinase → ATP/ADP → K_ATP → Ca²⁺), feedback e Cushing exógeno, Graves e TSH suprimido, cetogênese e Kussmaul, autorregulação e angiotensina II na eferente, bicarbonato novo (amônio), natriurese de pressão.</li>
+    <li>Nada de capítulo novo. Dormir até 22h30.</li>
+  </ol>
+</section>
+<section>
+  <div class="sh"><h2>Se as duas provas forem seguidas</h2></div>
+  <ul>
+    <li>No intervalo: água, um lanche leve e 5 min nas suas notas de AES (pegadinhas + esqueletos). Não fique remoendo a prova de MAC.</li>
+    <li>Mesma estratégia pega-varetas: objetivas fáceis primeiro, discursivas com a cabeça fresca, depois as difíceis. Nunca deixe em branco.</li>
+    <li>Na objetiva com caso longo, leia primeiro a <b>pergunta final</b>, depois o caso procurando só o que ela pede.</li>
+  </ul>
+</section>
+</div>
+
+<footer>Recuperação AES 06 · montado a partir da exportação da sua tutoria (AES06_Tutoria_Completo.md), da Revisão N2 interativa e do Simulado N1. O conteúdo é seu; eu só organizei e liguei as questões à leitura.</footer>
+</div>
+<script src="aes-banco.js"></script>
+<script src="aes-leitura.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  var tabs=document.querySelectorAll('.tabs button[role=tab]');
+  function show(p){tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.p===p))});document.querySelectorAll('.panel').forEach(function(x){x.classList.toggle('on',x.id===p)});store.set('aes-tab',p)}
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.p);window.scrollTo(0,0)})});
+  var saved=store.get('aes-tab','plano'); if(document.getElementById(saved)) show(saved);
+
+  var PN={P01:'P01 · Eixo HHA',P02:'P02 · Tireoide e paratireoide',P03:'P03 · Pâncreas e insulina',P04:'P04 · Filtração glomerular',P05:'P05 · Reabsorção e concentração',P06:'P06 · Ácido-base e PA',Integra:'Integração P04–P06'};
+  var P2C={P01:'p01',P02:'p02',P03:'p03',P04:'p04',P05:'p05',P06:'p06',Integra:'revn2'};
+
+  /* ---------------- BLOCOS ---------------- */
+  var PLAN=[
+   {d:'2026-12-10',t:'Quinta 10/12',m:'P01 de manhã, P02 e P03 à noite',b:[
+    ['11:55','12:30','Rev N1 · seções 1 a 3','Mapa de integração, conceitos gerais (classe química, receptores, feedback) e P01 (hipófise, GH, adrenal, Cushing × Addison × Conn).'],
+    ['18:30','19:10','Rev N1 · seções 4 e 5','P02 (síntese em 10 etapas, T3, Graves, cálcio) e P03 (insulina, receptor, glucagon, cetoacidose, DM1 × DM2).'],
+    ['19:10','19:40','Objetivas P01–P03','Aba Questões → P01, P02 e P03. Errou? "Aprofundar" e leia só aquele trecho do Produto 1.'],
+    ['19:40','20:00','Rev N1 · seção 7 (pegadinhas)','Leia a tabela erro × correção e anote no caderno as que você não sabia.']]},
+   {d:'2026-12-11',t:'Sexta 11/12',m:'P04',b:[
+    ['13:00','13:35','Rev N2 · P04','Barreira, determinantes da TFG, as duas arteríolas, autorregulação, clearance.'],
+    ['13:35','14:00','Objetivas P04 + Discursiva 1','17 objetivas do P04 (faça as fáceis e médias se o tempo apertar) e a discursiva de autorregulação.']]},
+   {d:'2026-12-12',t:'Sábado 12/12',m:'P05 e P06',b:[
+    ['22:55','23:25','Rev N2 · P05 e P06','Transporte segmento por segmento, hormônios, concentração da urina; tampões, rim e ácido-base, os quatro distúrbios, rim e PA.'],
+    ['23:25','23:55','Objetivas P05 e P06','Pelo menos 15. Marque as erradas para o domingo.']]},
+   {d:'2026-12-13',t:'Domingo 13/12',m:'Simulado e véspera',b:[
+    ['15:00','16:00','Simulado AES','Botão "Sortear prova (16 questões)" + 2 discursivas à mão (uma de P01–P03, uma de P04–P06). Cronometre.'],
+    ['16:00','16:30','Erradas','"Só as que errei" e o trecho da leitura de cada uma.'],
+    ['20:30','21:30','Véspera AES','Aba "Na prova": pegadinhas, números, esqueletos de discursiva.']]}
+  ];
+  var chk=store.get('aes-plan',{});
+  function nowInfo(){var p={};try{new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value})}catch(e){var d=new Date();p={year:d.getFullYear(),month:String(d.getMonth()+1).padStart(2,'0'),day:String(d.getDate()).padStart(2,'0'),hour:String(d.getHours()).padStart(2,'0'),minute:String(d.getMinutes()).padStart(2,'0')}}return {d:p.year+'-'+p.month+'-'+p.day,m:(+p.hour%24)*60+(+p.minute)}}
+  function mins(h){var a=h.split(':');return (+a[0])*60+(+a[1])}
+  function renderPlan(){
+    var now=nowInfo(),first=PLAN.find(function(d){return d.d>=now.d})||PLAN[PLAN.length-1];
+    $('#days').innerHTML=PLAN.map(function(day){
+      var done=day.b.filter(function(x,i){return chk[day.d+'#'+i]}).length,isToday=day.d===now.d;
+      var rows=day.b.map(function(x,i){var id=day.d+'#'+i,cur=isToday&&now.m>=mins(x[0])&&now.m<mins(x[1]);
+        return '<label class="blk'+(chk[id]?' done':'')+(cur?' now':'')+'"><input type="checkbox" data-id="'+id+'"'+(chk[id]?' checked':'')+'><span class="h">'+x[0]+'–'+x[1]+'</span><span class="w"><b><span class="pill k-aes">AES</span>'+x[2]+'</b><span>'+x[3]+'</span></span></label>'}).join('');
+      return '<details class="day'+(isToday?' today':'')+'"'+(day===first?' open':'')+'><summary><h3>'+day.t+'</h3><span class="meta">'+day.m+'</span><span class="prog">'+done+'/'+day.b.length+'</span></summary>'+rows+'</details>';
+    }).join('');
+    $('#days').querySelectorAll('input').forEach(function(c){c.onchange=function(){chk[c.dataset.id]=c.checked;store.set('aes-plan',chk);c.closest('.blk').classList.toggle('done',c.checked);var det=c.closest('details');det.querySelector('.prog').textContent=det.querySelectorAll('input:checked').length+'/'+det.querySelectorAll('input').length}});
+  }
+  renderPlan();
+
+  /* ---------------- LEITURA ---------------- */
+  var CAPS=window.ACAPS||[],TXT=window.ATXT||{};
+  var ORDER=['revn1','revn2','p01','p02','p03','p04','p05','p06'];
+  CAPS.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id)});
+  var readSt=store.get('aes-read',{});
+  function renderChaps(){
+    $('#chaps').innerHTML=CAPS.map(function(c){var st=readSt[c.id]?'<span class="st ok">lido</span>':'<span class="st go">abrir</span>';
+      return '<button class="chap" data-id="'+c.id+'"><span class="num">'+c.tag+'</span><span class="ti">'+c.t+'</span>'+st+'</button>'}).join('');
+    $('#chaps').querySelectorAll('.chap').forEach(function(b){b.onclick=function(){openChap(b.dataset.id)}});
+  }
+  var curChap=null;
+  function openChap(id,anchor){
+    var c=CAPS.find(function(x){return x.id===id});if(!c)return;curChap=id;
+    $('#reader').innerHTML='<span class="mono eyebrow">'+c.tag+'</span><h2 style="margin:.3rem 0 .4rem;border:0">'+c.t+'</h2>'+TXT[id];
+    $('#markRead').setAttribute('aria-pressed',String(!!readSt[id]));$('#markRead').textContent=readSt[id]?'Lido ✓':'Marcar como lido';
+    $('#goQs').hidden=!/^p0/.test(id);
+    $('#readerSec').hidden=false;$('#chaps').closest('section').hidden=true;store.set('aes-chap',id);window.scrollTo(0,0);
+  }
+  function closeChap(){$('#readerSec').hidden=true;$('#chaps').closest('section').hidden=false;curChap=null;store.set('aes-chap',null);renderChaps();window.scrollTo(0,0)}
+  $('#backList').onclick=closeChap;$('#backList2').onclick=closeChap;
+  $('#reader').addEventListener('click',function(e){var a=e.target.closest('.toc a');if(!a)return;e.preventDefault();var t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth'})});
+  var big=store.get('aes-big',false);function applyBig(){$('#reader').classList.toggle('big',big);$('#bigTxt').setAttribute('aria-pressed',String(big))}applyBig();
+  $('#bigTxt').onclick=function(){big=!big;store.set('aes-big',big);applyBig()};
+  $('#markRead').onclick=function(){if(!curChap)return;readSt[curChap]=!readSt[curChap];store.set('aes-read',readSt);$('#markRead').setAttribute('aria-pressed',String(readSt[curChap]));$('#markRead').textContent=readSt[curChap]?'Lido ✓':'Marcar como lido'};
+  renderChaps();var lastChap=store.get('aes-chap',null);if(lastChap&&TXT[lastChap])openChap(lastChap);
+
+  /* ---------------- QUESTÕES ---------------- */
+  var Q=window.Q||[],D=window.D||[];
+  Q.forEach(function(q){q.prob=q.p;q.sub=q.t;q.t=PN[q.p]||q.p;delete q.p});
+  D.forEach(function(d){d.prob=d.p;d.t=PN[d.p]||d.p;delete d.p});
+  var KEY='aes-resp',ans=store.get(KEY,{});
+  var F={t:'Todos',n:0,wrong:false,open:false,exam:null};
+  var LV={1:'Fácil',2:'Médio',3:'Difícil'},L='ABCDE';
+  var temas=['Todos'].concat(Object.keys(PN).map(function(k){return PN[k]}).filter(function(t){return Q.some(function(q){return q.t===t})}));
+  var R={};function shuffle(){Q.forEach(function(q){R[q.id]=Math.random()})}shuffle();
+  function pick16(){var by=function(f){return Q.filter(f).sort(function(){return Math.random()-.5})};var n1=by(function(q){return /^P0[123]/.test(q.prob)}).slice(0,8),n2=by(function(q){return !/^P0[123]/.test(q.prob)}).slice(0,8);return n1.concat(n2).sort(function(){return Math.random()-.5}).map(function(q){return q.id})}
+  function srcTag(q){return q.src?'<span class="caso">'+q.src+'</span>':'<span class="caso">Revisão N2</span>'}
+  function deep(q){var cid=P2C[q.prob];return cid?'<a href="#" class="deep" data-c="'+cid+'">Aprofundar na leitura: '+(q.t)+' →</a>':''}
+  function chips(el,items,key){el.innerHTML=items.map(function(it){return '<button class="chip" data-v="'+it[0]+'" aria-pressed="'+(String(F[key])===String(it[0]))+'">'+it[1]+'</button>'}).join('');el.querySelectorAll('button').forEach(function(b){b.onclick=function(){F[key]=key==='n'?+b.dataset.v:b.dataset.v;F.exam=null;render()}})}
+  function card(q){
+    var a=ans[q.id],done=a!==undefined;
+    var opts=q.o.map(function(t,i){var c='';if(done){if(i===q.c)c='ok';else if(i===a)c='bad'}return '<button class="opt '+c+'" data-q="'+q.id+'" data-i="'+i+'" '+(done?'disabled':'')+'><span class="L">'+L[i]+'</span><span>'+t+'</span></button>'}).join('');
+    var fbk='';
+    if(done){var ok=a===q.c;fbk='<div class="fb"><div class="v '+(ok?'ok':'bad')+'">'+(ok?'Acertou':'Errou: você marcou '+L[a]+', a correta é '+L[q.c])+'</div><ol>'+q.e.map(function(t,i){return '<li class="'+(i===q.c?'c':'w')+'"><span class="L">'+L[i]+'</span>'+t+'</li>'}).join('')+'</ol><div class="key"><b>Para fixar:</b> '+q.k+'</div>'+deep(q)+'</div>'}
+    return '<article class="q" id="q-'+q.id+'"><div class="qh"><span class="n">Questão '+q.num+'</span><span class="tema">'+q.t+'</span>'+srcTag(q)+'<span>'+(q.sub||'')+'</span></div><p class="s">'+q.s+'</p><div class="opts">'+opts+'</div>'+fbk+'</article>';
+  }
+  function score(){
+    var ids=Object.keys(ans).filter(function(id){return Q.some(function(q){return q.id===id})});
+    var ok=ids.filter(function(id){var q=Q.find(function(x){return x.id===id});return q.c===ans[id]}).length;
+    var by=function(n){var qs=Q.filter(function(q){return q.n===n&&q.id in ans});var k=qs.filter(function(q){return ans[q.id]===q.c}).length;return qs.length?k+'/'+qs.length:'—'};
+    $('#score').innerHTML='<span>Respondidas <b>'+ids.length+'</b>/'+Q.length+'</span><span>Acertos <b>'+ok+'</b>'+(ids.length?' ('+Math.round(ok/ids.length*100)+'%)':'')+'</span><span>Fácil '+by(1)+'</span><span>Médio '+by(2)+'</span><span>Difícil '+by(3)+'</span>';
+  }
+  function bindDeep(root){root.querySelectorAll('a.deep').forEach(function(a){a.onclick=function(e){e.preventDefault();show('leitura');openChap(a.dataset.c)}})}
+  function render(){
+    chips($('#fTema'),temas.map(function(t){return [t,t==='Todos'?'Todos (aleatório)':t]}),'t');
+    chips($('#fLvl'),[[0,'Todos os níveis'],[1,'Fácil'],[2,'Médio'],[3,'Difícil']],'n');
+    $('#fOther').innerHTML='<button class="chip" id="bExam" aria-pressed="'+!!F.exam+'">'+(F.exam?'Sair da prova sorteada':'Sortear prova (16 questões)')+'</button><button class="chip" id="bShuf">Embaralhar de novo</button><button class="chip" id="bWrong" aria-pressed="'+F.wrong+'">Só as que errei</button><button class="chip" id="bOpen" aria-pressed="'+F.open+'">Só não respondidas</button><button class="chip" id="bReset">Zerar respostas</button>';
+    $('#bExam').onclick=function(){F.exam=F.exam?null:pick16();if(F.exam){F.t='Todos';F.n=0;F.wrong=false;F.open=false}render();$('#sim').scrollIntoView()};
+    $('#bShuf').onclick=function(){shuffle();if(F.exam)F.exam=pick16();render()};
+    $('#bWrong').onclick=function(){F.wrong=!F.wrong;render()};
+    $('#bOpen').onclick=function(){F.open=!F.open;render()};
+    $('#bReset').onclick=function(e){if(e.target.dataset.c){ans={};store.set(KEY,ans);render()}else{e.target.dataset.c=1;e.target.textContent='Toque de novo para confirmar'}};
+    var list=F.exam?Q.filter(function(q){return F.exam.indexOf(q.id)>=0}):Q.filter(function(q){return (F.t==='Todos'||q.t===F.t)&&(!F.n||q.n===F.n)&&(!F.wrong||(q.id in ans&&ans[q.id]!==q.c))&&(!F.open||!(q.id in ans))});
+    var byLvl=!F.exam&&F.t!=='Todos';
+    if(F.exam)list.sort(function(a,b){return F.exam.indexOf(a.id)-F.exam.indexOf(b.id)});
+    else if(byLvl)list.sort(function(a,b){return a.n-b.n||(a.id<b.id?-1:1)});
+    else list.sort(function(a,b){return R[a.id]-R[b.id]});
+    var html='',lv=0;
+    if(F.exam){var dn=list.filter(function(q){return q.id in ans}),ok=dn.filter(function(q){return ans[q.id]===q.c}).length;html+='<div class="key" style="margin-bottom:.8rem"><b>Prova sorteada:</b> 16 questões, 8 de P01–P03 e 8 de P04–P06. '+(dn.length?'Até agora: '+ok+'/'+dn.length+'.':'')+' Já respondidas antes aparecem corrigidas; use "Zerar respostas" para refazer.</div>'}
+    list.forEach(function(q,i){q.num=i+1;if(byLvl&&q.n!==lv){lv=q.n;html+='<div class="lvl">'+LV[lv]+'</div>'}html+=card(q)});
+    $('#qs').innerHTML=html||'<div class="empty">Nenhuma questão com esses filtros.</div>';
+    bindDeep($('#qs'));
+    $('#qs').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var id=b.dataset.q;if(id in ans)return;ans[id]=+b.dataset.i;store.set(KEY,ans);var q=Q.find(function(x){return x.id===id});b.closest('.q').outerHTML=card(q);bindDeep(document.getElementById('q-'+id));score()}});
+    score();
+  }
+  render();
+  $('#goQs').onclick=function(){var p=Object.keys(P2C).find(function(k){return P2C[k]===curChap});if(p){F.t=PN[p];F.n=0;F.exam=null;render()}show('sim');window.scrollTo(0,0)};
+
+  /* ---------------- DISCURSIVAS ---------------- */
+  D.sort(function(a,b){return a.prob<b.prob?-1:a.prob>b.prob?1:0});
+  $('#ds').innerHTML=D.map(function(d,i){return '<article class="q disc"><div class="qh"><span class="n">Discursiva '+(i+1)+'</span><span class="tema">'+d.t+'</span><span class="caso">'+(d.src||'Revisão N2')+'</span></div><p class="s">'+d.s+'</p><label class="muted" for="dr-'+d.id+'" style="font-size:.8rem">Sua resposta (ou escreva à mão e use este campo só para notas)</label><textarea id="dr-'+d.id+'" data-k="'+d.id+'" placeholder="Escreva aqui…"></textarea><details><summary>Ver resposta-modelo e critérios</summary><div><p>'+d.r+'</p><div class="key"><b>Critérios:</b> '+d.crit+'</div></div></details></article>'}).join('');
+  var drafts=store.get('aes-disc',{});
+  document.querySelectorAll('#ds textarea').forEach(function(t){t.value=drafts[t.dataset.k]||'';t.addEventListener('input',function(){drafts[t.dataset.k]=t.value;store.set('aes-disc',drafts)})});
+})();
+</script>
