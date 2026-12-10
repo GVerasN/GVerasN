@@ -564,3 +564,362 @@ DEPOIS do dobramento cefalocaudal (cranial → caudal):
  <li>Purkinje: grandes, claras, subendocárdicas.</li>
 </ul></div>
 `};
+
+/* =====================================================================  DIGESTÓRIO */
+window.LTXT.dig = {
+fonte:'Base: <span class="src">RL</span> roteiro "Histologia da língua, glândulas salivares e organização do tubo digestório", <span class="src">RE</span> roteiro "Histologia do esôfago, transição esôfago–estômago e estômago", <span class="src">RI</span> roteiro "Histologia do intestino delgado e grosso", <span class="src">EM</span> roteiro de embriologia "Desenvolvimento do sistema digestório" e a apostila teórica (cap. 2). Caiu na N2: Q8 (ceco), Q9 (estômago e omentos), Q10 (cólon) e a discursiva Q19 (células parietais e principais). Fígado, vias biliares e pâncreas estão no capítulo 10.',
+pre:[
+ 'Quais são as três camadas da muscular externa do estômago, de dentro para fora?',
+ 'Qual estrutura da submucosa permite reconhecer o duodeno numa lâmina? E o íleo?',
+ 'Quais partes do cólon ficam secundariamente retroperitoneais e quais continuam intraperitoneais?'
+],
+html:`
+<h3>1. A planta baixa: as 4 camadas da parede <span class="src">RL</span></h3>
+<p>Do esôfago ao reto, a parede tem o mesmo plano básico. Aprenda uma vez e só troque os detalhes de cada órgão.</p>
+<pre class="dg">LUZ (por onde passa o alimento)
+ │
+ ├─ 1. MUCOSA ............ epitélio + lâmina própria + muscular da mucosa
+ ├─ 2. SUBMUCOSA ......... conjuntivo, vasos grandes, PLEXO DE MEISSNER (secreção)
+ ├─ 3. MUSCULAR EXTERNA .. circular interna │ PLEXO DE AUERBACH │ longitudinal externa (motilidade)
+ └─ 4. SEROSA ou ADVENTÍCIA
+        serosa = conjuntivo + mesotélio (peritônio visceral) → órgão intraperitoneal
+        adventícia = só conjuntivo, gruda no vizinho → esôfago torácico, partes retroperitoneais</pre>
+<div class="box trap"><span class="tag">Pegadinhas da parede</span>
+<ul>
+ <li><b>Meissner</b> fica na <b>submucosa</b> e cuida de <b>secreção</b> e fluxo sanguíneo. <b>Auerbach</b> (mioentérico) fica <b>entre as duas camadas da muscular externa</b> e cuida da <b>motilidade</b>. Truque: <b>A</b>uerbach = <b>A</b>ndar (mover).</li>
+ <li>"Muscular da mucosa" (fininha, dentro da mucosa) ≠ "muscular externa" (a grossa). A prova troca uma pela outra.</li>
+ <li>Adventícia NÃO tem mesotélio. Serosa tem.</li>
+ <li>Doença de Hirschsprung (para entender, não decorar): falta de neurônios dos plexos num trecho do intestino; o trecho não relaxa e o de cima dilata. É um problema da <b>crista neural</b>, que forma os neurônios entéricos.</li>
+</ul></div>
+<p><b>Peristaltismo</b> empurra o conteúdo para frente; <b>segmentação</b> mistura e aumenta o contato com a mucosa.</p>
+
+<h3>2. Boca: língua e glândulas salivares <span class="src">RL</span></h3>
+<p>A língua é músculo <b>estriado esquelético</b> (feixes em várias direções) coberto por epitélio <b>estratificado pavimentoso</b>.</p>
+<div class="tw"><table>
+ <tr><th>Papila</th><th>Forma</th><th>Botão gustativo?</th></tr>
+ <tr><td><b>Filiforme</b></td><td>Cone fino, queratinizada; a mais numerosa</td><td><b>Não</b> (só mecânica)</td></tr>
+ <tr><td><b>Fungiforme</b></td><td>Cogumelo</td><td>Sim, em cima</td></tr>
+ <tr><td><b>Circunvalada</b></td><td>Grande, atrás, rodeada por um sulco; glândulas serosas de <b>von Ebner</b> lavam o sulco</td><td>Sim, nas paredes laterais</td></tr>
+ <tr><td><b>Foliácea</b></td><td>Pregas nas bordas laterais de trás</td><td>Sim</td></tr>
+</table></div>
+<div class="tw"><table>
+ <tr><th>Glândula</th><th>Tipo de secreção</th></tr>
+ <tr><td><b>Parótida</b></td><td><b>Serosa pura</b> (pode ter adipócitos no meio)</td></tr>
+ <tr><td><b>Submandibular</b></td><td>Mista, <b>mais serosa</b></td></tr>
+ <tr><td><b>Sublingual</b></td><td>Mista, <b>mais mucosa</b></td></tr>
+</table></div>
+<p>Como diferenciar na lâmina: célula <b>serosa</b> = piramidal, núcleo redondo, base roxa (basófila), luz pequena, secreta proteína. Célula <b>mucosa</b> = citoplasma claro "vazio", núcleo achatado no fundo, luz maior, secreta muco. Ductos: intercalar → estriado → excretor.</p>
+
+<h3>3. Esôfago <span class="src">RE</span></h3>
+<div class="tw"><table>
+ <tr><th>Camada</th><th>No esôfago</th></tr>
+ <tr><td>Epitélio</td><td><b>Estratificado pavimentoso NÃO queratinizado</b> (aguenta atrito)</td></tr>
+ <tr><td>Muscular da mucosa</td><td>Músculo liso, fica mais grossa embaixo</td></tr>
+ <tr><td>Submucosa</td><td><b>Glândulas esofágicas</b> (muco, lubrifica)</td></tr>
+ <tr><td>Muscular externa</td><td>Terço <b>superior = esquelético</b>; terço <b>médio = misto</b>; terço <b>inferior = liso</b></td></tr>
+ <tr><td>Camada externa</td><td><b>Adventícia</b> quase todo; só o pedacinho <b>abdominal</b> tem <b>serosa</b></td></tr>
+</table></div>
+<div class="box fix"><span class="tag">Junção esofagogástrica (JEG)</span>
+<p>Troca <b>abrupta</b>: estratificado pavimentoso (esôfago) → <b>simples cilíndrico mucossecretor</b> (estômago), e começam as fossetas. Se o ácido sobe sempre (refluxo), o esôfago de baixo pode trocar seu epitélio por um cilíndrico do tipo intestinal: isso é <b>metaplasia</b> (esôfago de Barrett). Metaplasia = um tecido adulto vira outro tecido adulto para se defender.</p></div>
+
+<h3>4. Estômago: anatomia <span class="src">apostila</span></h3>
+<p>Fica no quadrante superior esquerdo. Partes: <b>cárdia</b> (entrada) → <b>fundo</b> (cúpula acima da cárdia) → <b>corpo</b> → <b>parte pilórica</b> (antro + canal) → piloro. <b>Curvatura menor</b> para a direita (côncava, curta); <b>curvatura maior</b> para a esquerda (convexa, longa).</p>
+<ul>
+ <li>Irrigação toda do <b>tronco celíaco</b>: gástricas direita e esquerda na curvatura menor; gastro-omentais direita e esquerda na maior; gástricas curtas no fundo.</li>
+ <li>Atrás dele (separado pela <b>bolsa omental</b>): o "leito do estômago" = pâncreas, baço, rim e suprarrenal esquerdos, cólon transverso, diafragma.</li>
+</ul>
+
+<h3>5. Estômago: histologia (discursiva Q19 da N2) <span class="src">RE</span></h3>
+<pre class="dg">LUZ
+ ▲ epitélio simples cilíndrico MUCOSSECRETOR (muco + bicarbonato = barreira). Sem caliciformes!
+ │
+ ├─ FOSSETA gástrica (o "funil" do epitélio)
+ │    └─ COLO da glândula ... células mucosas do colo, células-tronco
+ │         └─ meio ......... CÉLULAS PARIETAIS: grandes, rosa forte (eosinófilas), núcleo central
+ │              └─ base .... CÉLULAS PRINCIPAIS: base roxa (basófila), ficam no FUNDO da glândula
+ │                           + enteroendócrinas espalhadas</pre>
+<div class="tw"><table>
+ <tr><th>Célula</th><th>Aparência</th><th>Secreta</th><th>Por que tem essa cor</th></tr>
+ <tr><td><b>Parietal (oxíntica)</b></td><td>Grande, redonda, <b>eosinofílica</b>, núcleo central</td><td><b>HCl + fator intrínseco</b></td><td>Cheia de <b>mitocôndrias</b> (bomba H⁺/K⁺ gasta ATP)</td></tr>
+ <tr><td><b>Principal (zimogênica)</b></td><td><b>Basófila</b> na base, na parte funda da glândula</td><td><b>Pepsinogênio</b> + lipase gástrica</td><td>Cheia de <b>retículo endoplasmático rugoso</b> (fábrica de proteína)</td></tr>
+ <tr><td>Mucosa do colo</td><td>Clara, no colo</td><td>Muco</td><td></td></tr>
+ <tr><td>Enteroendócrina</td><td>Pequena, na base</td><td>Hormônios (ex.: <b>célula G do antro → gastrina</b>)</td><td></td></tr>
+</table></div>
+<p><b>Regiões</b>: cárdia e piloro = glândulas <b>mucosas</b> (o piloro tem fossetas fundas); <b>fundo e corpo</b> = glândulas gástricas "de verdade", com parietais e principais.</p>
+<p><b>Muscular externa com 3 camadas</b>: <b>oblíqua interna → circular média → longitudinal externa</b>. A camada a mais serve para amassar e misturar (formar o quimo). O resto do tubo só tem 2.</p>
+<div class="box fix"><span class="tag">Função do HCl (escreva os 4 pontos)</span>
+<ol>
+ <li>Deixa o pH em 1–2.</li>
+ <li>Converte <b>pepsinogênio (inativo) → pepsina (ativa)</b>; a pepsina ativa mais pepsinogênio (<b>autocatálise</b>).</li>
+ <li>É o pH ótimo da pepsina e <b>desnatura</b> as proteínas (abre a proteína para a enzima cortar).</li>
+ <li><b>Mata micróbios</b> do alimento.</li>
+</ol>
+<p>A parietal é estimulada por <b>acetilcolina (vago)</b>, <b>gastrina</b> e <b>histamina</b>. Fator intrínseco: sem ele não se absorve <b>vitamina B12</b> no íleo.</p></div>
+
+<h3>6. Estômago: embriologia (Q9 da N2) <span class="src">EM</span></h3>
+<ol>
+ <li>4ª semana: uma <b>dilatação fusiforme do intestino ANTERIOR</b>.</li>
+ <li>A parede de trás cresce mais rápido → vira a <b>curvatura maior</b>; a da frente → <b>curvatura menor</b>.</li>
+ <li><b>Rotação de 90° (horária) no eixo longitudinal</b>: o lado esquerdo vira frente, o direito vira trás. Por isso o <b>vago esquerdo fica anterior</b> e o direito posterior no estômago.</li>
+ <li>Rotação no eixo anteroposterior: o piloro sobe para a direita, a cárdia desce para a esquerda.</li>
+ <li>Consequência nos "lençóis" (mesentérios): o <b>mesogástrio dorsal</b> é puxado para a esquerda, cresce e vira o <b>omento maior</b> (e ligamentos gastroesplênico e esplenorrenal). O <b>mesogástrio ventral</b> vira o <b>omento menor</b> (e ligamento falciforme). O espaço atrás do estômago é a <b>bolsa omental</b>.</li>
+</ol>
+<div class="box trap"><span class="tag">Como a Q9 tentou te pegar</span>
+<ul>
+ <li>"Intestino médio": não, estômago é intestino <b>anterior</b>.</li>
+ <li>"Epitélio com características absortivas": não, é <b>mucossecretor</b>. Absortivo é o do delgado.</li>
+ <li>"Comunicação direta com o fígado": inventado.</li>
+</ul></div>
+
+<h3>7. Intestino delgado <span class="src">RI</span></h3>
+<p><b>Anatomia</b>: piloro → <b>duodeno</b> (um "C" em volta da cabeça do pâncreas, 4 partes; na 2ª, descendente, fica a <b>papila maior</b>, onde chegam bile e suco pancreático) → <b>jejuno</b> → <b>íleo</b> → valva ileocecal. Jejuno e íleo ficam presos à parede de trás pelo <b>mesentério</b> (intraperitoneais).</p>
+<p>A superfície de absorção é multiplicada 3 vezes: <b>pregas circulares</b> (a parede dobra) → <b>vilosidades</b> (dedos da mucosa) → <b>microvilosidades</b> (borda em escova do enterócito).</p>
+<div class="tw"><table>
+ <tr><th></th><th>Duodeno</th><th>Jejuno</th><th>Íleo</th><th>Intestino grosso</th></tr>
+ <tr><td>Vilosidades</td><td>Largas (folha)</td><td><b>Longas, muitas</b></td><td>Mais curtas</td><td><b>Não tem</b></td></tr>
+ <tr><td>Caliciformes</td><td>Poucas</td><td>Médias</td><td>Mais</td><td><b>Muitíssimas</b></td></tr>
+ <tr><td>Marca registrada</td><td><b>Glândulas de Brunner na submucosa</b> (muco alcalino)</td><td>Pregas circulares altas, nada de Brunner nem Peyer</td><td><b>Placas de Peyer</b> (linfoide, da lâmina própria até a submucosa)</td><td>Criptas <b>retas, longas, paralelas</b></td></tr>
+ <tr><td>Função</td><td>Neutralizar o quimo, digerir</td><td>Absorver nutrientes</td><td>Absorver <b>B12 e sais biliares</b>; defesa</td><td>Absorver água, formar fezes</td></tr>
+</table></div>
+<div class="tw"><table>
+ <tr><th>Célula</th><th>Onde</th><th>Faz</th></tr>
+ <tr><td>Enterócito</td><td>Delgado</td><td>Absorve (tem microvilosidades)</td></tr>
+ <tr><td>Caliciforme</td><td>Delgado e grosso</td><td>Muco</td></tr>
+ <tr><td><b>Paneth</b></td><td><b>Fundo das criptas</b> do delgado</td><td>Defesa antimicrobiana (grânulos vermelhos)</td></tr>
+ <tr><td>Enteroendócrina</td><td>Todo o epitélio</td><td>Hormônios (ex.: <b>secretina</b> e <b>CCK</b> no duodeno)</td></tr>
+ <tr><td>Célula-tronco</td><td>Criptas</td><td>Renova o epitélio</td></tr>
+ <tr><td><b>Célula M</b></td><td>Sobre as placas de Peyer (íleo)</td><td>Pega antígeno da luz e entrega às células de defesa</td></tr>
+ <tr><td>Colonócito</td><td>Grosso</td><td>Absorve água e sais</td></tr>
+</table></div>
+<div class="box clin"><span class="tag">Doenças do roteiro (só o mecanismo)</span>
+<p><b>Doença celíaca</b>: o glúten inflama a mucosa do delgado e as <b>vilosidades achatam</b> (atrofia) → menos superfície → má absorção. <b>Crohn</b>: inflamação que pega <b>a parede toda</b> (transmural). <b>Retocolite</b>: inflamação só da <b>mucosa</b> do grosso.</p></div>
+
+<h3>8. Intestino grosso: anatomia (Q8 e Q10 da N2) <span class="src">apostila</span></h3>
+<pre class="dg">íleo ──(valva ileocecal)──► CECO (fossa ilíaca D) ── apêndice sai daqui
+                              │
+                     cólon ASCENDENTE (retroperitoneal secundário)
+                              │
+                     flexura DIREITA (hepática)
+                              │
+                     cólon TRANSVERSO (intraperitoneal, com mesocólon)
+                              │
+                     flexura ESQUERDA (esplênica)
+                              │
+                     cólon DESCENDENTE (retroperitoneal secundário)
+                              │
+                     SIGMOIDE (intraperitoneal, com mesocólon) → reto → canal anal</pre>
+<ul>
+ <li>Reconhece-se o grosso por: <b>tênias</b> (a longitudinal externa juntada em 3 faixas), <b>haustros</b> (as bolsinhas) e <b>apêndices omentais</b> (pinguinhos de gordura).</li>
+ <li>As 3 tênias se encontram na <b>base do apêndice</b>: é assim que o cirurgião acha o apêndice.</li>
+ <li>Irrigação: <b>AMS</b> até 2/3 do transverso; <b>AMI</b> do último 1/3 do transverso até o reto superior.</li>
+</ul>
+<div class="box trap"><span class="tag">Retroperitoneal primário × secundário</span>
+<p><b>Primário</b>: nasceu atrás do peritônio e nunca teve mesentério (rim, ureter, suprarrenal, aorta). <b>Secundário</b>: nasceu com mesentério, mas o mesentério <b>grudou na parede de trás</b> (duodeno quase todo, pâncreas, cólon ascendente e descendente). Na Q10, a certa era "parte vira secundariamente retroperitoneal e outra parte continua intraperitoneal".</p></div>
+
+<h3>9. Embriologia do tubo inteiro <span class="src">EM</span></h3>
+<p>4ª semana: o dobramento do embrião (cabeça-cauda e lados) puxa parte do saco vitelino para dentro e forma o <b>intestino primitivo</b>. <b>Endoderma</b> → epitélio e glândulas. <b>Mesoderma esplâncnico</b> → conjuntivo, músculo liso, serosa.</p>
+<div class="tw"><table>
+ <tr><th>Segmento</th><th>Artéria</th><th>Dá origem a</th></tr>
+ <tr><td><b>Anterior</b></td><td><b>Tronco celíaco</b></td><td>Esôfago, estômago, duodeno até a papila, fígado, vias biliares, pâncreas</td></tr>
+ <tr><td><b>Médio</b></td><td><b>Mesentérica superior</b></td><td>Duodeno depois da papila, jejuno, íleo, <b>ceco, apêndice, ascendente, 2/3 do transverso</b></td></tr>
+ <tr><td><b>Posterior</b></td><td><b>Mesentérica inferior</b></td><td>1/3 final do transverso, descendente, sigmoide, reto, parte de cima do canal anal</td></tr>
+</table></div>
+<p><b>Intestino médio, passo a passo</b>:</p>
+<ol>
+ <li>Cresce muito e forma uma alça em "U" presa à <b>artéria mesentérica superior</b> (o eixo de giro). No topo da alça fica o ducto vitelino.</li>
+ <li><b>6ª semana</b>: não cabe no abdome (o fígado é enorme) e entra no cordão umbilical: <b>herniação fisiológica</b>. Lá gira <b>90° anti-horário</b>.</li>
+ <li><b>10ª–11ª semana</b>: volta para o abdome e gira mais <b>180°</b>. Total: <b>270° anti-horário</b> em volta da AMS.</li>
+ <li>O ceco desce para a fossa ilíaca direita; os mesentérios do ascendente e do descendente grudam na parede de trás.</li>
+</ol>
+<p><b>Intestino posterior</b>: termina na <b>cloaca</b>, que o <b>septo urorretal</b> divide em <b>seio urogenital</b> (na frente → bexiga, uretra) e <b>canal anorretal</b> (atrás). O canal anal tem origem dupla: parte de cima = <b>endoderma</b>; parte de baixo = <b>ectoderma</b> (proctodeu). A linha pectínea é a fronteira.</p>
+<div class="tw"><table>
+ <tr><th>Anomalia</th><th>O que falhou</th></tr>
+ <tr><td>Atresia esofágica / fístula traqueoesofágica</td><td>Separação traqueia × esôfago (septo traqueoesofágico)</td></tr>
+ <tr><td>Atresia duodenal (sinal da "dupla bolha")</td><td>O duodeno fica maciço na 5ª–6ª semana e depois <b>recanaliza</b>; aqui não recanalizou</td></tr>
+ <tr><td>Pâncreas anular</td><td>Broto ventral abraçou o duodeno</td></tr>
+ <tr><td>Divertículo de Meckel</td><td>Sobra do <b>ducto vitelino</b> na borda do íleo</td></tr>
+ <tr><td>Onfalocele</td><td>Alças <b>não voltaram</b> do cordão (ficam cobertas por membrana)</td></tr>
+ <tr><td>Má rotação</td><td>Rotação ou fixação do intestino médio incompleta</td></tr>
+ <tr><td>Ânus imperfurado</td><td>Divisão da cloaca/região anorretal</td></tr>
+</table></div>
+<div class="box clin"><span class="tag">Por que o vômito é bilioso (verde) na atresia duodenal?</span><p>Porque o bloqueio fica <b>depois da papila</b>: a bile já entrou no duodeno e volta junto. Bloqueio antes da papila (ex.: piloro) dá vômito sem bile.</p></div>
+
+<h3>10. Modelos de discursiva</h3>
+<div class="box fix"><span class="tag">Modelo 1. Diferencie duodeno, íleo e cólon numa lâmina</span>
+<ol>
+ <li><b>Duodeno</b>: vilosidades largas + <b>glândulas de Brunner na submucosa</b> (secretam muco alcalino que protege do quimo ácido).</li>
+ <li><b>Íleo</b>: vilosidades mais curtas, mais caliciformes + <b>placas de Peyer</b> (tecido linfoide da lâmina própria à submucosa, com células M).</li>
+ <li><b>Cólon</b>: <b>sem vilosidades</b>, criptas <b>retas e longas</b> cheias de <b>caliciformes</b>; muscular longitudinal em <b>tênias</b>.</li>
+</ol></div>
+<div class="box fix"><span class="tag">Modelo 2. Explique a rotação do intestino médio e uma consequência</span>
+<ol>
+ <li>A alça do intestino médio gira em torno da <b>artéria mesentérica superior</b>.</li>
+ <li>6ª semana: <b>herniação fisiológica</b> no cordão umbilical, gira <b>90° anti-horário</b>.</li>
+ <li>10ª semana: volta ao abdome e gira mais <b>180°</b> (total <b>270°</b>).</li>
+ <li>O ceco desce para a fossa ilíaca direita; ascendente e descendente fixam-se à parede posterior (<b>retroperitoneais secundários</b>).</li>
+ <li>Consequência de falha: <b>onfalocele</b> (não voltou) ou <b>má rotação</b> (pode torcer o intestino em volta da AMS).</li>
+</ol></div>
+<div class="box fix"><span class="tag">Modelo 3. Esôfago: camadas e muscular externa</span>
+<p>Mucosa com <b>epitélio estratificado pavimentoso não queratinizado</b>, lâmina própria e muscular da mucosa; submucosa com <b>glândulas esofágicas</b> mucosas; muscular externa <b>esquelética no terço superior, mista no médio, lisa no inferior</b>; <b>adventícia</b>, exceto a porção abdominal, que tem <b>serosa</b>.</p></div>
+
+<h3>11. Glossário rápido</h3>
+<ul>
+ <li><b>Quimo</b>: o alimento já misturado com o suco do estômago, ácido.</li>
+ <li><b>Lesão vegetante</b>: massa que cresce para dentro da luz.</li>
+ <li><b>Metaplasia</b>: um tipo de epitélio adulto substituído por outro.</li>
+ <li><b>Intraperitoneal</b>: pendurado por um mesentério, envolvido por peritônio. <b>Retroperitoneal</b>: atrás do peritônio, colado na parede.</li>
+</ul>
+
+<div class="box clin"><span class="tag">Notas racionais sugeridas</span>
+<ul>
+ <li>Meissner = submucosa = secreção. Auerbach = entre as musculares = movimento.</li>
+ <li>Esôfago: esquelético → misto → liso; adventícia (serosa só no abdome).</li>
+ <li>Parietal: rosa, mitocôndria, HCl + fator intrínseco. Principal: roxa, RER, pepsinogênio, no fundo da glândula.</li>
+ <li>Estômago: 3 camadas musculares (oblíqua, circular, longitudinal). Epitélio mucossecretor sem caliciformes.</li>
+ <li>Mesogástrio dorsal → omento maior. Ventral → omento menor.</li>
+ <li>Brunner = duodeno (submucosa). Peyer = íleo. Sem vilosidade = grosso.</li>
+ <li>Ascendente e descendente = retro secundários; transverso e sigmoide = intra.</li>
+ <li>Médio: 270° anti-horário em volta da AMS; hérnia na 6ª, volta na 10ª.</li>
+</ul></div>
+`};
+
+/* =====================================================================  FÍGADO E PÂNCREAS */
+window.LTXT.fig = {
+fonte:'Base: <span class="src">RE</span> roteiro "Histologia do esôfago, JEG e estômago + Anatomia clínica do fígado e vias biliares", <span class="src">EM</span> roteiro de embriologia do sistema digestório e a apostila (cap. 2.3 e 2.4). Caiu na N2: Q2 (trígono de Calot), Q4 (cabeça do pâncreas e colédoco), Q11 (embriologia do fígado) e a discursiva Q18 (pâncreas exócrino, bicarbonato, secretina).',
+pre:[
+ 'Quais três estruturas delimitam o trígono hepatocístico (de Calot), e o que passa dentro dele?',
+ 'O parênquima do fígado vem de qual folheto e de qual segmento do intestino primitivo? E o conjuntivo?',
+ 'Que célula do pâncreas faz o bicarbonato, e qual hormônio a estimula?'
+],
+html:`
+<h3>1. Fígado: onde fica e com quem encosta <span class="src">RE</span></h3>
+<p>Ocupa o <b>hipocôndrio direito e o epigástrio</b> (chega um pouco ao hipocôndrio esquerdo), logo <b>abaixo do diafragma</b>, protegido pelas costelas de baixo.</p>
+<ul>
+ <li><b>Face diafragmática</b> (de cima): diafragma.</li>
+ <li><b>Face visceral</b> (de baixo): estômago, duodeno, rim e suprarrenal direitos, flexura direita do cólon, vesícula biliar, veia cava inferior.</li>
+ <li>Lobos anatômicos: <b>direito, esquerdo, quadrado e caudado</b>. Funcionalmente, 8 <b>segmentos de Couinaud</b>, cada um com seu ramo próprio de veia porta, artéria e ducto: dá para tirar um segmento só (mesma lógica dos segmentos do rim na Q3).</li>
+</ul>
+
+<h3>2. O que entra e o que sai <span class="src">RE</span></h3>
+<p>Na <b>porta do fígado</b> (porta hepatis, na face visceral) passam: <b>veia porta</b>, <b>artéria hepática própria</b>, <b>ductos hepáticos</b>, linfáticos e nervos. Elas correm juntas no <b>ligamento hepatoduodenal</b> (borda livre do omento menor):</p>
+<pre class="dg">        (frente)
+  colédoco          artéria hepática própria
+  à DIREITA         à ESQUERDA
+            veia porta
+            ATRÁS (posterior)</pre>
+<div class="box fix"><span class="tag">Dupla irrigação e drenagem (cai em V/F)</span>
+<ul>
+ <li><b>Veia porta</b>: ~75% do sangue, vindo do intestino, baço e pâncreas (rico em nutrientes, pobre em O₂).</li>
+ <li><b>Artéria hepática própria</b>: ~25%, sangue arterial oxigenado (vem do tronco celíaco → hepática comum).</li>
+ <li>Saída: sinusoides → <b>veia central</b> → <b>veias hepáticas</b> → <b>veia cava inferior</b>.</li>
+ <li>Pegadinha: veia <b>porta</b> LEVA sangue AO fígado; veias <b>hepáticas</b> TIRAM sangue do fígado.</li>
+</ul></div>
+
+<h3>3. Vias biliares e o trígono de Calot (Q2 da N2) <span class="src">RE</span></h3>
+<pre class="dg">ducto hepático D ─┐
+                  ├─► ducto HEPÁTICO COMUM ─┐
+ducto hepático E ─┘                         ├─► ducto COLÉDOCO ─► atrás do duodeno ─► cabeça do pâncreas
+VESÍCULA ─(colo)─► ducto CÍSTICO ───────────┘                       │
+                                                                     ▼
+                                     + ducto pancreático principal = AMPOLA hepatopancreática
+                                     ─► PAPILA DUODENAL MAIOR (2ª parte do duodeno), esfíncter de Oddi</pre>
+<ul>
+ <li><b>Vesícula biliar</b>: fica numa fossa da face visceral; tem <b>fundo, corpo e colo</b>; o colo continua com o ducto cístico. Armazena e <b>concentra</b> a bile.</li>
+ <li><b>Trígono hepatocístico (Calot)</b> = <b>ducto cístico + ducto hepático comum + face inferior do fígado</b>. Dentro dele: a <b>artéria cística</b> (geralmente ramo da hepática direita). O cirurgião precisa achá-la para não cortar a coisa errada.</li>
+</ul>
+<div class="box clin"><span class="tag">Cálculo e obstrução (só o raciocínio)</span>
+<p>Pedra que sai da vesícula pode entalar no <b>colédoco</b> → bile não desce → <b>icterícia</b> (pele amarela), <b>colúria</b> (urina escura, porque a bilirrubina sai pelo rim) e <b>acolia</b> (fezes claras, porque falta o pigmento da bile). Se a pedra entala perto da <b>ampola</b>, onde colédoco e ducto pancreático se juntam, pode inflamar o pâncreas (pancreatite biliar).</p></div>
+
+<h3>4. Fígado: histologia <span class="src">apostila</span></h3>
+<pre class="dg">         espaço porta (vértice)
+        [veia porta + artéria + ducto biliar]  ← "tríade"
+              ╲         ╱
+   ────────────  LÓBULO  ────────────   hexágono
+              ╱  cordões de hepatócitos  ╲
+             ╱   entre eles: SINUSOIDES   ╲
+                     ●  veia CENTRAL (no meio)
+
+ SANGUE: periferia (espaço porta) ──► centro (veia central)
+ BILE:   centro (canalículos)     ──► periferia (ducto do espaço porta)   ← sentido CONTRÁRIO</pre>
+<ul>
+ <li>Cápsula: <b>de Glisson</b>.</li>
+ <li>Sinusoides: endotélio <b>descontínuo</b>; dentro deles, <b>células de Kupffer</b> (macrófagos).</li>
+ <li><b>Espaço de Disse</b>: entre o endotélio e o hepatócito; ali ficam as <b>células estreladas (de Ito)</b>, que guardam <b>vitamina A</b> e, na lesão crônica, fazem colágeno (fibrose/cirrose).</li>
+ <li>Ducto biliar do espaço porta: epitélio <b>cúbico simples</b>.</li>
+ <li><b>Ácino</b>: zona 1 (perto do espaço porta) = mais oxigênio; zona 3 (perto da veia central) = menos oxigênio, sofre primeiro.</li>
+ <li>Vesícula: epitélio <b>simples cilíndrico absortivo</b> (tira água para concentrar a bile); <b>sem muscular da mucosa e sem submucosa</b>.</li>
+</ul>
+
+<h3>5. Fígado: embriologia (Q11 da N2) <span class="src">EM</span></h3>
+<ol>
+ <li>4ª semana: o <b>endoderma</b> da parte final do <b>intestino ANTERIOR</b> forma o <b>divertículo hepático</b>.</li>
+ <li>Ele cresce para dentro do <b>septo transverso</b>, uma massa de <b>mesoderma</b> entre o coração e o saco vitelino.</li>
+ <li>As células endodérmicas formam <b>cordões</b> → <b>hepatócitos</b> e epitélio dos ductos biliares intra-hepáticos.</li>
+ <li>O <b>mesênquima do septo transverso</b> → cápsula, <b>tecido conjuntivo</b>, células de defesa e do sangue; e manda sinais que fazem o fígado se diferenciar.</li>
+ <li><b>Sinusoides</b> vêm das <b>veias vitelinas e umbilicais</b> que atravessam a região (mesoderma, não endoderma).</li>
+ <li>A parte de baixo do divertículo (pars cystica) → <b>vesícula e ducto cístico</b>.</li>
+ <li>O fígado fetal <b>faz sangue</b> (hematopoese), principal órgão disso no 2º trimestre. O septo transverso ainda forma o <b>tendão central do diafragma</b>.</li>
+</ol>
+<div class="box trap"><span class="tag">Erros plantados na Q11</span>
+<ul>
+ <li>"Intestino médio": falso, é <b>anterior</b>.</li>
+ <li>"Sinusoides vêm dos cordões endodérmicos / revestidos por hepatócitos": falso, são vasos, revestidos por <b>endotélio</b> (mesoderma).</li>
+ <li>"Cordões delimitam espaços conjuntivos": falso, delimitam <b>sinusoides</b>.</li>
+</ul></div>
+
+<h3>6. Pâncreas: anatomia (Q4 da N2) <span class="src">apostila</span></h3>
+<p><b>Retroperitoneal secundário</b>, atravessado na altura de L1–L2.</p>
+<div class="tw"><table>
+ <tr><th>Parte</th><th>Onde e com quem</th></tr>
+ <tr><td><b>Cabeça</b></td><td>Dentro do "C" do duodeno; o <b>colédoco passa atrás dela/por dentro dela</b>. Dela sai o <b>processo uncinado</b>, que passa atrás dos vasos mesentéricos superiores.</td></tr>
+ <tr><td><b>Colo</b></td><td>Na frente do encontro das veias mesentérica superior + esplênica, que forma a <b>veia porta</b>.</td></tr>
+ <tr><td><b>Corpo</b></td><td>Cruza a aorta e a coluna, atrás do estômago (leito do estômago).</td></tr>
+ <tr><td><b>Cauda</b></td><td>Chega ao <b>hilo do baço</b>, dentro do ligamento esplenorrenal.</td></tr>
+</table></div>
+<p>Artéria esplênica corre na margem de cima. Ducto pancreático <b>principal</b> → ampola → papila maior. Ducto <b>acessório</b> → papila menor.</p>
+<div class="box clin"><span class="tag">Por que tumor da CABEÇA dá icterícia</span><p>Porque a cabeça abraça o colédoco: apertou a cabeça, apertou o colédoco. Tumor de corpo ou cauda fica longe da via biliar.</p></div>
+
+<h3>7. Pâncreas: embriologia <span class="src">EM</span></h3>
+<ul>
+ <li>Dois brotos do <b>endoderma do duodeno</b> (intestino anterior): <b>dorsal</b> (no mesentério dorsal) e <b>ventral</b> (junto do ducto biliar).</li>
+ <li>Quando o duodeno gira, o broto <b>ventral vai para trás</b> e <b>funde</b> com o dorsal.</li>
+ <li><b>Ventral</b> → parte de baixo da cabeça + <b>processo uncinado</b>. <b>Dorsal</b> → o resto (cabeça de cima, corpo, cauda).</li>
+ <li>Ducto principal = ducto ventral + parte final do dorsal.</li>
+ <li>Falhas: <b>pâncreas anular</b> (anel em volta do duodeno, pode obstruir); <b>pâncreas divisum</b> (ductos não se juntam).</li>
+</ul>
+
+<h3>8. Pâncreas: histologia e função (discursiva Q18 da N2) <span class="src">apostila</span></h3>
+<div class="tw"><table>
+ <tr><th>Parte</th><th>Célula</th><th>Faz</th><th>Estímulo</th></tr>
+ <tr><td rowspan="2"><b>Exócrino</b> (glândula acinosa serosa, ~98%)</td><td><b>Acinosa</b>: piramidal, base <b>basófila</b> (RER), ápice com <b>grânulos de zimogênio</b></td><td><b>Enzimas</b>, quase todas inativas: tripsinogênio, quimotripsinogênio, amilase, lipase</td><td><b>CCK</b> (célula I do duodeno, por gordura e aminoácido); também contrai a vesícula</td></tr>
+ <tr><td><b>Centroacinosa</b> (dentro do ácino, início do ducto) e células dos <b>ductos intercalares</b></td><td><b>Líquido rico em bicarbonato</b></td><td><b>SECRETINA</b> (célula S do duodeno, quando chega ácido)</td></tr>
+ <tr><td><b>Endócrino</b> (ilhotas de Langerhans, claras, espalhadas)</td><td>α, β, δ, PP</td><td>Glucagon, insulina, somatostatina, polipeptídeo pancreático</td><td>Glicose e outros</td></tr>
+</table></div>
+<div class="box fix"><span class="tag">Função do bicarbonato (4 pontos)</span>
+<ol>
+ <li><b>Neutraliza o quimo ácido</b> que chega do estômago.</li>
+ <li>Leva o pH do duodeno para perto do neutro, que é o <b>pH em que as enzimas pancreáticas funcionam</b>.</li>
+ <li><b>Protege a mucosa</b> do duodeno do ácido (junto com o muco das glândulas de Brunner).</li>
+ <li>Hormônio: <b>secretina</b>.</li>
+</ol>
+<p>Pegadinha: insulina, glucagon e somatostatina são do pâncreas <b>endócrino</b>; não respondem "qual hormônio estimula o bicarbonato".</p></div>
+<div class="box clin"><span class="tag">Insuficiência pancreática exócrina</span><p>Faltam enzimas (sobretudo lipase) → a gordura não é digerida e sai nas fezes: <b>esteatorreia</b> (fezes volumosas, gordurosas, que boiam).</p></div>
+
+<h3>9. Modelos de discursiva</h3>
+<div class="box fix"><span class="tag">Modelo 1. Trajeto da bile da célula ao duodeno</span>
+<p>Hepatócito → <b>canalículo biliar</b> → ductos do espaço porta → <b>ductos hepáticos direito e esquerdo</b> → <b>ducto hepático comum</b> → (+ <b>ducto cístico</b>, que liga a vesícula) → <b>colédoco</b> → passa atrás do duodeno e pela <b>cabeça do pâncreas</b> → junta-se ao ducto pancreático na <b>ampola hepatopancreática</b> → <b>papila duodenal maior</b>, na <b>2ª porção do duodeno</b>, controlada pelo <b>esfíncter de Oddi</b>.</p></div>
+<div class="box fix"><span class="tag">Modelo 2. Origem embrionária do fígado</span>
+<p>Divertículo hepático do <b>endoderma do intestino anterior</b> (4ª semana) cresce no <b>septo transverso</b>. Endoderma → <b>hepatócitos e epitélio biliar</b>. Mesênquima do septo transverso → <b>cápsula, conjuntivo, hematopoese</b>. Veias vitelinas/umbilicais → <b>sinusoides</b>. Pars cystica → <b>vesícula e ducto cístico</b>.</p></div>
+
+<div class="box clin"><span class="tag">Notas racionais sugeridas</span>
+<ul>
+ <li>Calot: cístico + hepático comum + fígado; dentro, artéria cística.</li>
+ <li>Ligamento hepatoduodenal: colédoco D, artéria E, porta atrás.</li>
+ <li>Porta leva AO fígado; hepáticas tiram para a cava.</li>
+ <li>Sangue vai para o centro do lóbulo; bile vai para a periferia.</li>
+ <li>Ito = vitamina A e fibrose. Kupffer = macrófago no sinusoide.</li>
+ <li>Fígado: endoderma do ANTERIOR + septo transverso (mesoderma).</li>
+ <li>Cabeça do pâncreas abraça o colédoco → icterícia.</li>
+ <li>Acinosa → enzimas (CCK). Centroacinosa → bicarbonato (secretina).</li>
+</ul></div>
+`};
