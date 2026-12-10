@@ -210,7 +210,7 @@ html:`
 
 /* =====================================================================  CIRCULAÇÃO FETAL */
 window.LTXT.fetal = {
-fonte:'Sem material do professor para a N1 até agora: o capítulo é <span class="cg">CG</span>, com a base clássica de embriologia (Moore e Langman) e o roteiro da questão 15 da N1, que valeu 1,0 ponto sozinha. Quando chegar o material da N1, confiro e ajusto.',
+fonte:'Base: roteiro de aula prática "Septação cardíaca" do professor (conferido: septum primum, forame primum, forame secundum por apoptose, septum secundum, forame oval, fechamento por AE &gt; AD, fossa oval), mais a base clássica de embriologia (Moore e Langman) <span class="cg">CG</span> para ducto venoso e ducto arterioso, e a questão 15 da N1, que valeu 1,0 ponto sozinha.',
 pre:[
  'Qual vaso leva o sangue mais oxigenado da placenta para o feto: artéria ou veia umbilical?',
  'Por que o sangue passa do átrio direito para o esquerdo no feto, e não o contrário?',
@@ -342,4 +342,225 @@ Sangue pobre em O₂ da cabeça (veia cava superior)
  <li>Forame oval: primum + secundum; fecha porque AE > AD.</li>
  <li>Ducto arterioso: 6º arco esquerdo; fecha por ↓ resistência pulmonar + ↑ O₂ + ↓ prostaglandinas.</li>
 </ul>
+`};
+
+window.LTXT.cor = {
+fonte:'Base: <span class="src">RE</span> roteiro "Embriologia do coração: formação do coração primitivo" (Moore, cap. 14), <span class="src">RS</span> roteiro "Septação cardíaca", <span class="src">RH</span> roteiro "Histologia do coração e vasos" (Junqueira e Ross) e as questões 2 e 3 da N1. A anatomia do coração em si (câmaras, coronárias, condução) não teve roteiro: está marcada <span class="cg">CG</span> e segue o que costuma cair em prova de ciclo básico.',
+pre:[
+ 'Uma massa atrás do esterno, na parte alta do tórax, comprimindo esôfago e traqueia: em que divisão do mediastino ela está?',
+ 'O líquido de um derrame pericárdico fica entre quais duas camadas?',
+ 'Qual região do tubo cardíaco primitivo forma a maior parte do ventrículo esquerdo? E qual forma a parte lisa do átrio direito?'
+],
+html:`
+<h3>1. Mediastino: o compartimento do meio <span class="cg">CG</span></h3>
+<p>O tórax tem três "salas": duas <b>cavidades pleurais</b> (uma para cada pulmão) e, entre elas, o <b>mediastino</b>. O mediastino vai do esterno (na frente) até a coluna (atrás), e da abertura superior do tórax até o diafragma. <b>Os pulmões não estão no mediastino</b>: essa foi exatamente a alternativa D da questão 2 da N1.</p>
+<p>Um plano imaginário que passa pelo <b>ângulo do esterno</b> (junção do manúbrio com o corpo, onde se articula a 2ª costela) e pelo <b>disco entre T4 e T5</b> divide o mediastino em <b>superior</b> e <b>inferior</b>. O inferior é dividido pelo pericárdio em anterior, médio e posterior.</p>
+<div class="tw"><table>
+ <tr><th>Divisão</th><th>Onde</th><th>O que tem (o que cai)</th></tr>
+ <tr><td><b>Superior</b></td><td>Acima do plano T4–T5</td><td>Timo (ou o que sobrou dele), veias braquiocefálicas e cava superior, <b>arco da aorta</b> e seus 3 ramos, <b>traqueia</b>, <b>esôfago</b>, ducto torácico, nervos <b>vagos</b> e <b>frênicos</b>, nervo laríngeo recorrente esquerdo</td></tr>
+ <tr><td><b>Anterior</b></td><td>Entre o esterno e o pericárdio</td><td>Gordura, linfonodos, restos do timo (na criança, o timo desce até aqui)</td></tr>
+ <tr><td><b>Médio</b></td><td>O próprio saco pericárdico</td><td><b>Coração e pericárdio</b>, raízes dos grandes vasos, nervos frênicos (passam ao lado do pericárdio), bifurcação da traqueia e brônquios principais</td></tr>
+ <tr><td><b>Posterior</b></td><td>Atrás do pericárdio, na frente de T5–T12</td><td><b>Esôfago</b>, <b>aorta descendente</b> torácica, <b>sistema ázigo</b>, <b>ducto torácico</b>, nervos vagos, troncos simpáticos (na borda)</td></tr>
+</table></div>
+<div class="box trap"><span class="tag">Como a N1 cobrou (Q2)</span>
+<p>"Região superior do tórax, posterior ao esterno e anterior à coluna", com esôfago estreitado e traqueia deslocada = <b>mediastino superior</b>. As erradas trocaram conteúdos de divisão (coração no "posterior"), usaram absoluto ("necessariamente no médio", "em toda a sua extensão") e colocaram os pulmões dentro do mediastino. Rouquidão no mesmo caso: o <b>nervo laríngeo recorrente esquerdo</b> contorna o arco da aorta, no mediastino superior, e inerva quase todos os músculos da laringe.</p></div>
+
+<h3>2. Pericárdio: o saco do coração</h3>
+<p>Pense numa bexiga de festa meio vazia e um punho empurrando-a: o punho é o coração, a parte da bexiga encostada no punho é a lâmina visceral, a parte de fora é a lâmina parietal, e o "espaço" de ar entre elas é a cavidade pericárdica. Tudo isso fica dentro de um saco grosso de pano, o pericárdio fibroso.</p>
+<div class="tw"><table>
+ <tr><th>Camada</th><th>O que é</th><th>Detalhe de prova</th></tr>
+ <tr><td><b>Pericárdio fibroso</b></td><td>Saco externo de conjuntivo denso</td><td>Fundido ao <b>centro tendíneo do diafragma</b> embaixo e à adventícia dos grandes vasos em cima. Não estica: por isso líquido demais aperta o coração.</td></tr>
+ <tr><td><b>Seroso, lâmina parietal</b></td><td>Mesotélio que forra o fibroso por dentro</td><td>Colada no fibroso</td></tr>
+ <tr><td><b>Seroso, lâmina visceral = epicárdio</b></td><td>Mesotélio colado na superfície do coração</td><td>É a camada mais externa da parede do coração</td></tr>
+ <tr><td><b>Cavidade pericárdica</b></td><td>Espaço virtual entre parietal e visceral</td><td>Só uma película de líquido seroso, que deixa o coração deslizar. <b>É aqui que acumula o derrame</b> (N1 Q3).</td></tr>
+</table></div>
+<p>Dois "becos" da cavidade pericárdica <span class="cg">CG</span>: o <b>seio transverso</b> (passagem atrás da aorta ascendente e do tronco pulmonar e na frente da veia cava superior: o cirurgião passa o dedo por ali para pinçar as duas grandes artérias) e o <b>seio oblíquo</b> (bolsa atrás do átrio esquerdo, entre as veias pulmonares).</p>
+<p>Inervação: o pericárdio fibroso e a lâmina parietal são sensitivos pelo <b>nervo frênico</b> (C3–C5). Por isso a dor do pericárdio pode ser sentida no ombro <span class="cg">CG</span>. A lâmina visceral não dói.</p>
+<div class="box trap"><span class="tag">Pegadinhas da Q3 da N1</span>
+<p>"Derrame no miocárdio" (o líquido não fica dentro do músculo); "envolve endocárdio e miocárdio" (são camadas da parede, não o espaço); "comprometimento significativo da contração" quando o próprio caso diz <b>sem tamponamento</b>. Quando a alternativa contradiz o enunciado, ela cai.</p></div>
+
+<h3>3. O coração por fora e por dentro <span class="cg">CG</span></h3>
+<p><b>Posição</b>: no mediastino médio, com dois terços à esquerda da linha mediana. A <b>base</b> (formada principalmente pelo átrio esquerdo) fica atrás, voltada para a coluna; o <b>ápice</b> (do ventrículo esquerdo) aponta para baixo, para a frente e para a esquerda, no 5º espaço intercostal, perto da linha hemiclavicular.</p>
+<div class="tw"><table>
+ <tr><th>Face ou margem</th><th>Quem forma</th></tr>
+ <tr><td>Face esternocostal (anterior)</td><td>Principalmente <b>ventrículo direito</b></td></tr>
+ <tr><td>Face diafragmática (inferior)</td><td>Ventrículos esquerdo e direito</td></tr>
+ <tr><td>Face pulmonar esquerda</td><td>Ventrículo esquerdo</td></tr>
+ <tr><td>Margem direita</td><td>Átrio direito</td></tr>
+ <tr><td>Margem esquerda</td><td>Ventrículo esquerdo (e aurícula esquerda)</td></tr>
+ <tr><td>Base (posterior)</td><td>Átrio esquerdo</td></tr>
+</table></div>
+<h4>As quatro câmaras</h4>
+<ul>
+ <li><b>Átrio direito</b>: recebe as veias cavas superior e inferior e o <b>seio coronário</b> (sangue do próprio coração). Tem uma parte <b>lisa</b> (seio das veias cavas, que vem do seio venoso embrionário) e uma parte <b>trabeculada</b> (aurícula, com músculos pectíneos, que vem do átrio primitivo). A fronteira por dentro é a <b>crista terminal</b>. No septo está a <b>fossa oval</b>, lembrança do forame oval.</li>
+ <li><b>Ventrículo direito</b>: parede fina, <b>trabéculas cárneas</b>, músculos papilares presos às cúspides da <b>valva tricúspide</b> (3 cúspides) pelas cordas tendíneas, e a <b>trabécula septomarginal</b> (banda moderadora), que leva o ramo direito do feixe de His até o músculo papilar anterior. A saída é lisa: <b>cone arterial</b> (infundíbulo) → valva pulmonar → tronco pulmonar.</li>
+ <li><b>Átrio esquerdo</b>: recebe as <b>4 veias pulmonares</b>; quase todo liso (a parte lisa vem da incorporação da veia pulmonar primitiva), só a aurícula é trabeculada.</li>
+ <li><b>Ventrículo esquerdo</b>: parede cerca de <b>3 vezes mais grossa</b> que a do direito (bombeia contra a pressão da aorta), <b>valva mitral</b> (bicúspide, 2 cúspides), valva aórtica. Logo acima da valva aórtica ficam os <b>seios aórticos</b>, de onde saem as coronárias.</li>
+</ul>
+<p><b>Esqueleto fibroso</b>: quatro anéis de conjuntivo denso em volta das valvas. Dão apoio às valvas e <b>isolam eletricamente</b> os átrios dos ventrículos: o único caminho elétrico entre eles é o feixe de His. É por isso que o impulso tem de passar pelo nó atrioventricular.</p>
+
+<h4>Coronárias e veias do coração</h4>
+<div class="tw"><table>
+ <tr><th>Artéria</th><th>Sai de</th><th>Ramos principais</th><th>Irriga</th></tr>
+ <tr><td><b>Coronária direita</b></td><td>Seio aórtico direito</td><td>Ramo do <b>nó sinoatrial</b> (na maioria), marginal direito, <b>interventricular posterior</b> (na maioria das pessoas), ramo do nó AV</td><td>AD, quase todo o VD, parte posterior do septo, nós SA e AV</td></tr>
+ <tr><td><b>Coronária esquerda</b></td><td>Seio aórtico esquerdo</td><td><b>Interventricular anterior</b> (descendente anterior) e <b>circunflexa</b> (marginal esquerdo)</td><td>AE, quase todo o VE, dois terços anteriores do septo (com o feixe de His e os ramos)</td></tr>
+</table></div>
+<p>As veias acompanham as artérias (veia cardíaca magna com a interventricular anterior; veia cardíaca média com a posterior) e desembocam no <b>seio coronário</b>, no sulco coronário posterior, que se abre no átrio direito.</p>
+
+<h4>Sistema de condução (liga com a fisiologia de quinta à tarde)</h4>
+<pre class="dg">NÓ SINOATRIAL (parede do AD, junto da cava superior, na crista terminal)
+  marcapasso: dispara sozinho (automatismo) → onda P (átrios)
+→ NÓ ATRIOVENTRICULAR (septo interatrial, perto do seio coronário)
+  segura o impulso ~0,1 s (segmento PR): o átrio termina de encher o ventrículo
+→ FEIXE ATRIOVENTRICULAR (de His): fura o esqueleto fibroso
+→ RAMOS DIREITO e ESQUERDO (no septo; o direito pela banda moderadora)
+→ FIBRAS DE PURKINJE (camada subendocárdica) → QRS (ventrículos)</pre>
+<p>Inervação <span class="cg">CG</span>: plexo cardíaco. <b>Simpático</b> (segmentos T1–T4, via troncos simpáticos) acelera e aumenta a força; <b>parassimpático</b> (nervos <b>vagos</b>) freia, sobretudo no nó SA e no nó AV. O coração não precisa de nervo para bater: o nervo só ajusta (N1 Q1).</p>
+
+<h3>4. Embriologia I: o coração primitivo <span class="src">RE</span></h3>
+<h4>De onde vêm as células</h4>
+<p>Todo o sistema cardiovascular é <b>mesodérmico</b>. O coração vem do <b>mesoderma esplâncnico</b> (a folha do mesoderma lateral que fica do lado do endoderma), numa região chamada <b>área cardiogênica</b>, com formato de ferradura, na ponta cranial do disco embrionário. O roteiro pede para diferenciar dois "campos":</p>
+<div class="tw"><table>
+ <tr><th>Campo</th><th>O que faz</th></tr>
+ <tr><td><b>Campo cardíaco primário</b></td><td>Forma o primeiro tubo: principalmente <b>ventrículo esquerdo</b> e parte dos átrios</td></tr>
+ <tr><td><b>Campo cardíaco secundário</b></td><td>Células que chegam depois e são <b>acrescentadas nas duas pontas</b> do tubo, que assim cresce (expansão): formam o <b>trato de saída</b> (cone e tronco arterioso), boa parte do <b>ventrículo direito</b> e parte dos átrios</td></tr>
+</table></div>
+<h4>A virada: de cima da cabeça para dentro do tórax</h4>
+<p>No embrião ainda plano (3ª semana), a ordem de cranial para caudal é: <b>área cardiogênica → membrana bucofaríngea → placa neural</b>. O <b>septo transverso</b> (futuro diafragma) fica ainda mais cranial, e o <b>celoma intraembrionário</b> em ferradura passa por cima da área cardiogênica (vai virar a cavidade pericárdica).</p>
+<p>Quando o embrião se <b>dobra no sentido cefalocaudal</b> (a cabeça cresce e se curva para baixo), essa região gira cerca de 180°. Resultado: o coração passa a ficar <b>ventral</b>, <b>caudal à membrana bucofaríngea</b> (futura boca) e <b>cranial ao septo transverso</b>, dentro da cavidade pericárdica, ou seja, na posição do tórax. O <b>dobramento lateral</b> faz o trabalho do lado: aproxima as duas metades.</p>
+<pre class="dg">ANTES do dobramento (cranial → caudal):
+  área cardiogênica | membrana bucofaríngea | placa neural
+DEPOIS do dobramento cefalocaudal (cranial → caudal):
+  membrana bucofaríngea (boca) | CORAÇÃO na cavidade pericárdica | septo transverso (diafragma)</pre>
+<h4>Dos dois tubos para um</h4>
+<ol>
+ <li>Células precursoras do mesoderma esplâncnico se organizam em <b>cordões angioblásticos</b>, que se canalizam e viram <b>dois tubos endocárdicos</b>, um de cada lado.</li>
+ <li>O <b>dobramento lateral</b> traz os dois tubos para a linha mediana.</li>
+ <li>Eles se <b>fundem</b> num único <b>tubo cardíaco primitivo</b> (por volta do dia 22). O revestimento de dentro do tubo vira o endocárdio; o mesoderma em volta vira o miocárdio, separado por uma camada gelatinosa (geleia cardíaca); o epicárdio vem de células que migram de perto do septo transverso (órgão proepicárdico) <span class="cg">CG</span>.</li>
+ <li>O coração começa a bater por volta do <b>dia 22–23</b>: é o primeiro órgão a funcionar <span class="cg">CG</span>.</li>
+</ol>
+<h4>As regiões do tubo e o que cada uma vira (tabela do roteiro: decore)</h4>
+<div class="tw"><table>
+ <tr><th>Região (cranial → caudal)</th><th>Principal destino</th></tr>
+ <tr><td><b>Tronco arterioso</b></td><td>Aorta ascendente e tronco pulmonar (parte proximal)</td></tr>
+ <tr><td><b>Bulbo cardíaco</b> (cone)</td><td>Grande parte do <b>ventrículo direito</b> e as vias de saída dos dois ventrículos</td></tr>
+ <tr><td><b>Ventrículo primitivo</b></td><td>Principalmente <b>ventrículo esquerdo</b></td></tr>
+ <tr><td><b>Átrio primitivo</b></td><td><b>Porções trabeculadas</b> dos átrios (as aurículas)</td></tr>
+ <tr><td><b>Seio venoso</b></td><td><b>Parte lisa</b> dos átrios, especialmente do <b>átrio direito</b> (seio das veias cavas); o corno esquerdo vira o <b>seio coronário</b> <span class="cg">CG</span></td></tr>
+</table></div>
+<p>O sangue entra por baixo (seio venoso) e sai por cima (tronco arterioso). Como o tubo cresce mais rápido que a cavidade pericárdica, ele se <b>dobra em forma de S para a direita</b> (alça bulboventricular, 4ª semana): o átrio sobe e vai para trás, o ventrículo desce e vai para a frente. É por isso que, no adulto, os átrios ficam atrás e em cima e os ventrículos na frente e embaixo <span class="cg">CG</span>.</p>
+<div class="box emb"><span class="tag">Para lâmina (aula prática)</span>
+<p>Embrião de galinha de 3 dias: ventrículo primitivo, átrio primitivo e <b>coxim endocárdico</b>. De 4–5 dias: pericárdio parietal, cavidade pericárdica, ventrículo primitivo, <b>canal atrioventricular</b>, átrio primitivo, músculos papilares. No protótipo de embrião: as <b>saliências cardíacas</b> (átrio e ventrículo).</p></div>
+
+<h3>5. Embriologia II: a septação <span class="src">RS</span></h3>
+<p>Por que septar? O tubo é uma câmara só. A septação cria quatro câmaras e liga cada uma ao vaso certo: <b>AD → VD → tronco pulmonar</b> e <b>AE → VE → aorta</b>. O "centro de organização" de tudo são os <b>coxins endocárdicos</b>: espessamentos da parede no canal atrioventricular.</p>
+<div class="tw"><table>
+ <tr><th>Os coxins endocárdicos ajudam a formar</th></tr>
+ <tr><td>o septo atrioventricular · parte do septo interatrial · a <b>parte membranosa do septo interventricular</b> · as <b>valvas atrioventriculares</b> (tricúspide e mitral)</td></tr>
+</table></div>
+<h4>Septo entre os átrios (resumo; o detalhe está no capítulo de circulação fetal)</h4>
+<ol>
+ <li><b>Septum primum</b> desce do teto do átrio em direção aos coxins. O buraco que fica embaixo dele é o <b>forame primum</b>.</li>
+ <li>Antes de o forame primum fechar, morrem células (<b>apoptose</b>) na parte de cima do septum primum e as perfurações se juntam: <b>forame secundum</b>.</li>
+ <li>À <b>direita</b> do primum cresce o <b>septum secundum</b>, que não fecha por completo: sobra o <b>forame oval</b>. O primum funciona como uma portinhola que só abre da direita para a esquerda.</li>
+ <li>Ao nascer, a pressão no AE fica maior que no AD e empurra o primum contra o secundum: fechamento funcional; depois fusão = <b>fossa oval</b>.</li>
+</ol>
+<h4>Septo entre os ventrículos</h4>
+<ul>
+ <li><b>Parte muscular</b>: cresce do assoalho do ventrículo primitivo para cima. Em cima fica um buraco: o <b>forame interventricular</b>.</li>
+ <li><b>Parte membranosa</b>: fecha esse buraco, formada pelos <b>coxins endocárdicos</b> e por tecido do trato de saída. É a parte fina e alta do septo, e é onde mais acontece <b>comunicação interventricular (CIV)</b> = buraco que sobrou entre os ventrículos.</li>
+</ul>
+<h4>Trato de saída: aorta × tronco pulmonar</h4>
+<p>Dentro do tronco arterioso e do cone crescem as <b>cristas conotruncais</b>, com grande participação de células da <b>crista neural</b>. Elas se fundem em espiral e formam o <b>septo aorticopulmonar</b>, que separa aorta e tronco pulmonar. Por ser em espiral, os dois vasos saem do coração enrolados um no outro. Falhas aqui geram as cardiopatias do trato de saída que o roteiro cita (só o nome: persistência do tronco arterioso, transposição das grandes artérias, tetralogia de Fallot).</p>
+<div class="tw"><table>
+ <tr><th>Estrutura embrionária</th><th>Estrutura adulta (tabela da atividade prática)</th></tr>
+ <tr><td>Septum primum</td><td>Assoalho (válvula) da fossa oval</td></tr>
+ <tr><td>Septum secundum</td><td>Borda da fossa oval (limbo)</td></tr>
+ <tr><td>Forame oval</td><td>Fossa oval</td></tr>
+ <tr><td>Septo interventricular muscular</td><td>Maior parte do septo interventricular</td></tr>
+ <tr><td>Septo interventricular membranoso</td><td>Parte alta e fina do septo, logo abaixo da valva aórtica</td></tr>
+ <tr><td>Coxins endocárdicos</td><td>Septo AV, valvas tricúspide e mitral, parte membranosa</td></tr>
+ <tr><td>Septo aorticopulmonar</td><td>Parede que separa aorta e tronco pulmonar</td></tr>
+</table></div>
+
+<h3>6. Histologia do coração <span class="src">RH</span></h3>
+<div class="tw"><table>
+ <tr><th>Camada</th><th>Composição</th><th>Detalhe</th></tr>
+ <tr><td><b>Endocárdio</b></td><td>Endotélio (pavimentoso simples) + conjuntivo subendotelial + <b>camada subendocárdica</b></td><td>As <b>fibras de Purkinje</b> ficam na camada subendocárdica. É contínuo com o endotélio dos vasos. As valvas são dobras do endocárdio com um miolo de conjuntivo denso, sem vasos.</td></tr>
+ <tr><td><b>Miocárdio</b></td><td>Músculo estriado cardíaco</td><td>A camada mais grossa (bem mais no VE)</td></tr>
+ <tr><td><b>Epicárdio</b></td><td>Mesotélio + conjuntivo + <b>tecido adiposo</b></td><td>É a lâmina visceral do pericárdio seroso. Ali correm os <b>vasos coronários</b> e os nervos.</td></tr>
+</table></div>
+<h4>O cardiomiócito</h4>
+<ul>
+ <li>Estriado, <b>ramificado</b>, com <b>1 ou 2 núcleos centrais</b>, muitas mitocôndrias (trabalha sem parar, depende de oxigênio).</li>
+ <li>Ligados uns aos outros pelos <b>discos intercalares</b>.</li>
+ <li>Os do átrio guardam grânulos com o <b>peptídeo natriurético atrial</b> (ANP), liberado quando o átrio estica <span class="cg">CG</span>.</li>
+ <li>Quase não se divide no adulto: lesão vira cicatriz de conjuntivo <span class="cg">CG</span>.</li>
+</ul>
+<div class="tw"><table>
+ <tr><th>Disco intercalar: componente</th><th>Função</th></tr>
+ <tr><td><b>Fáscia de adesão</b> (zônula aderente)</td><td>Ancora os filamentos de actina do sarcômero na membrana: <b>acoplamento mecânico</b> (a força passa de uma célula para a outra)</td></tr>
+ <tr><td><b>Desmossomos</b> (mácula aderente)</td><td>Prendem uma célula na outra para não se soltarem com a contração: <b>acoplamento mecânico</b></td></tr>
+ <tr><td><b>Junções comunicantes</b> (gap)</td><td>Canais que deixam passar íons de uma célula para a vizinha: <b>acoplamento elétrico</b>. O miocárdio funciona como uma rede só (sincício funcional) e contrai junto.</td></tr>
+</table></div>
+<div class="tw"><table>
+ <tr><th></th><th>Esquelético</th><th>Cardíaco</th></tr>
+ <tr><td>Núcleo</td><td>Muitos, <b>periféricos</b></td><td>1–2, <b>centrais</b></td></tr>
+ <tr><td>Forma</td><td>Fibra longa, cilíndrica, sem ramos</td><td>Célula curta, <b>ramificada</b></td></tr>
+ <tr><td>Junção entre células</td><td>Não tem (cada fibra é independente)</td><td><b>Discos intercalares</b></td></tr>
+ <tr><td>Controle</td><td>Voluntário (nervo motor somático)</td><td>Involuntário, <b>automático</b> (nó SA), modulado pelo autônomo</td></tr>
+ <tr><td>Regeneração</td><td>Boa (células satélites)</td><td>Praticamente nenhuma</td></tr>
+</table></div>
+<p><b>Células do sistema de condução</b>: músculo cardíaco modificado. As de <b>Purkinje</b> são <b>maiores e mais claras</b> que os cardiomiócitos comuns (muito glicogênio, poucas miofibrilas, empurradas para a periferia) e ficam na <b>camada subendocárdica</b>. Conduzem rápido, porque têm muitas junções comunicantes. As dos nós são pequenas e com poucas miofibrilas.</p>
+
+<h3>7. Discursivas-modelo (tudo-ou-nada)</h3>
+<div class="box fix"><span class="tag">Modelo 1 · "Descreva as camadas do pericárdio e indique onde se acumula um derrame."</span>
+<ol>
+ <li><b>Pericárdio fibroso</b>: saco externo de conjuntivo denso, fundido ao centro tendíneo do diafragma e à adventícia dos grandes vasos; não distende.</li>
+ <li><b>Pericárdio seroso, lâmina parietal</b>: mesotélio que reveste o fibroso por dentro.</li>
+ <li><b>Pericárdio seroso, lâmina visceral (epicárdio)</b>: mesotélio aderido à superfície do coração.</li>
+ <li><b>Cavidade pericárdica</b>: espaço virtual entre a lâmina parietal e a visceral, com uma película de líquido seroso. O derrame se acumula nela.</li>
+</ol></div>
+<div class="box fix"><span class="tag">Modelo 2 · "Cite as regiões do tubo cardíaco primitivo e o destino de cada uma."</span>
+<ol>
+ <li>Tronco arterioso → aorta ascendente e tronco pulmonar.</li>
+ <li>Bulbo cardíaco → maior parte do ventrículo direito e vias de saída.</li>
+ <li>Ventrículo primitivo → principalmente ventrículo esquerdo.</li>
+ <li>Átrio primitivo → partes trabeculadas dos átrios (aurículas).</li>
+ <li>Seio venoso → parte lisa dos átrios, sobretudo do direito (e seio coronário).</li>
+</ol></div>
+<div class="box fix"><span class="tag">Modelo 3 · "Explique a importância dos discos intercalares para a contração cardíaca."</span>
+<ol>
+ <li><b>Fáscia de adesão</b>: ancora os filamentos de actina na membrana e transmite a força entre células (acoplamento mecânico).</li>
+ <li><b>Desmossomos</b>: impedem que as células se separem durante a contração (acoplamento mecânico).</li>
+ <li><b>Junções comunicantes</b>: passagem de íons entre células vizinhas → o potencial de ação se espalha de célula em célula (acoplamento elétrico).</li>
+ <li><b>Consequência</b>: o miocárdio funciona como sincício funcional e contrai de forma sincronizada.</li>
+</ol></div>
+<div class="box fix"><span class="tag">Modelo 4 · "Explique o papel dos coxins endocárdicos na septação."</span>
+<ol>
+ <li>São espessamentos da parede no canal atrioventricular, o "centro de organização" da septação.</li>
+ <li>Fundem-se e dividem o canal AV em direito e esquerdo (septo atrioventricular).</li>
+ <li>Recebem o septum primum (fecham o forame primum) e completam o septo interatrial.</li>
+ <li>Formam a parte membranosa do septo interventricular (fecham o forame interventricular).</li>
+ <li>Formam as valvas atrioventriculares (tricúspide e mitral).</li>
+</ol></div>
+
+<h3>8. Glossário rápido</h3>
+<ul>
+ <li><b>Derrame pericárdico</b>: líquido acumulado na cavidade pericárdica.</li>
+ <li><b>Tamponamento</b>: o derrame aperta o coração e ele não consegue encher.</li>
+ <li><b>CIA / CIV</b>: comunicação interatrial / interventricular = buraco que sobrou no septo.</li>
+ <li><b>Disfagia</b>: dificuldade para engolir. <b>Rouquidão</b>: aqui, sinal de nervo laríngeo recorrente.</li>
+</ul>
+
+<div class="box clin"><span class="tag">Notas racionais sugeridas (copie só as que você errou no pré-teste)</span>
+<ul>
+ <li>Ângulo do esterno = T4–T5 = limite superior × inferior. Coração = mediastino MÉDIO.</li>
+ <li>Derrame: entre parietal e visceral do pericárdio SEROSO. Visceral = epicárdio.</li>
+ <li>Bulbo → VD. Ventrículo primitivo → VE. Átrio primitivo → trabeculado. Seio venoso → liso.</li>
+ <li>Campo secundário: acrescenta nas pontas (trato de saída, VD).</li>
+ <li>Coxins: septo AV, membranosa do IV, valvas AV. Septo aorticopulmonar: crista neural, espiral.</li>
+ <li>Disco intercalar: aderente + desmossomo (mecânico), gap (elétrico).</li>
+ <li>Purkinje: grandes, claras, subendocárdicas.</li>
+</ul></div>
 `};
