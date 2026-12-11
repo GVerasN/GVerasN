@@ -926,7 +926,7 @@ VESÍCULA ─(colo)─► ducto CÍSTICO ───────────┘   
 
 /* =====================================================================  FISIOLOGIA CV */
 window.LTXT.fisiocv = {
-fonte:'Base: as questões 1, 6 e 7 e a discursiva 13 da N1 (o que o professor cobrou) + <span class="cg">CG</span> fisiologia de Guyton e Costanzo no nível da prova. Não houve roteiro de aula para este tema na pasta; por isso o capítulo segue de perto o formato das questões da N1.',
+fonte:'Base: <b>Guyton &amp; Hall, Tratado de Fisiologia Médica, 14ª ed.</b> (bibliografia complementar do plano de ensino; caps. 9 a 11: músculo cardíaco, excitação rítmica e ECG; cap. 18: controle nervoso da circulação e barorreflexo) + as questões 1, 6 e 7 e a discursiva 13 da N1. Não houve roteiro de aula deste tema na pasta, e o PDF "Introdução ao sistema cardiovascular" passa de 10 MB, o limite que consigo baixar do Drive; o capítulo segue o que a N1 cobrou.',
 pre:[
  'Por que um coração retirado do corpo continua batendo por um tempo?',
  'No ECG, o que significa a onda P antes de cada QRS? E o intervalo PR?',
@@ -1042,7 +1042,7 @@ PA média ≈ PAD + (PAS − PAD)/3</pre>
 
 /* =====================================================================  CABEÇA E PESCOÇO */
 window.LTXT.cp = {
-fonte:'Base: apostila do Prof. Adriano, cap. 1 ("Cabeça e pescoço: nervos da faringe, do palato e da língua"), a Q1 da N2 (vago e úvula) e as questões do banco sobre tireoidectomia e laríngeos. <span class="cg">CG</span> para os ramos laríngeos e o forame jugular.',
+fonte:'Base: apostila do Prof. Adriano, cap. 1 ("Cabeça e pescoço: nervos da faringe, do palato e da língua"), <b>Moore, Anatomia Orientada para a Clínica, 9ª ed.</b> (bibliografia básica do plano de ensino; cap. de pescoço e nervos cranianos) para os ramos laríngeos e o forame jugular, <b>Moore, Embriologia Clínica</b> (aparelho faríngeo) para os arcos, a Q1 da N2 e as questões do banco sobre tireoidectomia.',
 pre:[
  'Lesão do vago esquerdo: para que lado a úvula desvia? E na lesão do hipoglosso esquerdo, para que lado a língua desvia?',
  'No reflexo do vômito, qual nervo leva a informação (aferente) e qual faz o movimento (eferente)?',

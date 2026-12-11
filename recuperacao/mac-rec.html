@@ -185,6 +185,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
   <div class="sh"><h2>Plano hora a hora</h2><span class="mono muted">qua 09 → seg 14</span></div>
   <p>Cada linha é um <b>bloco de 30 minutos</b> (ou um par de blocos), como no ARPP. Marque ao concluir: o progresso fica salvo neste navegador. O dia de hoje vem aberto e o bloco do horário atual fica destacado.</p>
   <p class="muted" style="font-size:.86rem"><span class="pill k-mac">MAC N1</span><span class="pill k-mac">MAC N2</span> conteúdo de MAC · <span class="pill k-aes">AES</span> tutoria (o conteúdo de cada bloco está na <a href="aes-rec.html" data-art="https://claude.ai/artifact/9bfzBfd1sTcLk7jrsr62rQ">página de AES</a>) · <span class="pill k-rev">Rev</span> revisão · <span class="pill k-body">Corpo</span> treino, refeição, sono. As discursivas ficam <b>no meio da tarde</b>, com a cabeça descansada; as fechadas abrem e fecham o período.</p>
+  <div class="bar noprint"><button class="chip" id="openAll">Abrir todos os dias</button><button class="chip" id="closeAll">Fechar todos</button><button class="chip" onclick="window.print()">Imprimir / salvar PDF do plano</button></div>
   <div id="days"></div>
 </section>
 <section>
@@ -427,6 +428,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
   ];
   var KIND={mac:['k-mac','MAC'],aes:['k-aes','AES'],rev:['k-rev','Rev'],body:['k-body','Corpo']};
   var chk=store.get('rec-plan',{});
+  var planOpen=store.get('rec-planopen',true);
   function nowInfo(){var p={};try{new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value})}catch(e){var d=new Date();p={year:d.getFullYear(),month:String(d.getMonth()+1).padStart(2,'0'),day:String(d.getDate()).padStart(2,'0'),hour:String(d.getHours()).padStart(2,'0'),minute:String(d.getMinutes()).padStart(2,'0')}}return {d:p.year+'-'+p.month+'-'+p.day,m:(+p.hour%24)*60+(+p.minute)}}
   function mins(h){var a=h.split(':');return a.length<2?-1:(+a[0])*60+(+a[1])}
   function renderPlan(){
@@ -439,11 +441,14 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
         var cur=isToday&&s>=0&&now.m>=s&&now.m<e;
         return '<label class="blk b-'+x[2]+(chk[id]?' done':'')+(cur?' now':'')+'"><input type="checkbox" data-id="'+id+'"'+(chk[id]?' checked':'')+'><span class="h">'+x[0]+'–'+x[1]+'</span><span class="w"><b><span class="pill '+k[0]+'">'+k[1]+'</span>'+x[3]+'</b>'+(x[4]?'<span>'+x[4]+'</span>':'')+'</span></label>';
       }).join('');
-      return '<details class="day'+(isToday?' today':'')+'"'+(isToday||(now.d<PLAN[0].d&&day===PLAN[0])?' open':'')+'><summary><h3>'+day.t+'</h3><span class="meta">'+day.m+'</span><span class="prog">'+done+'/'+day.b.length+'</span></summary>'+rows+'</details>';
+      return '<details class="day'+(isToday?' today':'')+'"'+(planOpen?' open':'')+'><summary><h3>'+day.t+'</h3><span class="meta">'+day.m+'</span><span class="prog">'+done+'/'+day.b.length+'</span></summary>'+rows+'</details>';
     }).join('');
     $('#days').querySelectorAll('input').forEach(function(c){c.onchange=function(){chk[c.dataset.id]=c.checked;store.set('rec-plan',chk);var l=c.closest('.blk');l.classList.toggle('done',c.checked);var det=c.closest('details');det.querySelector('.prog').textContent=det.querySelectorAll('input:checked').length+'/'+det.querySelectorAll('input').length}});
   }
   renderPlan();
+  window.addEventListener('beforeprint',function(){document.querySelectorAll('#days details').forEach(function(d){d.open=true})});
+  $('#openAll').onclick=function(){planOpen=true;store.set('rec-planopen',true);document.querySelectorAll('#days details').forEach(function(d){d.open=true})};
+  $('#closeAll').onclick=function(){planOpen=false;store.set('rec-planopen',false);document.querySelectorAll('#days details').forEach(function(d){d.open=false})};
 
   /* ---------------- LEITURA ---------------- */
   var CAPS=window.LCAPS||[], TXT=window.LTXT||{};
