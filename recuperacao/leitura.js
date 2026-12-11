@@ -1208,8 +1208,8 @@ PORÇÃO RESPIRATÓRIA (aqui há troca)
  <tr><th>Fase</th><th>Quando</th><th>O que acontece</th></tr>
  <tr><td>Embrionária</td><td>4ª–7ª sem</td><td>Broto, brônquios principais, lobares, segmentares</td></tr>
  <tr><td><b>Pseudoglandular</b></td><td>5ª–17ª sem</td><td>Árvore condutora até o bronquíolo terminal; parece uma glândula; <b>não respira</b></td></tr>
- <tr><td><b>Canalicular</b></td><td>16ª–25ª sem</td><td>Bronquíolos respiratórios, vasos chegam perto; no fim já dá para sobreviver com ajuda (prematuro extremo)</td></tr>
- <tr><td><b>Sacos terminais</b></td><td>24ª sem – nascimento</td><td>Alvéolos primitivos, <b>pneumócitos I e II</b>, <b>surfactante</b> começa (~20–22 sem, fica suficiente ~34–36 sem)</td></tr>
+ <tr><td><b>Canalicular</b></td><td>16ª–25ª sem</td><td>Bronquíolos respiratórios, vasos chegam perto; <b>surgem os pneumócitos tipo II</b> e o surfactante <b>começa</b> a ser produzido</td></tr>
+ <tr><td><b>Sacular (sacos terminais)</b></td><td>24ª sem – nascimento</td><td>Sáculos terminais de parede fina, capilares encostados → <b>sobrevida possível com suporte</b>; surfactante em <b>quantidade suficiente só com 32–34 semanas</b> (dado da revisão do Adriano)</td></tr>
  <tr><td><b>Alveolar</b></td><td>Fim da gestação até ~8 anos</td><td>Alvéolos maduros, a maioria se forma <b>depois</b> do nascimento</td></tr>
 </table></div>
 <div class="box clin"><span class="tag">Prematuro e surfactante</span><p>Bebê muito prematuro tem pouco surfactante → alvéolos colabam a cada expiração → <b>desconforto respiratório do recém-nascido</b> (doença da membrana hialina). Por isso a idade gestacional importa.</p></div>

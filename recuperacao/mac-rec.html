@@ -153,6 +153,24 @@ pre.dg{ font:12.5px/1.55 var(--f-mono); background:var(--surface); border:1px so
 .vid .ch{ font-size:.8rem; color:var(--muted) }
 .vid .why{ font-size:.86rem }
 .lang{ font-family:var(--f-mono); font-size:.6rem; color:var(--cool); border:1px solid var(--cool); border-radius:3px; padding:0 .25rem; margin-left:.3rem }
+/* revisão do Adriano */
+.star{ color:#f5b301; font-size:1.05em; margin-right:.25rem; cursor:help; text-shadow:0 0 1px rgba(0,0,0,.35) }
+.tab-star{ color:#f5b301 }
+.rvbox{ border:2px solid #f5b301; border-radius:12px; padding:.8rem 1rem; margin:1rem 0; background:color-mix(in srgb, #f5b301 8%, transparent) }
+.rvbox > summary{ cursor:pointer; font-weight:700; list-style:none }
+.rvbox > summary::-webkit-details-marker{ display:none }
+.rvbox > summary::before{ content:"▸ "; color:#c98f00 } .rvbox[open] > summary::before{ content:"▾ " }
+.rvbox h4{ margin:1.1rem 0 .3rem; font-size:1rem }
+.rvsec{ border-left:4px solid #f5b301; padding:.1rem 0 .1rem .9rem; margin:1.4rem 0 }
+.rvsec h3{ margin:.2rem 0 .4rem }
+.rvsec .go{ font-size:.86rem }
+.chap .rvn{ font:700 .66rem var(--f-mono); color:#c98f00; white-space:nowrap }
+.ctx{ background:color-mix(in srgb, var(--cool) 9%, transparent); border:1px solid color-mix(in srgb, var(--cool) 40%, transparent); border-radius:8px; padding:.45rem .7rem; margin:0 0 .7rem; font-size:.86rem }
+.ctx summary{ cursor:pointer; font-weight:700; color:var(--cool) }
+.chk30{ list-style:none; padding:0; margin:.4rem 0; display:grid; gap:.35rem }
+.chk30 label{ display:flex; gap:.6rem; align-items:flex-start; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.5rem .7rem; cursor:pointer; max-width:none }
+.chk30 input{ width:1.1rem; height:1.1rem; margin-top:.2rem; accent-color:var(--ok); flex:none }
+.chk30 .done span{ opacity:.55; text-decoration:line-through }
 footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px solid var(--line); padding-top:1rem }
 @media (prefers-reduced-motion:no-preference){ html{ scroll-behavior:smooth } }
 </style>
@@ -160,7 +178,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
 <div class="wrap">
 <header class="top">
   <span class="mono eyebrow">MAC II · Recuperação · prova teórica na segunda 14/12, de manhã</span>
-  <p class="mono" style="font-size:.72rem;opacity:.7;margin:0"><span id="ver">Versão do site: 10/12 às 23h12</span></p>
+  <p class="mono" style="font-size:.72rem;opacity:.7;margin:0"><span id="ver">Versão do site: 11/12 às 00h31</span></p>
   <h1>Recuperação MAC II</h1>
   <p class="lead">Quatro dias, o semestre inteiro (N1 + N2), discursiva valendo metade. Este é o centro de comando: o <b>plano</b> hora a hora, a <b>leitura longa</b> para aprender de verdade, as <b>questões</b> e <b>discursivas</b> no padrão das provas reais, e o roteiro da <b>véspera e do dia da prova</b>.</p>
   <div class="goals">
@@ -172,6 +190,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
 
 <nav class="tabs" role="tablist" aria-label="Abas">
   <button role="tab" data-p="plano" aria-selected="true">Plano</button>
+  <button role="tab" data-p="rev" aria-selected="false"><span class="tab-star">★</span> Revisão do Adriano</button>
   <button role="tab" data-p="metodo" aria-selected="false">Método</button>
   <button role="tab" data-p="leitura" aria-selected="false">Leitura</button>
   <button role="tab" data-p="sim" aria-selected="false">Questões</button>
@@ -202,6 +221,22 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
 </div>
 
 <!-- ======================================================= MÉTODO -->
+<!-- ======================================================= REVISÃO DO ADRIANO -->
+<div class="panel" id="rev">
+<section>
+  <div class="sh"><h2><span class="tab-star">★</span> Revisão do Prof. Adriano (N3)</h2><span class="mono muted">apostila da prova integrada</span></div>
+  <p>Esta aba traz <b>toda</b> a apostila de revisão do professor que monta a prova, adaptada para o ciclo básico: cada termo clínico vem explicado em português simples. Tudo o que aparece aqui também ganhou uma <b><span class="star">★</span>estrela</b> dentro dos capítulos de <b>Leitura</b>, no trecho exato onde o assunto é explicado, e um quadro amarelo no começo do capítulo com o que a apostila cobra daquele tema.</p>
+  <div class="box fix"><span class="tag">Como usar até a prova</span><ol>
+    <li>Leia esta aba inteira uma vez (≈1h30). Onde tiver dúvida, toque em <b>"Ler no capítulo"</b>.</li>
+    <li>Faça as <b>20 questões da apostila</b> (botão abaixo). Leia o comentário de <b>todas</b> as alternativas, inclusive das que acertou: o professor avisa que os erros das alternativas são as pegadinhas da prova.</li>
+    <li>Escreva à mão as <b>5 discursivas dos temas da prova</b> (asma, colelitíase/icterícia, útero bicorno, tamponamento, choque hemorrágico) e confira palavra por palavra.</li>
+    <li>Na véspera e na manhã da prova: o <b>checklist dos 30 fatos</b> no fim desta aba.</li>
+  </ol>
+  <div class="bar"><button class="chip" id="rvGoQ">Fazer as 20 questões da apostila →</button><button class="chip" id="rvGoD">Ver as 5 discursivas-modelo →</button></div></div>
+  <div id="rvBody"></div>
+</section>
+</div>
+
 <div class="panel" id="metodo">
 <section>
   <div class="sh"><h2>ARPP em 4 dias</h2></div>
@@ -262,7 +297,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
 <section>
   <div class="sh"><h2>Questões objetivas</h2></div>
   <p>Em <b>Todos</b> a ordem é aleatória. Ao escolher um tema, vão do fácil ao difícil. A correção abre na hora, com o comentário de cada alternativa e o link para aprofundar na leitura. As respostas ficam salvas neste navegador.</p>
-  <p class="muted" style="font-size:.86rem">Hoje o banco tem as 100 objetivas da revisão N2 (incluindo a prova do semestre passado). <b>Entrando nas próximas horas:</b> as provas reais deste semestre (N1 e N2, com gabarito comentado), questões de N1 e os formatos que faltavam (asserção-razão e I–IV).</p>
+  <p class="muted" style="font-size:.86rem">O banco tem as objetivas da revisão N2 (com a prova do semestre passado), as provas reais deste semestre (N1 e N2, filtro <b>Provas reais</b>) e as <b>20 questões da apostila do Prof. Adriano</b> (filtro <b>★ Revisão do Adriano</b>, com os termos clínicos explicados).</p>
   <div class="score" id="score"></div>
   <div class="bar" id="fTema"></div>
   <div class="bar" id="fLvl"></div>
@@ -288,7 +323,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
     </ol>
   </div>
   <p>Escreva <b>à mão</b>, como na prova, e cronometre (cerca de 8 min por item de 0,30). Depois abra o modelo e confira elemento por elemento. Mande foto aqui no chat se quiser que eu corrija pela rubrica.</p>
-  <p class="muted" style="font-size:.86rem">Hoje: 20 discursivas da revisão N2. As discursivas-modelo da N1 Q15 e da N2 Q17/Q20 estão dentro dos capítulos de leitura. <b>Entrando:</b> as discursivas das provas deste semestre com checklist de elementos e muitas novas no mesmo estilo.</p>
+  <p class="muted" style="font-size:.86rem">As <b>5 primeiras (★)</b> são os temas que a apostila do Prof. Adriano lista como "temas da prova", com as palavras que ele diz que não podem faltar. Depois vêm as discursivas das provas reais deste semestre e as da revisão N2.</p>
   <div id="ds"></div>
 </section>
 </div>
@@ -300,7 +335,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
   <ul>
     <li><b>Manhã</b>: simulado completo no formato real, cronometrado (2 h). É a última vez que você estuda "pegando" conteúdo.</li>
     <li><b>Tarde</b>: só erradas e discursivas fracas. Nada de capítulo novo.</li>
-    <li><b>Noite</b>: notas racionais, mapas mentais e as notas do fim de cada capítulo. Ler o que <b>você</b> escreveu rende mais que vídeo novo, porque é revisão ativa do seu próprio raciocínio.</li>
+    <li><b>Noite</b>: a aba <span class="tab-star">★</span> <b>Revisão do Adriano</b> inteira de novo, depois notas racionais e as notas do fim de cada capítulo. Ler o que <b>você</b> escreveu rende mais que vídeo novo, porque é revisão ativa do seu próprio raciocínio.</li>
     <li><b>Comida</b>: o de sempre, sem experimento. Jantar com carboidrato e proteína, nada muito gorduroso nem pesado. Água ao longo do dia.</li>
     <li><b>Cafeína</b>: depois das ~15 h ela atrapalha o sono da noite. O sono dessa noite vale mais que uma hora a mais de estudo.</li>
     <li><b>Mochila pronta</b> antes das 21 h: documento, canetas pretas/azuis (2–3), lápis, borracha, relógio simples, água, um lanche.</li>
@@ -314,7 +349,8 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
   <div class="sh"><h2>Manhã da prova</h2></div>
   <ol class="steps">
     <li>Acorde com <b>pelo menos 1h30</b> de antecedência. Café da manhã que você já conhece.</li>
-    <li><b>15–20 min</b> só das notas racionais e da lista de pegadinhas. Nada de conteúdo novo, nada de vídeo novo.</li>
+    <li><b>15–20 min</b>: o <b>checklist dos 30 fatos</b> da aba <span class="tab-star">★</span> Revisão do Adriano, as notas racionais e a lista de pegadinhas. Nada de conteúdo novo, nada de vídeo novo.</li>
+    <li>Repasse de cabeça as <b>palavras obrigatórias</b> dos 5 temas de discursiva (asma, colelitíase, útero bicorno, tamponamento, choque hemorrágico).</li>
     <li>Repasse de cabeça os <b>esqueletos de discursiva</b>: barreira de filtração (3), Bowman (2), atalhos fetais (3), divisões do útero (4), relações em 4–5 direções.</li>
     <li>Chegue cedo. Se a segunda prova (AES) for logo depois, leve um lanche e água para o intervalo.</li>
   </ol>
@@ -344,10 +380,12 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
 <footer>Recuperação MAC II · plano, leitura, questões e discursivas montados a partir das provas N1 e N2 deste semestre, da apostila do Prof. Adriano e dos materiais da N2. Conteúdo marcado <span class="cg">CG</span> foi completado com conhecimento geral.</footer>
 </div>
 
-<script src="banco-q.js?v=1012-2312"></script>
-<script src="banco-d.js?v=1012-2312"></script>
-<script src="provas.js?v=1012-2312"></script>
-<script src="leitura.js?v=1012-2312"></script>
+<script src="banco-q.js?v=1112-0031"></script>
+<script src="banco-d.js?v=1112-0031"></script>
+<script src="provas.js?v=1112-0031"></script>
+<script src="leitura.js?v=1112-0031"></script>
+<script src="revisao.js?v=1112-0031"></script>
+<script src="revisao-q.js?v=1112-0031"></script>
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)};
@@ -456,13 +494,30 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
   var readSt=store.get('rec-read',{});
   function renderChaps(){
     $('#chaps').innerHTML=CAPS.map(function(c){var ok=!!TXT[c.id];var st=readSt[c.id]?'<span class="st ok">lido</span>':ok?'<span class="st go">disponível</span>':'<span class="st">em produção</span>';
-      return '<button class="chap" data-id="'+c.id+'"><span class="num">'+c.bloco+'</span><span class="ti">'+c.t+'</span>'+st+'<span class="sub">Bloco de leitura: '+c.quando+'</span></button>'}).join('');
+      return '<button class="chap" data-id="'+c.id+'"><span class="num">'+c.bloco+'</span><span class="ti">'+c.t+'</span>'+st+'<span class="sub">Bloco de leitura: '+c.quando+(rvCount(c.id)?' · <span class="rvn">★ '+rvCount(c.id)+' tópico'+(rvCount(c.id)>1?'s':'')+' da revisão do Adriano</span>':'')+'</span></button>'}).join('');
     $('#chaps').querySelectorAll('.chap').forEach(function(b){b.onclick=function(){openChap(b.dataset.id)}});
+  }
+  /* ---- revisão do Adriano: quadro no capítulo e estrelas ---- */
+  var REV=window.REV||{S:[],DISC:[],CHECK:[],MAPA:[]};
+  function rvSecs(id){return REV.S.filter(function(x){return x.chaps.indexOf(id)>=0})}
+  function rvCount(id){return rvSecs(id).length}
+  function rvBox(id){var ss=rvSecs(id);if(!ss.length)return '';
+    return '<details class="rvbox" open><summary><span class="star">★</span>O que a revisão do Prof. Adriano cobra deste capítulo ('+ss.length+' tópico'+(ss.length>1?'s':'')+')</summary><p class="muted" style="font-size:.86rem;margin:.4rem 0 0">Conteúdo da apostila de revisão da N3. No texto do capítulo abaixo, os trechos que tratam desses assuntos estão marcados com <span class="star">★</span>. Toque no título para recolher.</p>'+ss.map(function(x){return '<h4><span class="star">★</span>'+x.t+'</h4>'+x.html}).join('')+'</details>'}
+  function starify(id){var ss=rvSecs(id);if(!ss.length)return;var pats=[];ss.forEach(function(x){(x.stars||[]).forEach(function(p){pats.push(p)})});
+    var re=new RegExp(pats.join('|'),'i');
+    $('#reader').querySelectorAll('h3, p, li, tr, pre.dg').forEach(function(el){
+      if(el.closest('.rvbox')||el.closest('.pre')||el.classList.contains('muted'))return;
+      if(el.tagName==='LI'&&el.querySelector('li'))return;
+      if(!re.test(el.textContent))return;
+      if(el.tagName==='PRE'){el.style.borderColor='#f5b301';el.style.borderWidth='2px';var lab=document.createElement('div');lab.innerHTML='<span class="star">★</span><span class="muted" style="font-size:.78rem">esquema cobrado na revisão do Adriano</span>';el.parentNode.insertBefore(lab,el);return}
+      var tgt=el.tagName==='TR'?el.querySelector('td'):el;if(!tgt)return;
+      var st=document.createElement('span');st.className='star';st.textContent='★';st.title='Este assunto está na revisão do Prof. Adriano';
+      tgt.insertBefore(st,tgt.firstChild)});
   }
   var curChap=null;
   function openChap(id){
     var c=CAPS.find(function(x){return x.id===id}),t=TXT[id];if(!t)t={fonte:'Este capítulo ainda está sendo escrito; entra no próximo envio ao GitHub. Recarregue a página mais tarde.',pre:['Enquanto isso: vá em Questões, filtre por este tema e faça as questões comentadas. Cada comentário já explica o conteúdo.'],html:''};curChap=id;
-    $('#reader').innerHTML='<span class="mono eyebrow">'+c.bloco+' · leitura longa</span><h2 style="margin:.3rem 0 .4rem">'+c.t+'</h2><p class="muted" style="font-size:.86rem">'+t.fonte+'</p><div class="pre"><span class="tag">Antes de ler · pré-teste (2 min, de cabeça)</span><ol>'+t.pre.map(function(q){return '<li>'+q+'</li>'}).join('')+'</ol><p class="muted" style="font-size:.84rem;margin:0">Não precisa acertar. As respostas estão no texto.</p></div>'+t.html;
+    $('#reader').innerHTML='<span class="mono eyebrow">'+c.bloco+' · leitura longa</span><h2 style="margin:.3rem 0 .4rem">'+c.t+'</h2><p class="muted" style="font-size:.86rem">'+t.fonte+'</p><div class="pre"><span class="tag">Antes de ler · pré-teste (2 min, de cabeça)</span><ol>'+t.pre.map(function(q){return '<li>'+q+'</li>'}).join('')+'</ol><p class="muted" style="font-size:.84rem;margin:0">Não precisa acertar. As respostas estão no texto.</p></div>'+rvBox(id)+t.html;starify(id);
     $('#markRead').setAttribute('aria-pressed',String(!!readSt[id]));$('#markRead').textContent=readSt[id]?'Lido ✓':'Marcar como lido';
     $('#readerSec').hidden=false;$('#chaps').closest('section').hidden=true;store.set('rec-chap',id);window.scrollTo(0,0);
   }
@@ -480,7 +535,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
   var KEY='rec-resp'; var ans=store.get(KEY,{});
   var F={t:'Todos',n:0,wrong:false,open:false,exam:null};
   var LV={1:'Fácil',2:'Médio',3:'Difícil'}, L='ABCDE';
-  var temas=['Todos','Provas reais'];Q.forEach(function(q){if(temas.indexOf(q.t)<0)temas.push(q.t)});
+  var temas=['Todos','★ Revisão do Adriano','Provas reais'];Q.forEach(function(q){if(temas.indexOf(q.t)<0)temas.push(q.t)});
   var R={};function shuffle(){Q.forEach(function(q){R[q.id]=Math.random()})}shuffle();
   function pick20(){var a=Q.slice().sort(function(){return Math.random()-.5});var e=a.filter(function(q){return q.n<3}).slice(0,10),h=a.filter(function(q){return q.n>1&&e.indexOf(q)<0}).slice(0,10);return e.concat(h).map(function(q){return q.id})}
   function srcTag(q){if(q.src)return '<span class="caso">'+q.src+'</span>';if(q.p)return '<span class="caso">prova sem. passado · Q'+(+q.id.slice(2))+'</span>';return ''}
@@ -491,7 +546,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
     var opts=q.o.map(function(t,i){var c='';if(done){if(i===q.c)c='ok';else if(i===a)c='bad'}return '<button class="opt '+c+'" data-q="'+q.id+'" data-i="'+i+'" '+(done?'disabled':'')+'><span class="L">'+L[i]+'</span><span>'+t+'</span></button>'}).join('');
     var fbk='';
     if(done){var ok=a===q.c;fbk='<div class="fb"><div class="v '+(ok?'ok':'bad')+'">'+(ok?'Acertou':'Errou: você marcou '+L[a]+', a correta é '+L[q.c])+'</div><ol>'+q.e.map(function(t,i){return '<li class="'+(i===q.c?'c':'w')+'"><span class="L">'+L[i]+'</span>'+t+'</li>'}).join('')+'</ol><div class="key"><b>Para fixar:</b> '+q.k+'</div>'+deep(q)+'</div>'}
-    return '<article class="q" id="q-'+q.id+'"><div class="qh"><span class="n">Questão '+q.num+'</span><span class="tema">'+q.t+'</span>'+srcTag(q)+'<span>'+(q.sub||'')+'</span></div><p class="s">'+q.s+'</p><div class="opts">'+opts+'</div>'+fbk+'</article>';
+    return '<article class="q" id="q-'+q.id+'"><div class="qh"><span class="n">Questão '+q.num+'</span><span class="tema">'+q.t+'</span>'+srcTag(q)+'<span>'+(q.sub||'')+'</span></div><p class="s">'+(q.rev?'<span class="star" title="Questão da apostila de revisão do Prof. Adriano">★</span>':'')+q.s+'</p>'+(q.ctx?'<details class="ctx"'+(done?'':' open')+'><summary>Termos do caso em português simples</summary><div>'+q.ctx+'</div></details>':'')+'<div class="opts">'+opts+'</div>'+fbk+'</article>';
   }
   function score(){
     var ids=Object.keys(ans).filter(function(id){return Q.some(function(q){return q.id===id})});
@@ -509,10 +564,10 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
     $('#bWrong').onclick=function(){F.wrong=!F.wrong;render()};
     $('#bOpen').onclick=function(){F.open=!F.open;render()};
     $('#bReset').onclick=function(e){if(e.target.dataset.c){ans={};store.set(KEY,ans);render()}else{e.target.dataset.c=1;e.target.textContent='Toque de novo para confirmar'}};
-    var list=F.exam?Q.filter(function(q){return F.exam.indexOf(q.id)>=0}):Q.filter(function(q){return (F.t==='Todos'||(F.t==='Provas reais'?(q.src||q.p):q.t===F.t))&&(!F.n||q.n===F.n)&&(!F.wrong||(q.id in ans&&ans[q.id]!==q.c))&&(!F.open||!(q.id in ans))});
-    var byLvl=!F.exam&&F.t!=='Todos'&&F.t!=='Provas reais';
+    var list=F.exam?Q.filter(function(q){return F.exam.indexOf(q.id)>=0}):Q.filter(function(q){return (F.t==='Todos'||(F.t==='★ Revisão do Adriano'?q.rev:F.t==='Provas reais'?((q.src&&!q.rev)||q.p):q.t===F.t))&&(!F.n||q.n===F.n)&&(!F.wrong||(q.id in ans&&ans[q.id]!==q.c))&&(!F.open||!(q.id in ans))});
+    var byLvl=!F.exam&&F.t!=='Todos'&&F.t!=='Provas reais'&&F.t!=='★ Revisão do Adriano';
     if(F.exam)list.sort(function(a,b){return F.exam.indexOf(a.id)-F.exam.indexOf(b.id)});
-    else if(F.t==='Provas reais')list.sort(function(a,b){return a.id<b.id?-1:1});
+    else if(F.t==='Provas reais'||F.t==='★ Revisão do Adriano')list.sort(function(a,b){return a.id<b.id?-1:1});
     else if(byLvl)list.sort(function(a,b){return a.n-b.n||(a.p?0:1)-(b.p?0:1)||(a.id<b.id?-1:1)});
     else list.sort(function(a,b){return R[a.id]-R[b.id]});
     var html='',lv=0;
@@ -526,8 +581,46 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
   render();
   $('#goQs').onclick=function(){var t=C2T[curChap];if(t&&temas.indexOf(t)>=0){F.t=t;F.n=0;F.exam=null;render()}show('sim');window.scrollTo(0,0)};
 
+  /* ---------------- REVISÃO DO ADRIANO (aba) ---------------- */
+  (function(){
+    if(!REV.S.length)return;
+    var CN={};CAPS.forEach(function(c){CN[c.id]=c.t});
+    var h='';
+    h+='<h3 style="margin-top:1.4rem">O método em 4 passos do professor (para qualquer caso clínico)</h3><ol class="steps">'+
+      '<li><b>Diagnóstico</b>: sublinhe as pistas e dê nome ao quadro (ex.: "ST em DII, DIII, aVF = infarto inferior"). Se não souber o nome da doença, tudo bem: descreva o que está acontecendo (o termo vem explicado em cada questão aqui).</li>'+
+      '<li><b>Estrutura</b>: qual órgão, vaso, nervo ou célula está envolvido?</li>'+
+      '<li><b>Origem e mecanismo</b>: de onde vem (folheto, bolsa, ducto) e como funciona (hormônio, receptor, pressão, fluxo).</li>'+
+      '<li><b>Caça ao erro</b>: em cada alternativa procure UMA palavra errada: mesoderma × ectoderma, linfócito T × B, apical × basolateral, M3 × β₂, aferente × eferente.</li></ol>';
+    h+='<h3>Mapa do que cai (segundo a apostila)</h3><div class="tw"><table><tr><th>Sistema</th><th>Temas que caíram</th><th>Eixos integrados</th></tr>'+REV.MAPA.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</table></div>';
+    var sis='';
+    REV.S.forEach(function(x){
+      if(x.sis!==sis){sis=x.sis;h+='<h2 style="margin-top:2rem">'+sis+'</h2>'}
+      h+='<div class="rvsec"><h3><span class="star">★</span>'+x.t+'</h3>'+x.html+'<div class="bar go">'+x.chaps.map(function(c){return CN[c]?'<a href="#" class="chip rvch" data-c="'+c+'">Ler no capítulo: '+CN[c]+' →</a>':''}).join('')+'</div></div>';
+    });
+    h+='<h2 style="margin-top:2rem">Como escrever as discursivas (palavras do próprio professor)</h2>'+
+      '<div class="box fix"><span class="tag">Correção fracionada</span><p>Cada discursiva vale <b>1,0</b> e é corrigida por critérios fracionados, normalmente <b>0,10 por elemento</b>. "Quem escreve pouco perde pontos não por errar, mas por não citar o elemento esperado."</p><ol>'+
+      '<li>Responda na <b>ordem do item</b> (a, b, c) e use as <b>palavras do enunciado</b>.</li>'+
+      '<li><b>Nomeie</b> as estruturas (ex.: "nervo glossofaríngeo", "células principais", "aquaporina-2").</li>'+
+      '<li>Explique o mecanismo em <b>cadeia com setas</b>: causa → mecanismo → consequência clínica.</li>'+
+      '<li><b>Feche ligando ao caso</b> ("por isso a paciente apresenta…").</li>'+
+      '<li>Frases curtas e diretas valem mais que texto longo sem os termos técnicos.</li></ol></div>'+
+      '<p><b>Temas da prova e palavras que não podem faltar.</b> A apostila lista estes 5 temas com o título "temas da prova": é muito provável que as discursivas sejam sobre eles. Cada um tem uma discursiva-modelo completa na aba Discursivas.</p>'+
+      '<div class="tw"><table><tr><th>Tema</th><th>Termos obrigatórios</th><th></th></tr>'+REV.DISC.map(function(r){return '<tr><td><span class="star">★</span>'+r[0]+'</td><td>'+r[1]+'</td><td><a href="#" class="rvd" data-d="'+r[2]+'">modelo →</a></td></tr>'}).join('')+'</table></div>';
+    var ck=store.get('rec-chk30',{});
+    h+='<h2 style="margin-top:2rem">Checklist final: 30 fatos que a prova cobra</h2><p class="muted" style="font-size:.86rem">Marque só o que você consegue explicar de cabeça, sem olhar. O que ficar desmarcado é o que você revisa de novo na véspera.</p><ul class="chk30">'+REV.CHECK.map(function(t,i){return '<li><label class="'+(ck[i]?'done':'')+'"><input type="checkbox" data-i="'+i+'"'+(ck[i]?' checked':'')+'><span><b>'+(i+1)+'.</b> '+t+'</span></label></li>'}).join('')+'</ul><p class="mono muted" id="ckN"></p>';
+    h+='<div class="box clin"><span class="tag">Gabarito das 20 questões da apostila</span><p>01 C · 02 A · 03 D · 04 B · 05 C · 06 B · 07 D · 08 A · 09 C · 10 B · 11 D · 12 A · 13 B · 14 A · 15 D · 16 C · 17 B · 18 D · 19 A · 20 C. Faça antes no filtro <b>★ Revisão do Adriano</b> da aba Questões: lá cada alternativa tem o comentário do professor.</p></div>';
+    $('#rvBody').innerHTML=h;
+    function ckN(){var n=Object.keys(ck).filter(function(k){return ck[k]}).length;$('#ckN').textContent=n+' de '+REV.CHECK.length+' fatos dominados'}ckN();
+    $('#rvBody').querySelectorAll('.chk30 input').forEach(function(b){b.onchange=function(){ck[b.dataset.i]=b.checked;store.set('rec-chk30',ck);b.parentNode.classList.toggle('done',b.checked);ckN()}});
+    $('#rvBody').querySelectorAll('a.rvch').forEach(function(a){a.onclick=function(e){e.preventDefault();show('leitura');openChap(a.dataset.c)}});
+    function goD(id){show('dis');var el=document.getElementById('dr-'+id);if(el){el.closest('.q').scrollIntoView();}else window.scrollTo(0,0)}
+    $('#rvBody').querySelectorAll('a.rvd').forEach(function(a){a.onclick=function(e){e.preventDefault();goD(a.dataset.d)}});
+    $('#rvGoQ').onclick=function(){F.t='★ Revisão do Adriano';F.n=0;F.exam=null;F.wrong=false;F.open=false;render();show('sim');window.scrollTo(0,0)};
+    $('#rvGoD').onclick=function(){show('dis');window.scrollTo(0,0)};
+  })();
+
   /* ---------------- DISCURSIVAS ---------------- */
-  $('#ds').innerHTML=D.map(function(d,i){return '<article class="q disc"><div class="qh"><span class="n">Discursiva '+(i+1)+'</span><span class="tema">'+d.t+'</span>'+(d.src?'<span class="caso">'+d.src+'</span>':d.p?'<span class="caso">prova sem. passado · Q'+d.id.slice(2)+'</span>':'')+'</div><p class="s">'+d.s+'</p><label class="muted" for="dr-'+d.id+'" style="font-size:.8rem">Sua resposta (ou escreva à mão e use este campo só para notas)</label><textarea id="dr-'+d.id+'" data-k="'+d.id+'" placeholder="Escreva aqui…"></textarea><details><summary>Ver resposta-modelo e critérios</summary><div><p>'+d.r+'</p><div class="key"><b>Critérios:</b> '+d.crit+'</div></div></details></article>'}).join('');
+  $('#ds').innerHTML=D.map(function(d,i){return '<article class="q disc"><div class="qh"><span class="n">'+(d.rev?'<span class="star">★</span>':'')+'Discursiva '+(i+1)+'</span><span class="tema">'+d.t+'</span>'+(d.src?'<span class="caso">'+d.src+'</span>':d.p?'<span class="caso">prova sem. passado · Q'+d.id.slice(2)+'</span>':'')+'</div><p class="s">'+d.s+'</p><label class="muted" for="dr-'+d.id+'" style="font-size:.8rem">Sua resposta (ou escreva à mão e use este campo só para notas)</label><textarea id="dr-'+d.id+'" data-k="'+d.id+'" placeholder="Escreva aqui…"></textarea><details><summary>Ver resposta-modelo e critérios</summary><div><p>'+d.r+'</p><div class="key"><b>Critérios:</b> '+d.crit+'</div></div></details></article>'}).join('');
   var drafts=store.get('rec-disc',{});
   document.querySelectorAll('#ds textarea').forEach(function(t){t.value=drafts[t.dataset.k]||'';t.addEventListener('input',function(){drafts[t.dataset.k]=t.value;store.set('rec-disc',drafts)})});
 
