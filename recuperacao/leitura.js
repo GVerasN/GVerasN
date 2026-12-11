@@ -1551,3 +1551,345 @@ MESODERMA            → DERME
  <li>Derme: dorso = somito; membros = placa lateral; face = crista neural.</li>
 </ul></div>
 `};
+
+window.LTXT.gen = {
+fonte:'Slides da Profa. Bruna (Aparelho reprodutor I e II — feminino; Sistema reprodutor masculino), Caso Clínico do aparelho reprodutor feminino e Roteiro de Embriologia urogenital (Drive) + Moore Anatomia Orientada para a Clínica 9ª, Moore & Persaud Embriologia 11ª/Embriologia Básica 10ª (cap. 13) e Junqueira 14ª. Alinhado às questões 5, 6, 14, 16 e 17 da N2 2026.',
+pre:[
+ 'De onde sai a artéria testicular e para onde drena a veia testicular esquerda?',
+ 'Cite as 4 divisões do útero e o que fica na frente, atrás, dos lados e embaixo dele.',
+ 'Quem separa os cordões testiculares do epitélio superficial da gônada? E o que o ducto de Müller forma na mulher?'
+],
+html:`
+<p>Este capítulo caiu pesado na N2: <b>Q5</b> (artéria testicular), <b>Q6</b> (Bartholin), <b>Q14</b> (embriologia do testículo), <b>D16</b> (útero) e <b>D17</b> (próstata e ureter). A Bruna cobra <b>anatomia com relações</b> (frente, trás, lados, cima, baixo); o Adriano cobra <b>origem embrionária</b> e <b>histologia</b>. Nas discursivas, escreva o <b>nome do órgão</b> ("reto", não "fim do tubo digestório").</p>
+
+<h3>1. Pelve: o "chão" de tudo</h3>
+<ul>
+ <li><b>Osso do quadril</b> = ílio + ísquio + púbis. Pelve = 2 ossos do quadril + sacro + cóccix.</li>
+ <li><b>Pelve maior</b> (falsa, acima da linha terminal, parte do abdome) × <b>pelve menor</b> (verdadeira, abaixo; onde ficam bexiga, reto e órgãos genitais internos).</li>
+ <li><b>Pelve feminina × masculina</b>: a feminina é mais larga e rasa, abertura superior arredondada (ginecoide), <b>ângulo subpúbico maior (~90° ou mais)</b>; a masculina é mais estreita e funda, abertura em coração, ângulo subpúbico agudo (~60°). Pegadinha: "ângulo subpúbico menor na mulher" → errado.</li>
+ <li><b>Diafragma da pelve</b> = <b>levantador do ânus</b> + isquiococcígeo: é o assoalho que segura os órgãos (enfraqueceu → prolapso).</li>
+ <li><b>Períneo</b>: região em losango abaixo do diafragma da pelve; trígono <b>urogenital</b> (frente) + trígono <b>anal</b> (trás). O <b>corpo do períneo</b> é o ponto central onde vários músculos se prendem.</li>
+</ul>
+
+<h3>2. Genital masculino: anatomia</h3>
+<pre class="dg">
+TESTÍCULO (túnica albugínea, septos, lóbulos)
+ túbulos seminíferos → túbulos retos → REDE do testículo (mediastino)
+   → dúctulos eferentes → EPIDÍDIMO (cabeça, corpo, cauda)
+   → DUCTO DEFERENTE (funículo espermático → canal inguinal → pelve,
+       cruza POR CIMA do ureter → ampola)
+   + VESÍCULA (glândula) SEMINAL → DUCTO EJACULATÓRIO
+   → atravessa a PRÓSTATA → abre no colículo seminal (uretra prostática)
+URETRA masculina: intramural → PROSTÁTICA → MEMBRANÁCEA (intermédia, mais estreita)
+                 → ESPONJOSA (no bulbo e corpo esponjoso; glândulas bulbouretrais abrem aqui)
+</pre>
+<div class="box fix"><span class="tag">Vasos do testículo (Q5 da N2)</span>
+<ul>
+ <li><b>Artéria testicular</b>: sai <b>direto da aorta abdominal</b>, logo abaixo das renais (~L2). Motivo: o testículo se forma lá em cima, perto do rim, e desce levando seus vasos.</li>
+ <li>Acessórias: <b>artéria do ducto deferente</b> (vesical/ilíaca interna) e <b>cremastérica</b> (epigástrica inferior ← ilíaca externa).</li>
+ <li>Veias: <b>plexo pampiniforme</b> (resfria o sangue arterial) → veia testicular: <b>direita → veia cava inferior</b>; <b>esquerda → veia renal esquerda</b> (ângulo reto, por isso a varicocele é mais à esquerda).</li>
+ <li>Linfa do <b>testículo → linfonodos lombares</b> (para-aórticos); pele do <b>escroto → inguinais</b>.</li>
+ <li>Torção do funículo: testículo alto, dor súbita, <b>sem reflexo cremastérico</b>, Doppler sem fluxo.</li>
+</ul></div>
+<ul>
+ <li><b>Pênis</b>: <b>2 corpos cavernosos</b> (dorsais, ereção) + <b>1 corpo esponjoso</b> (ventral, envolve a uretra, termina na <b>glande</b>). Raiz = ramos (com isquiocavernoso) + bulbo (com bulboesponjoso).</li>
+ <li><b>Ereção</b> = <b>parassimpático</b> (nervos pélvicos/esplâncnicos pélvicos) → <b>óxido nítrico</b> → GMPc → vasodilatação; os corpos cheios comprimem as veias e prendem o sangue.</li>
+ <li><b>Emissão</b> = <b>simpático</b> (esplâncnicos lombares): contraem deferente, vesículas e próstata, o sêmen chega à uretra prostática.</li>
+ <li><b>Ejaculação</b> = reflexo espinal (simpático + somático pelo pudendo): bulboesponjoso e isquiocavernoso contraem; o <b>esfíncter interno da uretra fecha</b> para o sêmen não ir à bexiga.</li>
+ <li>Mnemônico (em inglês): <b>"Point and Shoot"</b> — Parassimpático aponta (ereção), Simpático atira (emissão/ejaculação).</li>
+</ul>
+
+<div class="box fix"><span class="tag">Próstata (D17 da N2)</span>
+<ul>
+ <li><b>Onde</b>: pelve menor, <b>abaixo do colo da bexiga</b>, <b>atrás da sínfise púbica</b>, <b>na frente do reto</b>, envolvendo a <b>uretra prostática</b>.</li>
+ <li><b>Superior (base)</b>: colo da bexiga (vesículas seminais atrás e acima). <b>Inferior (ápice)</b>: esfíncter externo da uretra/diafragma urogenital. <b>Anterior</b>: sínfise púbica (espaço retropúbico, plexo venoso). <b>Posterior</b>: <b>ampola do reto</b> (fáscia retoprostática) → palpável no toque retal. <b>Lateral</b>: <b>levantadores do ânus</b>.</li>
+ <li>Zonas: <b>periférica</b> (a maioria dos cânceres, sentida no toque) × <b>transição</b> (hiperplasia benigna, aperta a uretra → dificuldade para urinar).</li>
+ <li><b>Ureter na pelve</b>: entra <b>cruzando os vasos ilíacos</b> (bifurcação da ilíaca comum) → desce pela parede lateral da pelve → perto da bexiga passa <b>por baixo do ducto deferente</b> ("a água passa debaixo da ponte") → entra <b>oblíquo</b> na parede da bexiga (trígono). Obliquidade = válvula contra refluxo.</li>
+</ul></div>
+
+<h3>3. Genital masculino: histologia e hormônios</h3>
+<ul>
+ <li><b>Túbulo seminífero</b>: epitélio <b>germinativo (seminífero)</b> — espermatogônias na base, espermatócitos, espermátides perto da luz — sustentado pelas <b>células de Sertoli</b> (altas, da base à luz).</li>
+ <li><b>Sertoli</b>: <b>junções de oclusão</b> entre elas = <b>barreira hematotesticular</b> (esconde as células germinativas do sistema imune); fazem <b>ABP</b> (proteína ligadora de andrógeno), <b>inibina</b> (freia FSH) e, no embrião, <b>hormônio antimülleriano</b>. Respondem ao <b>FSH</b>.</li>
+ <li><b>Leydig</b>: no <b>interstício</b> (fora do túbulo), eosinofílicas, fazem <b>testosterona</b> sob <b>LH</b>.</li>
+ <li>Eixo: GnRH → FSH + LH. <b>Testosterona freia GnRH/LH</b>; <b>inibina freia FSH</b>.</li>
+ <li>Epidídimo: pseudoestratificado com <b>estereocílios</b>. Deferente: luz estreita e <b>muscular muito espessa</b> (3 camadas). Próstata: glândulas tubuloalveolares, estroma <b>fibromuscular</b>, <b>concreções prostáticas</b> (corpos amiláceos) na luz. Vesícula seminal: mucosa muito pregueada, secreção rica em <b>frutose</b>.</li>
+</ul>
+
+<h3>4. Genital feminino: anatomia (slides da Bruna + caso clínico)</h3>
+<p><b>Vulva (pudendo)</b> = genitália externa: monte do púbis, <b>lábios maiores</b> (pele com pelos), <b>lábios menores</b>, <b>rima do pudendo</b> (fenda entre os lábios maiores), comissuras anterior e posterior, <b>clitóris</b>, <b>vestíbulo</b> (espaço entre os lábios menores, onde abrem a uretra e a vagina), bulbos do vestíbulo e glândulas.</p>
+<ul>
+ <li><b>Clitóris</b>: raiz (ramos = corpos cavernosos presos ao ramo isquiopúbico) + corpo + <b>glande</b>. <b>Prepúcio</b> (capuz formado pelos lábios menores acima) × <b>frênulo do clitóris</b> (abaixo) × <b>frênulo dos lábios do pudendo</b> (união posterior dos lábios menores, "fúrcula").</li>
+ <li><b>Bulbos do vestíbulo</b>: tecido erétil dos lados do óstio vaginal (homólogo ao bulbo do pênis).</li>
+ <li><b>Glândulas vestibulares maiores (Bartholin)</b>: <b>posterolaterais ao óstio vaginal</b>, profundas aos bulbos; secretam <b>muco</b> na excitação. Ducto obstruído → cisto; infectado → abscesso (bartholinite: dor ao andar e sentar — Q6 e caso da paciente de 65 anos).</li>
+ <li><b>Vestibulares menores</b>: pequenas, espalhadas no vestíbulo. <b>Parauretrais (Skene)</b>: ao lado do <b>óstio da uretra</b> (homólogas da próstata).</li>
+ <li>Nervos da vulva: <b>pudendo</b> (S2–S4, maior parte), ilioinguinal e ramo genital do genitofemoral (parte anterior). Artérias: <b>pudenda interna</b> (ilíaca interna) e pudendas externas (femoral). Linfa → <b>inguinais superficiais</b>.</li>
+</ul>
+<p><b>Vagina</b>: tubo fibromuscular de ~7–9 cm, do colo do útero ao vestíbulo. <b>Fórnices</b> = recessos em volta do colo; o <b>posterior é o mais profundo</b> (o sêmen se acumula ali; e encosta na escavação retouterina). Relações: <b>anterior</b> = bexiga e uretra (por isso a <b>fístula vesicovaginal</b> é a mais comum — parede fina entre elas, lesão por parto, cirurgia ou radioterapia); <b>posterior</b> = reto e escavação retouterina; <b>lateral</b> = levantador do ânus e ureteres.</p>
+<pre class="dg">
+        TUBA (infundíbulo/fímbrias → AMPOLA → ISTMO → parte uterina)
+            \\
+   FUNDO ──── acima da entrada das tubas  (cornos = cantos)
+   CORPO ──── maior parte
+   ISTMO ──── estreitamento (óstio anatômico interno em cima,
+              óstio histológico interno embaixo)
+   COLO  ──── porção supravaginal + porção vaginal (óstio externo)
+                └── VAGINA
+Parede: PERIMÉTRIO (seroso) · MIOMÉTRIO (músculo liso) · ENDOMÉTRIO (mucosa)
+</pre>
+<ul>
+ <li><b>Posição normal</b>: <b>anteversão</b> (eixo do colo forma ângulo para a frente com o eixo da vagina) + <b>anteflexão</b> (corpo dobrado para a frente sobre o colo). Retroversão/retroflexão = para trás.</li>
+ <li><b>Relações (D16)</b>: anterior = <b>bexiga</b> (escavação vesicouterina); posterior = <b>reto</b> (escavação retouterina = <b>fundo de saco de Douglas</b>, ponto mais baixo do peritônio na mulher); lateral = <b>ligamentos largos</b> com tubas, ovários, <b>artéria uterina passando por cima do ureter</b>; inferior = <b>vagina</b>.</li>
+ <li><b>Ligamento largo</b> = dobra dupla de peritônio, dividida em <b>mesométrio</b> (útero), <b>mesossalpinge</b> (tuba), <b>mesovário</b> (ovário). O conjuntivo entre as lâminas = <b>paramétrio</b>.</li>
+ <li><b>Sustentação</b> (seguram de verdade): <b>diafragma da pelve</b>, <b>ligamentos transversos do colo (cardinais, Mackenrodt)</b> e uterossacros. <b>Fixação/posição</b>: <b>ligamento redondo</b> (resto do gubernáculo, vai pelo canal inguinal até o lábio maior; mantém a anteversão) e ligamento largo (não sustenta muito).</li>
+ <li><b>Ovário</b>: ligamento <b>suspensor do ovário</b> (leva os vasos ováricos) × ligamento <b>útero-ovárico (próprio)</b> (resto do gubernáculo, sem os vasos principais). Artéria ovárica = <b>aorta</b> (igual à testicular).</li>
+ <li><b>Artéria uterina</b> (ilíaca interna) cruza <b>por cima</b> do ureter perto do colo: na histerectomia, ligar a uterina sem pegar o ureter.</li>
+</ul>
+<div class="box clin"><span class="tag">Malformações uterinas (slide da Bruna)</span>Útero <b>didelfo</b> (duplo: os dois ductos de Müller não se fundiram), <b>bicorno</b> (fusão incompleta em cima), <b>septado</b> (fundiram, mas o septo do meio não foi reabsorvido), <b>unicorno</b> (um ducto não se desenvolveu). Todas são falhas dos <b>ductos paramesonéfricos</b>.</div>
+
+<h3>5. Ciclo e hormônios femininos (slides da Bruna)</h3>
+<ul>
+ <li>Hipotálamo: <b>GnRH</b> → adeno-hipófise: <b>FSH e LH</b> → ovário: <b>estrogênio e progesterona</b>.</li>
+ <li><b>Fase folicular</b> (ovário) = <b>fase proliferativa</b> (endométrio): FSH faz o folículo crescer; o folículo produz <b>estradiol</b>, que reconstrói a camada funcional do endométrio.</li>
+ <li><b>Pico de LH</b> (~dia 14) → <b>ovulação</b>.</li>
+ <li><b>Fase lútea</b> (ovário) = <b>fase secretória</b> (endométrio): o <b>corpo lúteo</b> faz <b>progesterona</b> → glândulas tortuosas com secreção, prepara para implantação; aumenta a temperatura basal; muco cervical espesso.</li>
+ <li>Sem gravidez: corpo lúteo regride (vira <b>corpo albicante</b>), progesterona cai → artérias espiraladas contraem → <b>menstruação</b> (descama a camada funcional).</li>
+ <li>Estrogênio: caracteres sexuais secundários, osso (freia reabsorção), proliferação do endométrio. Progesterona: secreção do endométrio, mantém a gestação (relaxa o útero), mama.</li>
+</ul>
+
+<h3>6. Genital feminino: histologia</h3>
+<ul>
+ <li><b>Ovário</b>: epitélio superficial (cúbico simples, "germinativo" — nome enganoso: não faz óvulos), <b>túnica albugínea</b>, <b>córtex</b> (folículos) e <b>medula</b> (vasos). Folículos: <b>primordial</b> (oócito + 1 camada de células achatadas) → <b>primário</b> (células cúbicas, zona pelúcida) → <b>secundário/antral</b> (antro com líquido) → <b>maduro (de Graaf)</b>. Depois da ovulação: <b>corpo lúteo</b> → <b>corpo albicante</b>. Teca interna faz andrógeno; a granulosa (sob FSH) converte em estrogênio (aromatase).</li>
+ <li><b>Tuba</b>: epitélio cilíndrico simples com células <b>ciliadas</b> e secretoras; mucosa muito pregueada (sobretudo na <b>ampola</b>, onde ocorre a fecundação).</li>
+ <li><b>Endométrio</b>: epitélio cilíndrico simples + glândulas tubulares + estroma; camada <b>funcional</b> (descama) e <b>basal</b> (regenera); <b>artérias espiraladas</b> (funcional) e retas (basal). Miométrio: músculo liso que cresce muito na gestação.</li>
+ <li><b>Colo</b>: <b>endocérvice</b> = cilíndrico simples mucossecretor; <b>ectocérvice</b> = estratificado pavimentoso não queratinizado; a <b>junção escamocolunar/zona de transformação</b> é onde nasce o câncer de colo (por isso o preventivo coleta ali).</li>
+ <li><b>Vagina</b>: estratificado pavimentoso <b>não queratinizado</b>, rico em <b>glicogênio</b> (lactobacilos → pH ácido); <b>sem glândulas</b> (lubrificação vem do colo e das Bartholin).</li>
+</ul>
+
+<h3>7. Embriologia das gônadas e ductos (roteiro urogenital)</h3>
+<pre class="dg">
+MESODERMA INTERMEDIÁRIO → CRISTA UROGENITAL
+   ├─ cordão nefrogênico → pronefro (cervical, some) → mesonefro (transitório)
+   │                        → metanefro (sacral, rim definitivo)
+   └─ crista GONADAL + células germinativas primordiais (vêm do saco vitelino)
+          → GÔNADA INDIFERENCIADA (+ ductos de Wolff e de Müller nos dois sexos)
+
+  COM SRY (cromossomo Y)                 SEM SRY
+  TESTÍCULO                               OVÁRIO
+   Sertoli → AMH → Müller regride          sem AMH → Müller persiste
+   Leydig → testosterona → Wolff persiste  sem testosterona → Wolff regride
+   testosterona →(5α-redutase)→ DHT
+          → genitália externa masculina
+</pre>
+<div class="box fix"><span class="tag">Testículo em formação (Q14 da N2)</span>Os <b>cordões gonadais</b> entram na <b>medula</b> e viram <b>cordões testiculares</b> → <b>túbulos seminíferos</b>; em direção ao hilo formam <b>túbulos retos</b> e <b>rede testicular</b>, que se liga aos <b>túbulos mesonéfricos</b> (→ dúctulos eferentes). Entre os cordões e o epitélio superficial forma-se a <b>túnica albugínea</b> (conjuntivo denso), que <b>SEPARA</b> os dois. Pegadinhas da questão: "a cápsula preserva a continuidade" (errado), "túbulos ligam direto ao ducto mesonéfrico" (errado: ligam à rede, que liga aos túbulos mesonéfricos), "a cápsula origina túbulos retos e rede" (errado).</div>
+<div class="tw"><table>
+<tr><th>Primórdio</th><th>Homem</th><th>Mulher</th></tr>
+<tr><td>Ducto mesonéfrico (Wolff)</td><td>Epidídimo, <b>ducto deferente</b>, <b>vesícula seminal</b>, ducto ejaculatório</td><td>Regride (restos: epoóforo, cisto de Gartner)</td></tr>
+<tr><td>Túbulos mesonéfricos</td><td>Dúctulos eferentes</td><td>Restos (epoóforo, paroóforo)</td></tr>
+<tr><td>Ducto paramesonéfrico (Müller)</td><td>Regride (AMH); resto: apêndice do testículo, utrículo prostático</td><td><b>Tubas</b> (parte cranial não fundida), <b>útero e colo</b> (parte caudal fundida), <b>parte superior da vagina</b></td></tr>
+<tr><td>Seio urogenital</td><td>Bexiga, uretra, <b>próstata</b>, bulbouretrais</td><td>Bexiga, uretra, <b>parte inferior da vagina</b>, vestíbulo, <b>Bartholin</b>, Skene</td></tr>
+<tr><td>Tubérculo genital</td><td>Pênis (glande, corpos)</td><td>Clitóris</td></tr>
+<tr><td>Pregas uretrais</td><td>Uretra peniana (fecham ventralmente)</td><td>Lábios menores</td></tr>
+<tr><td>Saliências labioescrotais</td><td>Escroto</td><td>Lábios maiores</td></tr>
+<tr><td>Gubernáculo</td><td>Ligamento escrotal (puxa o testículo)</td><td>Ligamento útero-ovárico + redondo</td></tr>
+</table></div>
+<ul>
+ <li><b>Descida do testículo</b>: guiada pelo <b>gubernáculo</b>, com o <b>processo vaginal</b> (peritônio) à frente; passa pelo canal inguinal e chega ao escroto no fim da gestação. Processo vaginal aberto → <b>hérnia inguinal indireta</b> ou hidrocele. Testículo que não desceu = <b>criptorquidia</b>.</li>
+ <li><b>Hipospádia</b>: pregas uretrais não fecham → óstio da uretra na face ventral do pênis.</li>
+ <li><b>Síndrome MRKH</b> (caso do roteiro): <b>sem útero e parte superior da vagina</b>, mas com <b>ovários normais</b> (menstruação ausente, mamas e pelos normais) — porque o ovário vem da crista gonadal e o útero vem do ducto de Müller, origens diferentes. Costuma vir com <b>rim ausente de um lado</b>, porque ductos e rins nascem juntos do mesoderma intermediário.</li>
+</ul>
+
+<div class="box trap"><span class="tag">Pegadinhas</span>
+<ul>
+ <li>"Artéria testicular é ramo da ilíaca interna / pudenda interna" → <b>errado</b>: aorta.</li>
+ <li>"Veia testicular esquerda drena na cava inferior" → <b>errado</b>: renal esquerda.</li>
+ <li>"Ureter passa por cima do ducto deferente / da artéria uterina" → <b>errado</b>: passa <b>por baixo</b> dos dois.</li>
+ <li>"Glândula de Bartholin fica ao lado do óstio da uretra" → <b>errado</b>: essa é Skene. Bartholin = posterolateral ao óstio <b>vaginal</b>.</li>
+ <li>"Útero vem do ducto mesonéfrico" → <b>errado</b>: paramesonéfrico (Müller).</li>
+ <li>"A genitália externa masculina depende da testosterona" → incompleto: depende da <b>DHT</b>. Os ductos internos (Wolff) dependem da testosterona.</li>
+ <li>"O AMH é produzido pelas células de Leydig" → <b>errado</b>: Sertoli.</li>
+ <li>"Ereção é simpática" → <b>errado</b>: parassimpática.</li>
+ <li>"O ligamento largo é o principal sustentador do útero" → <b>errado</b>: cardinais, uterossacros e assoalho pélvico.</li>
+ <li>"Epitélio da vagina é queratinizado e tem glândulas" → <b>errado</b> nas duas partes.</li>
+</ul></div>
+
+<h3>Modelos de discursiva</h3>
+<div class="box fix"><span class="tag">D16 (N2) — Massa no fundo do útero</span>
+<p><b>a)</b> Fundo do útero (acima da entrada das tubas). <b>b)</b> Fundo; corpo (maior parte, com os cornos); istmo (estreitamento entre corpo e colo); colo (porção supravaginal e vaginal, com óstio externo). <b>c)</b> Anterior: bexiga (escavação vesicouterina). Posterior: reto (escavação retouterina/Douglas). Lateral: ligamentos largos com tubas, ovários e vasos uterinos (a artéria uterina cruza por cima do ureter). Inferior: vagina.</p></div>
+<div class="box fix"><span class="tag">D17 (N2) — Próstata e ureter</span>
+<p><b>a)</b> Pelve menor, abaixo do colo vesical, atrás da sínfise, na frente do reto, envolvendo a uretra prostática. <b>b)</b> Superior: colo da bexiga. Inferior: esfíncter externo/diafragma urogenital. Anterior: sínfise púbica (espaço retropúbico). Posterior: ampola do reto. Lateral: levantadores do ânus. <b>c)</b> Cruza os vasos ilíacos na entrada da pelve, desce pela parede lateral, passa <b>por baixo</b> do ducto deferente e entra obliquamente na bexiga, no trígono.</p></div>
+<div class="box fix"><span class="tag">D-extra — Por que a paciente com MRKH tem ovários funcionando sem útero?</span>
+<p>Ovário vem da crista gonadal (mesoderma intermediário + células germinativas primordiais); útero, tubas e parte superior da vagina vêm dos ductos paramesonéfricos. A falha atinge só os ductos de Müller, então a produção de estrogênio está normal (mamas e pelos normais), mas não há endométrio para menstruar. A associação com agenesia renal vem da origem comum dos ductos e do sistema urinário no mesoderma intermediário.</p></div>
+
+<div class="box clin"><span class="tag">Notas racionais sugeridas</span>
+<ul>
+ <li>Artéria testicular/ovárica = aorta. Veia gonadal E → renal E; D → cava.</li>
+ <li>Ureter passa embaixo do deferente e da uterina.</li>
+ <li>Próstata: base-bexiga, ápice-esfíncter, frente-sínfise, trás-reto, lados-levantador.</li>
+ <li>Útero: fundo, corpo, istmo, colo. Frente bexiga, trás reto (Douglas), lados ligamento largo, baixo vagina.</li>
+ <li>Bartholin: posterolateral ao óstio vaginal, muco. Skene: ao lado da uretra.</li>
+ <li>Sertoli: barreira, ABP, inibina, AMH (FSH). Leydig: testosterona (LH).</li>
+ <li>SRY → testículo. AMH mata Müller; testosterona mantém Wolff; DHT faz genitália externa.</li>
+ <li>Wolff → epidídimo, deferente, vesícula. Müller → tuba, útero, colo, vagina superior.</li>
+ <li>Albugínea separa cordões do epitélio superficial. Cordões → seminíferos, retos, rede.</li>
+ <li>Ereção parassimpática (NO); emissão/ejaculação simpática.</li>
+ <li>Folicular = proliferativa (estrogênio). Lútea = secretória (progesterona). Pico de LH = ovulação.</li>
+</ul></div>
+`};
+
+window.LTXT.endo = {
+fonte:'Roteiros MAC II do Drive (Embriologia 7 — pineal e hipófise; Histologia e Embriologia de tireoide, paratireoide e suprarrenal) + Gartner Tratado de Histologia 5ª, Moore & Persaud Embriologia Básica 10ª e Junqueira 14ª. Alinhado às questões 12 e 13 da N2 2026.',
+pre:[
+ 'De onde vem a adeno-hipófise e de onde vem a neuro-hipófise? Onde ficam os corpos dos neurônios que fazem o ADH?',
+ 'Como fica o epitélio do folículo tireoidiano sob TSH alto? E em repouso?',
+ 'Cite as 3 zonas do córtex suprarrenal com seu arranjo e hormônio. Qual a origem do córtex e da medula?'
+],
+html:`
+<p>Caíram na N2: <b>Q12</b> (origem dupla da hipófise, em afirmativas I–IV) e <b>Q13</b> (TSH e epitélio folicular, em asserção-razão). O padrão das aulas do Adriano é sempre o mesmo trio: <b>origem embrionária → arquitetura na HE → hormônio</b>. Se você souber a tabela de integração do fim, resolve quase tudo.</p>
+
+<div class="box fix"><span class="tag">Como reconhecer uma glândula endócrina na HE</span>Sem ductos; células em <b>folículos</b> (tireoide), <b>cordões</b> (paratireoide, córtex suprarrenal, adeno-hipófise) ou <b>ninhos</b> (medula suprarrenal); muitos <b>capilares fenestrados/sinusoides</b>. Comece no <b>4×</b> (o padrão identifica o órgão) e só depois vá ao 40× (as células).</div>
+
+<h3>1. Hipófise</h3>
+<p>Fica na <b>sela túrcica</b> do esfenoide, abaixo do hipotálamo, ligada a ele pelo <b>infundíbulo</b> (haste). Logo acima fica o <b>quiasma óptico</b> (tumor cresce para cima → perde a visão lateral dos dois lados, hemianopsia bitemporal).</p>
+<pre class="dg">
+          DIENCÉFALO (assoalho)
+               │  INFUNDÍBULO cresce PARA BAIXO (neuroectoderma)
+               ▼
+   ┌──────────────────────────┐
+   │ pars tuberalis (em volta da haste)
+   │ ┌───────────┐ ┌────────┐ │
+   │ │PARS       │ │PARS    │ │
+   │ │DISTALIS   │█│NERVOSA │ │  █ = pars INTERMEDIA (cistos com coloide)
+   │ │(anterior) │ │(post.) │ │
+   │ └───────────┘ └────────┘ │
+   └──────────────────────────┘
+               ▲
+   BOLSA DE RATHKE sobe do TETO DA BOCA (ectoderma oral/estomodeu)
+   e perde a ligação com a boca
+</pre>
+<div class="tw"><table>
+<tr><th></th><th>Adeno-hipófise</th><th>Neuro-hipófise</th></tr>
+<tr><td>Origem</td><td><b>Bolsa de Rathke</b> = ectoderma oral (teto do estomodeu), <b>sobe</b></td><td><b>Infundíbulo</b> = neuroectoderma do <b>assoalho do diencéfalo</b>, <b>desce</b></td></tr>
+<tr><td>Partes</td><td>Pars <b>distalis</b> (parede anterior da bolsa), <b>intermedia</b> (parede posterior), <b>tuberalis</b></td><td>Pars <b>nervosa</b> + infundíbulo</td></tr>
+<tr><td>HE</td><td>Muito celular, cordões + sinusoides</td><td>Clara, fibrilar (parece tecido nervoso)</td></tr>
+<tr><td>Células</td><td><b>Acidófilas</b> (GH, prolactina) · <b>Basófilas</b> (TSH, FSH, LH, ACTH) · <b>Cromófobas</b></td><td><b>Axônios amielínicos</b> + <b>pituícitos</b> (glia) + <b>corpos de Herring</b> (dilatações eosinofílicas com hormônio)</td></tr>
+<tr><td>Produz?</td><td>Sim, sintetiza</td><td><b>Não sintetiza</b>: só guarda e libera <b>ADH e ocitocina</b> feitos nos núcleos <b>supraóptico e paraventricular</b> do hipotálamo</td></tr>
+<tr><td>Controle</td><td><b>Sistema porta hipotálamo-hipofisário</b> (hormônios liberadores pelo sangue)</td><td><b>Trato hipotálamo-hipofisário</b> (axônios)</td></tr>
+</table></div>
+<p class="muted">Mnemônico das basófilas: <b>"B-FLAT"</b> — Basófilas = FSH, LH, ACTH, TSH. Acidófilas = GH e prolactina.</p>
+<div class="box trap"><span class="tag">Por que a Q12 tinha I e III certas</span>
+<ul>
+ <li>II falsa: o infundíbulo é projeção <b>descendente</b> (para baixo), não "ascendente". Quem sobe é a bolsa de Rathke.</li>
+ <li>IV falsa: na neuro-hipófise <b>não há corpos celulares de neurônios</b> — só axônios; os corpos estão no hipotálamo.</li>
+ <li>Outras: "neuro-hipófise sintetiza ADH" (errado); "pars intermedia vem do diencéfalo" (errado, vem da bolsa de Rathke); "é possível dizer qual célula faz GH só pela HE" (errado, precisa de imuno-histoquímica).</li>
+</ul></div>
+<ul>
+ <li>Restos da bolsa de Rathke → <b>craniofaringioma</b> (massa acima da sela que aperta o quiasma).</li>
+ <li>Caso do roteiro: adeno-hipófise pequena (hipoplasia) com neuro normal → falta GH (baixa estatura), LH/FSH (puberdade atrasada) e TSH (T4 baixo). A neuro fica normal porque tem <b>outra origem</b>.</li>
+ <li><b>Pineal</b>: neuroectoderma do <b>teto</b> do diencéfalo (epitálamo); <b>pinealócitos</b> fazem <b>melatonina</b> à noite; células intersticiais (glia); <b>areia cerebral</b> (calcificações, aumentam com a idade). Origem diferente da adeno-hipófise.</li>
+</ul>
+
+<h3>2. Tireoide</h3>
+<p><b>Anatomia</b>: lobos D e E ao lado da laringe e traqueia, <b>istmo na frente do 2º–4º anéis traqueais</b>; às vezes <b>lobo piramidal</b> subindo do istmo (resto do ducto tireoglosso). Paratireoides na face <b>posterior</b> dos lobos.</p>
+<pre class="dg">
+FORAME CEGO da língua (endoderma do assoalho da faringe, ~24º dia — 1ª endócrina)
+   │ divertículo tireoidiano desce na frente da faringe
+   │ preso pelo DUCTO TIREOGLOSSO (depois some; resto = lobo piramidal)
+   ▼
+ 2 lobos + istmo, na frente da traqueia (~7ª semana)
+ + CORPO ULTIMOBRANQUIAL (4ª bolsa, células da CRISTA NEURAL) → células C
+ folículos e coloide ~10ª–11ª semana
+</pre>
+<ul>
+ <li><b>Cisto do ducto tireoglosso</b>: caroço na <b>linha média</b> do pescoço que <b>sobe ao engolir e ao pôr a língua para fora</b>. <b>Tireoide lingual</b>: não desceu (causa de hipotireoidismo congênito).</li>
+ <li><b>Histologia</b>: cápsula + septos; <b>folículos</b> (unidade funcional) de células foliculares em epitélio simples, cheios de <b>coloide</b> eosinofílico (tireoglobulina); <b>células C (parafoliculares)</b> maiores e claras, na base do epitélio ou entre folículos (<b>calcitonina</b>, baixa o cálcio); capilares fenestrados entre os folículos.</li>
+ <li>É a <b>única endócrina que guarda o produto fora da célula</b> (no coloide).</li>
+</ul>
+<div class="box fix"><span class="tag">Forma acompanha a função (Q13 da N2)</span>
+<div class="tw"><table>
+<tr><th></th><th>Repouso</th><th>Estimulada (TSH alto, Graves)</th></tr>
+<tr><td>Epitélio</td><td>Pavimentoso a cúbico (baixo)</td><td>Cúbico a <b>colunar</b> (alto)</td></tr>
+<tr><td>Coloide</td><td>Abundante, folículo grande</td><td>Escasso, pálido, com <b>vacúolos de reabsorção</b> na periferia</td></tr>
+</table></div>
+O <b>TSH</b> vem das células <b>basófilas</b> (tireotrofos) e se liga ao receptor na <b>membrana basolateral</b> (lado do sangue) → AMPc → mais captação de iodo, síntese de tireoglobulina e reabsorção do coloide → libera T3/T4. Logo, na asserção-razão: <b>I e II verdadeiras e a II justifica a I</b>.<br>
+<b>Hipotireoidismo primário</b> (caso da Q13): a tireoide falha → T3/T4 baixos → tira o freio → <b>TSH alto</b>. Cansaço, frio, ganho de peso. <b>Graves</b>: anticorpo (TRAb) estimula o receptor de TSH → T3/T4 altos, <b>TSH suprimido</b>, folículos com epitélio colunar.</div>
+
+<h3>3. Paratireoides</h3>
+<pre class="dg">
+3ª BOLSA: dorsal → paratireoide INFERIOR · ventral → TIMO (arrasta a paratireoide para baixo)
+4ª BOLSA: dorsal → paratireoide SUPERIOR · ventral → corpo ultimobranquial (células C)
+→ a que nasce MAIS ALTO (3ª) termina MAIS BAIXO
+</pre>
+<ul>
+ <li><b>Histologia</b>: cápsula fina; cordões densos <b>sem folículos e sem coloide</b>; <b>células principais</b> (pequenas, muitas, fazem <b>PTH</b>); <b>células oxífilas</b> (grandes, muito rosadas por mitocôndrias, aparecem depois dos 5–7 anos); <b>adipócitos</b> que aumentam com a idade.</li>
+ <li><b>PTH sobe o cálcio</b>: tira cálcio do osso, segura cálcio no rim, joga <b>fosfato</b> fora na urina, ativa vitamina D. A calcitonina faz o contrário. Nenhum dos dois depende da hipófise.</li>
+ <li>Tireoidectomia que lesa/retira paratireoides → <b>cálcio baixo</b>: formigamento em volta da boca e nas mãos (caso do roteiro de Graves).</li>
+ <li><b>DiGeorge</b> (22q11): 3ª e 4ª bolsas falham → sem paratireoide (cálcio baixo, fósforo alto, PTH baixo) + sem timo (linfócitos T baixos) + defeito cardíaco. Tireoide folicular normal (vem do assoalho da faringe, não das bolsas). Cortisol normal (suprarrenal tem outra origem).</li>
+</ul>
+
+<h3>4. Suprarrenal</h3>
+<p><b>Anatomia</b>: retroperitoneal, sobre o polo superior do rim; <b>direita piramidal</b>, <b>esquerda semilunar</b>. Veia suprarrenal <b>direita → cava inferior</b>; <b>esquerda → renal esquerda</b> (mesmo padrão da gonadal).</p>
+<pre class="dg">
+CÁPSULA (conjuntivo denso)
+ ZONA GLOMERULOSA  fina, GRUPOS ARQUEADOS, núcleos escuros → ALDOSTERONA (sal)
+ ZONA FASCICULADA  MAIS ESPESSA, CORDÕES RETOS, ESPONGIÓCITOS claros → CORTISOL (açúcar)
+ ZONA RETICULADA   CORDÕES EM REDE, rosadas, lipofuscina → ANDRÓGENOS/DHEA (sexo)
+ MEDULA            ninhos de CROMAFINS (lilás, granulares) + veias calibrosas
+                   → ADRENALINA e NORADRENALINA
+"Sal, Açúcar, Sexo" — e o sangue corre da cápsula para a medula
+</pre>
+<ul>
+ <li><b>Espongiócitos</b> parecem "vazios" porque as gotas de lipídio (colesterol, matéria-prima dos esteroides) <b>são dissolvidas no processamento</b>. Diferem de adipócito: muitos vacúolos pequenos e núcleo central × um vacúolo e núcleo na borda.</li>
+ <li><b>Origem dupla</b>: <b>córtex = mesoderma</b> (epitélio celômico/mesotélio da parede posterior, perto da gônada) → esteroides. <b>Medula = crista neural</b> → catecolaminas. Células <b>cromafins</b> = <b>neurônios simpáticos pós-ganglionares modificados, sem axônio</b>, estimulados por fibras <b>pré-ganglionares</b>; liberam direto no sangue.</li>
+ <li>Feto: <b>córtex fetal</b> enorme (glândula 10–20× maior proporcionalmente), regride após o nascimento. Glomerulosa e fasciculada já existem ao nascer; <b>reticulada só por volta dos 3 anos</b>.</li>
+ <li>Controle: <b>ACTH</b> (basófila) → fasciculada e reticulada; <b>renina-angiotensina e potássio</b> → glomerulosa (não depende principalmente do ACTH); <b>simpático</b> → medula. O cortisol que desce do córtex ajuda a medula a transformar noradrenalina em <b>adrenalina</b>.</li>
+ <li><b>Hiperplasia adrenal congênita</b> (falta de 21-hidroxilase): sem cortisol → ACTH sobe → córtex cresce e faz andrógeno demais → genitália de feto feminino masculinizada.</li>
+ <li>Tumor da medula (feocromocitoma): excesso de adrenalina → taquicardia, suor, pressão alta (metanefrinas altas).</li>
+</ul>
+
+<div class="box trap"><span class="tag">Armadilhas de lâmina (roteiro)</span>
+<ul>
+ <li>Tireoide × paratireoide no mesmo corte: paratireoide = <b>sem folículos</b>, cápsula própria, adipócitos.</li>
+ <li>Coloide rachado/retraído = artefato; vacúolo de reabsorção fica na <b>periferia</b>.</li>
+ <li>Reticulada × medula: reticulada é <b>rosada</b> com lipofuscina; medula é <b>lilás</b>, granular, com veias grandes.</li>
+ <li>Paratireoide × timo/linfonodo: paratireoide não tem Hassall nem folículo linfoide.</li>
+ <li>"Células C vêm do endoderma do assoalho da faringe" → <b>errado</b>: crista neural, via corpo ultimobranquial (4ª bolsa).</li>
+ <li>"Córtex e medula têm a mesma origem" → <b>errado</b>.</li>
+ <li>"A zona glomerulosa é a mais espessa" → <b>errado</b>: fasciculada.</li>
+</ul></div>
+
+<div class="box emb"><span class="tag">Tabela de integração (cola de véspera)</span>
+<div class="tw"><table>
+<tr><th>Estrutura</th><th>Origem</th><th>HE</th><th>Hormônio</th></tr>
+<tr><td>Adeno-hipófise</td><td>Ectoderma oral (Rathke)</td><td>Cordões: acidófilas, basófilas, cromófobas</td><td>GH, PRL / TSH, FSH, LH, ACTH</td></tr>
+<tr><td>Neuro-hipófise</td><td>Neuroectoderma (diencéfalo)</td><td>Axônios, pituícitos, Herring</td><td>Libera ADH e ocitocina</td></tr>
+<tr><td>Pineal</td><td>Neuroectoderma (teto do diencéfalo)</td><td>Pinealócitos, areia cerebral</td><td>Melatonina</td></tr>
+<tr><td>Tireoide folicular</td><td>Endoderma (forame cego)</td><td>Folículos + coloide</td><td>T3, T4</td></tr>
+<tr><td>Células C</td><td>Crista neural (corpo ultimobranquial)</td><td>Claras, entre folículos</td><td>Calcitonina</td></tr>
+<tr><td>Paratireoide inf./sup.</td><td>Endoderma 3ª / 4ª bolsa</td><td>Cordões, principais + oxífilas, gordura</td><td>PTH</td></tr>
+<tr><td>Córtex suprarrenal</td><td>Mesoderma (epitélio celômico)</td><td>Glomerulosa / fasciculada / reticulada</td><td>Aldosterona / cortisol / andrógenos</td></tr>
+<tr><td>Medula suprarrenal</td><td>Crista neural</td><td>Cromafins, veias grandes</td><td>Adrenalina, noradrenalina</td></tr>
+</table></div></div>
+
+<h3>Modelos de discursiva</h3>
+<div class="box fix"><span class="tag">D1 — Explique por que adeno e neuro-hipófise são histologicamente diferentes</span>
+<p>Têm origens diferentes. A adeno-hipófise vem da <b>bolsa de Rathke</b> (ectoderma do teto da boca primitiva), que sobe e perde a ligação com a boca; por isso é um <b>epitélio glandular</b> em cordões com sinusoides, com acidófilas (GH, prolactina), basófilas (TSH, FSH, LH, ACTH) e cromófobas, e <b>sintetiza</b> hormônios sob controle do sistema porta. A neuro-hipófise vem do <b>infundíbulo</b>, projeção descendente do assoalho do diencéfalo; por isso é <b>tecido nervoso</b>: axônios amielínicos de neurônios dos núcleos supraóptico e paraventricular, pituícitos e corpos de Herring. Ela <b>não sintetiza</b>: armazena e libera ADH e ocitocina.</p></div>
+<div class="box fix"><span class="tag">D2 — Paciente com Graves operada tem formigamento e cálcio baixo. Explique pela histologia e embriologia.</span>
+<p>Na Graves, o anticorpo estimula o receptor de TSH: folículos pequenos, epitélio <b>colunar</b>, coloide escasso com vacúolos de reabsorção. Na peça havia um nódulo <b>sem folículos</b>, em cordões com adipócitos e células oxífilas = <b>paratireoide</b> retirada junto. As paratireoides (3ª e 4ª bolsas) ficam na face posterior da tireoide, por isso são lesadas na cirurgia. Sem <b>PTH</b>, cai a liberação de cálcio do osso e a reabsorção renal → hipocalcemia → formigamento.</p></div>
+<div class="box fix"><span class="tag">D3 — Descreva as camadas da suprarrenal da cápsula para o centro</span>
+<p>Cápsula de conjuntivo denso → <b>glomerulosa</b> (grupos arqueados, aldosterona) → <b>fasciculada</b> (a mais espessa, cordões retos de espongiócitos vacuolizados, cortisol) → <b>reticulada</b> (cordões em rede, células rosadas com lipofuscina, andrógenos) → <b>medula</b> (células cromafins em ninhos e veias calibrosas, adrenalina/noradrenalina). Córtex vem do mesoderma (esteroides); medula vem da crista neural (catecolaminas).</p></div>
+
+<div class="box clin"><span class="tag">Notas racionais sugeridas</span>
+<ul>
+ <li>Rathke sobe (ectoderma oral) → adeno. Infundíbulo desce (diencéfalo) → neuro.</li>
+ <li>Neuro: axônio + pituícito + Herring; corpo do neurônio no hipotálamo.</li>
+ <li>Acidófilas: GH, PRL. Basófilas: B-FLAT.</li>
+ <li>Tireoide: forame cego, ducto tireoglosso, lobo piramidal. Células C: crista neural.</li>
+ <li>TSH alto → epitélio colunar, pouco coloide. Repouso → baixo, muito coloide.</li>
+ <li>Receptor de TSH: membrana basolateral.</li>
+ <li>3ª bolsa: paratireoide inferior + timo. 4ª: superior + células C.</li>
+ <li>PTH sobe cálcio, joga fosfato fora. Calcitonina baixa cálcio.</li>
+ <li>Suprarrenal: G-F-R = sal, açúcar, sexo. Fasciculada a mais grossa.</li>
+ <li>Córtex mesoderma; medula crista neural (cromafins = pós-ganglionar modificado).</li>
+</ul></div>
+`};
