@@ -1332,3 +1332,222 @@ AORTA ABDOMINAL ── TRONCO CELÍACO (T12) → gástrica E, esplênica, hepát
  <li>Celíaco (T12), mesentérica sup. (L1), renais, mesentérica inf. (L3), bifurcação (L4).</li>
 </ul></div>
 `};
+
+window.LTXT.tecidos = {
+fonte:'Roteiros MAC II do Drive (Histologia do timo; Embriologia do timo; Embriologia do sistema muscular; Histologia e Embriologia do sistema tegumentar) + Junqueira 14ª, Gartner 5ª (histologia) e Moore & Persaud 11ª (embriologia), da bibliografia do plano de ensino. Alinhado às questões 9, 11 e 12 da N1 2026.',
+pre:[
+ 'Cite duas estruturas que existem no linfonodo e NÃO existem no timo, e uma que só existe no timo.',
+ 'Uma fibra muscular esquelética tem muitos núcleos. Por quê? E quem regenera essa fibra no adulto?',
+ 'Qual a origem embrionária do queratinócito, do melanócito e da derme do dorso?'
+],
+html:`
+<p>Este capítulo junta três assuntos que caíram juntos na N1 (Q9, Q11, Q12): <b>timo × linfonodo</b>, <b>músculo (miogênese e células satélites)</b> e <b>pele (camadas, melanócitos)</b>. O professor gosta de cobrar <b>origem embrionária + histologia</b> na mesma alternativa, e a pegadinha costuma estar em <b>trocar a camada germinativa</b> ou <b>trocar a estrutura de órgão</b>.</p>
+
+<h3>1. Timo: órgão linfoide primário</h3>
+<p>Órgão linfoide <b>primário</b> é onde o linfócito <b>nasce/amadurece</b> (medula óssea → B; timo → T). <b>Secundário</b> é onde o linfócito já maduro encontra o antígeno (linfonodo, baço, tonsilas, MALT). O timo fica no <b>mediastino superior/anterior</b>, atrás do esterno, grande na criança e substituído por gordura no adulto (involução).</p>
+<pre class="dg">
+        CÁPSULA (conjuntivo)
+   ┌──────────┬──────────┐
+   │ CÓRTEX   │ CÓRTEX   │  ← escuro: muitos timócitos
+   │ ┌──────┐ │ ┌──────┐ │
+   │ │MEDULA│─┼─│MEDULA│ │  ← clara, contínua entre lóbulos
+   │ │ (H)  │ │ │  (H) │ │     H = corpúsculo de Hassall
+   │ └──────┘ │ └──────┘ │
+   └────TRABÉCULA────────┘  (septo incompleto, leva vasos)
+</pre>
+<ul>
+ <li><b>Cápsula + trabéculas</b>: tecido conjuntivo; as trabéculas dividem o órgão em <b>lóbulos</b> de forma <b>incompleta</b> (a medula de lóbulos vizinhos se comunica).</li>
+ <li><b>Córtex</b>: periférico, <b>escuro (basófilo)</b>, cheio de timócitos (linfócitos T imaturos), núcleos pequenos e densos. Fase inicial da maturação (seleção positiva).</li>
+ <li><b>Medula</b>: central, <b>mais clara</b>, menos timócitos, estroma epitelial mais visível. Fases finais (seleção negativa, tolerância ao próprio).</li>
+ <li><b>Corpúsculos de Hassall</b>: na <b>medula</b>, redondos, <b>eosinofílicos</b>, células epiteliais reticulares achatadas em camadas concêntricas ("casca de cebola"). <b>Só existem no timo.</b></li>
+ <li><b>Estroma</b>: <b>células epiteliais reticulares</b> (por isso o timo é chamado <b>linfoepitelial</b>). NÃO é uma rede de fibras reticulares de fibroblasto, como no linfonodo.</li>
+ <li>Não recebe <b>vasos linfáticos aferentes</b> (não filtra linfa). No córtex existe a <b>barreira hematotímica</b> (protege o timócito de antígenos do sangue).</li>
+</ul>
+
+<div class="box fix"><span class="tag">Tabela que resolve a Q9 da N1</span>
+<div class="tw"><table>
+<tr><th></th><th>Timo</th><th>Linfonodo</th></tr>
+<tr><td>Tipo</td><td>Primário (matura T)</td><td>Secundário (filtra linfa, resposta imune)</td></tr>
+<tr><td>Lóbulos</td><td>Sim</td><td>Não</td></tr>
+<tr><td>Folículos linfoides</td><td><b>Ausentes</b></td><td>No córtex (B), com centro germinativo</td></tr>
+<tr><td>Paracórtex</td><td>Não</td><td>Sim (zona T)</td></tr>
+<tr><td>Hassall</td><td><b>Sim, na medula</b></td><td>Não</td></tr>
+<tr><td>Estroma</td><td>Células epiteliais reticulares</td><td>Fibras reticulares (colágeno III) + fibroblastos reticulares</td></tr>
+<tr><td>Linfáticos aferentes</td><td>Não</td><td>Sim (entram pela cápsula, convexa)</td></tr>
+<tr><td>Medula</td><td>Clara, com Hassall</td><td>Cordões e seios medulares</td></tr>
+</table></div></div>
+
+<h3>2. Embriologia do timo (3ª bolsa faríngea)</h3>
+<pre class="dg">
+3ª BOLSA FARÍNGEA (endoderma)
+   ├─ porção DORSAL  → paratireoide INFERIOR
+   └─ porção VENTRAL → primórdio do TIMO
+            ↓ separa-se da faringe
+            ↓ migra para BAIXO (pescoço → tórax)
+            ↓ primórdios D e E se aproximam na linha média
+         TIMO no mediastino
+(4ª bolsa: dorsal → paratireoide SUPERIOR; ventral → corpo ultimobranquial → células C/parafoliculares)
+</pre>
+<ul>
+ <li>Epitélio do timo (células epiteliais reticulares, Hassall) = <b>endoderma</b> da 3ª bolsa.</li>
+ <li>Cápsula/trabéculas = mesênquima (com contribuição da <b>crista neural</b>).</li>
+ <li>Os linfócitos <b>não</b> nascem no timo: vêm da <b>medula óssea</b> (antes, fígado fetal) pelo sangue e "povoam" o órgão.</li>
+ <li>Por que a paratireoide da 3ª bolsa vira a <b>inferior</b>? Porque ela é arrastada para baixo junto com o timo e passa a ficar abaixo da que veio da 4ª bolsa. Se a migração falha: paratireoide ou timo <b>ectópicos</b> (fora do lugar) no pescoço.</li>
+</ul>
+<div class="box clin"><span class="tag">Correlação simples</span>Se a 3ª e a 4ª bolsas não se desenvolvem (síndrome de DiGeorge), a criança nasce <b>sem timo</b> (poucos linfócitos T, infecções) e <b>sem paratireoides</b> (cálcio baixo no sangue). Basta lembrar: "bolsas 3 e 4 → timo + paratireoides".</div>
+
+<h3>3. Músculo: os três tipos (revisão rápida)</h3>
+<div class="tw"><table>
+<tr><th></th><th>Esquelético</th><th>Cardíaco</th><th>Liso</th></tr>
+<tr><td>Célula</td><td>Fibra longa, cilíndrica, <b>multinucleada</b></td><td>Ramificada, 1–2 núcleos</td><td>Fusiforme, 1 núcleo</td></tr>
+<tr><td>Núcleo</td><td><b>Periférico</b> (sob a membrana)</td><td><b>Central</b></td><td>Central</td></tr>
+<tr><td>Estrias</td><td>Sim</td><td>Sim</td><td><b>Não</b></td></tr>
+<tr><td>Junção</td><td>—</td><td><b>Discos intercalares</b> (desmossomos + junções comunicantes)</td><td>Junções comunicantes</td></tr>
+<tr><td>Origem</td><td>Mesoderma <b>paraxial</b> (somitos → miótomo)</td><td>Mesoderma <b>esplâncnico</b> (área cardiogênica)</td><td>Mesoderma esplâncnico (maioria)</td></tr>
+<tr><td>Regeneração</td><td><b>Boa</b> (células satélites)</td><td><b>Quase nenhuma</b> → cicatriz fibrosa</td><td>Boa (o próprio miócito se divide; pericitos)</td></tr>
+</table></div>
+<p>Envoltórios do esquelético: <b>epimísio</b> (envolve o músculo), <b>perimísio</b> (envolve o fascículo), <b>endomísio</b> (envolve cada fibra). Todos são tecido conjuntivo, feito por fibroblastos — não fazem fibra muscular nova.</p>
+
+<h3>4. Embriologia do músculo</h3>
+<pre class="dg">
+MESODERMA PARAXIAL → SOMITOS (pares, segmentares)
+   ├─ ESCLERÓTOMO → vértebras, costelas
+   └─ DERMOMIÓTOMO
+        ├─ DERMÁTOMO → derme do DORSO
+        └─ MIÓTOMO   → músculo esquelético
+              ├─ EPAXIAL (dorsal)  → músculos profundos do dorso → RAMO DORSAL do n. espinal
+              └─ HIPAXIAL (ventral)→ parede do corpo, membros, parte do pescoço → RAMO VENTRAL
+</pre>
+<p><b>Miogênese esquelética</b> (sequência que cai):</p>
+<p>precursor miogênico → <b>mioblasto</b> (prolifera) → <b>fusão</b> de vários mioblastos → <b>miotubo</b> (multinucleado, núcleos centrais) → <b>fibra muscular</b> (miofibrilas, sarcômeros, núcleos vão para a periferia).</p>
+<ul>
+ <li>Fibras <b>primárias</b> fazem o molde; <b>secundárias</b> aumentam o volume.</li>
+ <li><b>Células satélites</b>: mioblastos de reserva que ficam <b>entre a membrana da fibra (sarcolema) e a lâmina basal</b>. Quietas no adulto; na lesão ou no treino, <b>proliferam → mioblastos → fundem-se</b> (com fibras lesadas ou entre si) → novas fibras. É a miogênese embrionária "repetida".</li>
+ <li><b>Membros</b>: precursores <b>migram</b> do somito para o broto do membro, formam massa dorsal (extensores) e ventral (flexores). O nervo cresce até a massa e preserva a relação segmentar — por isso o membro tem inervação por segmentos (C5–T1, L2–S3).</li>
+ <li>O <b>tecido conjuntivo</b> local (da placa lateral) define forma, tendões e inserções.</li>
+ <li><b>Cardíaco</b>: mesoderma esplâncnico; as células <b>não se fundem</b> (por isso 1–2 núcleos) e se unem por discos intercalares. O coração bate já na ~4ª semana.</li>
+ <li><b>Liso</b>: em geral mesoderma esplâncnico em volta das vísceras. <b>Exceções</b> (adoram cobrar): músculos <b>esfíncter e dilatador da pupila</b> e <b>células mioepiteliais</b> (glândulas sudoríparas e mamárias) = <b>ectoderma</b>; músculo liso de grandes vasos da cabeça/pescoço = <b>crista neural</b>.</li>
+ <li>Músculos da face e mastigação vêm dos <b>arcos faríngeos</b> (mesoderma dos arcos), não do miótomo dos somitos do tronco.</li>
+</ul>
+
+<div class="box trap"><span class="tag">Pegadinhas — músculo</span>
+<ul>
+ <li>"Fibroblastos do endomísio se diferenciam em fibras musculares" → <b>errado</b>: fibroblasto faz colágeno.</li>
+ <li>"O músculo cardíaco regenera por células satélites" → <b>errado</b>: o miocárdio adulto praticamente não tem; vira cicatriz.</li>
+ <li>"A fibra esquelética é multinucleada porque o núcleo se divide sem a célula se dividir" → <b>errado</b>: é por <b>fusão</b> de mioblastos.</li>
+ <li>"Todo músculo liso vem do mesoderma" → palavra absoluta; <b>errado</b> (pupila e mioepitelial = ectoderma).</li>
+ <li>Epaxial ↔ ramo <b>dorsal</b>; hipaxial ↔ ramo <b>ventral</b>. Trocar isso é pegadinha clássica.</li>
+</ul></div>
+
+<h3>5. Pele: histologia</h3>
+<p>Pele = <b>epiderme</b> (epitélio estratificado pavimentoso <b>queratinizado</b>, <b>sem vasos</b>, nutrido por difusão da derme) + <b>derme</b> (conjuntivo). A <b>hipoderme</b> (tecido adiposo) fica embaixo e, a rigor, <b>não é camada da pele</b>.</p>
+<pre class="dg">
+SUPERFÍCIE
+  CÓRNEO     células mortas, anucleadas (corneócitos) — barreira
+  LÚCIDO     faixa clara — só na pele ESPESSA (palma/planta)
+  GRANULOSO  grânulos de querato-hialina, células achatando
+  ESPINHOSO  várias camadas, "espinhos" = DESMOSSOMOS; Langerhans
+  BASAL      1 camada sobre a membrana basal; MITOSES; melanócitos, Merkel
+─────────── membrana basal ───────────
+DERME PAPILAR   conjuntivo FROUXO, papilas, capilares, corpúsculos de Meissner
+DERME RETICULAR conjuntivo DENSO NÃO MODELADO; folículos, glândulas, eretor do pelo
+HIPODERME       tecido adiposo unilocular em lóbulos
+</pre>
+<p>Mnemônico de baixo para cima: <b>"Bom Espetinho Gera Lucro Certo"</b> — Basal, Espinhoso, Granuloso, Lúcido, Córneo.</p>
+
+<p><b>As 4 células da epiderme</b></p>
+<div class="tw"><table>
+<tr><th>Célula</th><th>Onde</th><th>Função</th><th>Origem</th></tr>
+<tr><td><b>Queratinócito</b></td><td>Todas as camadas (maioria)</td><td>Queratina, barreira; renova em ~4 semanas</td><td>Ectoderma superficial</td></tr>
+<tr><td><b>Melanócito</b></td><td><b>Estrato basal</b> (e folículo piloso)</td><td>Melanina → passa aos queratinócitos pelos prolongamentos; protege o núcleo do UV</td><td><b>Crista neural</b></td></tr>
+<tr><td><b>Langerhans</b></td><td><b>Espinhoso</b></td><td>Apresenta antígeno (defesa)</td><td>Medula óssea (monócito)</td></tr>
+<tr><td><b>Merkel</b></td><td>Basal</td><td>Tato fino (mecanorreceptor)</td><td>Crista neural (discutível) / epiderme</td></tr>
+</table></div>
+<div class="box fix"><span class="tag">Cor da pele e sol (Q12 da N1)</span>O <b>número de melanócitos</b> é parecido entre pessoas de cores diferentes. O que muda é a <b>atividade</b>: quantidade e tipo de melanina e o quanto ela é transferida aos queratinócitos. O UV estimula o melanócito a produzir mais melanina (bronzeado, manchas como o melasma da questão). Melanina se acumula como "guarda-chuva" sobre o núcleo do queratinócito.</div>
+
+<p><b>Pele fina × espessa</b></p>
+<div class="tw"><table>
+<tr><th></th><th>Fina (quase todo o corpo)</th><th>Espessa (palma, planta)</th></tr>
+<tr><td>Córneo</td><td>Fino</td><td><b>Muito espesso</b></td></tr>
+<tr><td>Lúcido</td><td>Não visível</td><td><b>Presente</b></td></tr>
+<tr><td>Pelos e sebáceas</td><td>Sim</td><td><b>Não</b></td></tr>
+<tr><td>Sudoríparas</td><td>Sim</td><td>Muitas</td></tr>
+</table></div>
+<p>Atenção: "espessa/fina" fala da <b>epiderme</b>, não da derme. A pele das costas tem derme grossa e mesmo assim é <b>fina</b>.</p>
+
+<p><b>Anexos</b></p>
+<ul>
+ <li><b>Folículo piloso</b>: invaginação da epiderme na derme; no fundo, <b>bulbo</b> com a <b>papila dérmica</b> (conjuntivo com vasos). Associado a glândula sebácea + <b>músculo eretor do pelo</b> (<b>músculo LISO</b>, simpático → arrepio).</li>
+ <li><b>Glândula sebácea</b>: células claras/vacuoladas, secreção <b>holócrina</b> (a célula inteira vira secreção), abre no folículo.</li>
+ <li><b>Sudorípara écrina</b>: corpo todo, tubular enovelada, abre direto na pele, secreção <b>merócrina</b>, termorregulação. Ducto = epitélio cúbico <b>estratificado</b> (2 camadas), mais escuro.</li>
+ <li><b>Sudorípara apócrina</b>: axila, aréola, região anogenital; abre no <b>folículo</b>; ativa na puberdade; luz ampla. (Hoje se sabe que é merócrina, mas a prova pode usar "apócrina" como nome.)</li>
+ <li>Células <b>mioepiteliais</b> em volta das porções secretoras ajudam a expulsar a secreção.</li>
+</ul>
+
+<h3>6. Embriologia da pele</h3>
+<pre class="dg">
+ECTODERMA SUPERFICIAL → epiderme + anexos (pelo, unha, sebácea, sudorípara, epitélio da mama)
+CRISTA NEURAL        → MELANÓCITOS (migram até a camada basal e o folículo)
+MESODERMA            → DERME
+   dorso       → dermátomo dos SOMITOS (mesoderma paraxial)
+   parede/membros → mesoderma da PLACA LATERAL (somático)
+   face/pescoço   → CRISTA NEURAL
+</pre>
+<ul>
+ <li>Início: uma camada de ectoderma → forma a <b>periderme</b> (camada superficial temporária) + camada basal proliferativa → estratifica → epiderme definitiva.</li>
+ <li><b>Vérnix caseoso</b> = células da periderme descamadas + sebo; protege a pele do feto no líquido amniótico.</li>
+ <li><b>Pelo</b>: espessamento basal (placódio) → broto piloso cresce para a derme → bulbo envolve a <b>papila dérmica (mesênquima)</b>. Depende de interação <b>epitélio–mesênquima</b>.</li>
+ <li><b>Sebácea</b> brota do folículo; <b>apócrina</b> também (por isso abre no folículo); <b>écrina</b> brota direto da epiderme.</li>
+ <li><b>Mama</b>: <b>linhas/cristas mamárias</b> da axila à virilha; persistem só no tórax. Restos → <b>politelia</b> (mamilo extra) ao longo dessa linha.</li>
+ <li>Correlações: <b>albinismo</b> (melanócitos presentes, mas <b>não produzem</b> melanina) × <b>piebaldismo</b> (melanócitos <b>não chegaram</b>: falha de migração da crista neural → manchas brancas). <b>Displasia ectodérmica</b>: dentes, pelos, unhas e sudoríparas juntos (todos ectoderma).</li>
+</ul>
+
+<div class="box trap"><span class="tag">Pegadinhas — pele</span>
+<ul>
+ <li>"Melanócito tem origem mesodérmica" ou "ectodérmica superficial, como o queratinócito" → <b>errado</b>: <b>crista neural</b>.</li>
+ <li>"Melanócito localiza-se no estrato espinhoso" → <b>errado</b>: <b>basal</b>. (Quem fica no espinhoso é Langerhans.)</li>
+ <li>"Peles escuras têm mais melanócitos" → <b>errado</b>: têm melanócitos mais ativos.</li>
+ <li>"A epiderme é vascularizada" → <b>errado</b>.</li>
+ <li>"Estrato lúcido em toda a pele" → <b>errado</b>: só espessa.</li>
+ <li>"Músculo eretor do pelo é esquelético" → <b>errado</b>: liso.</li>
+ <li>"Derme inteira vem do ectoderma" → <b>errado</b>: mesoderma (e crista neural na face).</li>
+ <li>"Sebácea é merócrina" → <b>errado</b>: holócrina.</li>
+</ul></div>
+
+<div class="box emb"><span class="tag">Resumo-mestre de origens (cola de véspera)</span>
+<ul>
+ <li>Endoderma: epitélio do timo (3ª bolsa), paratireoides.</li>
+ <li>Ectoderma superficial: epiderme, pelo, unha, glândulas da pele, mioepitelial, músculos da pupila (neuroectoderma).</li>
+ <li>Crista neural: melanócito, derme e músculo liso vascular da face/pescoço, conjuntivo do timo.</li>
+ <li>Mesoderma paraxial (somito): esclerótomo (osso), dermátomo (derme do dorso), miótomo (músculo esquelético).</li>
+ <li>Mesoderma esplâncnico: miocárdio, músculo liso visceral.</li>
+ <li>Medula óssea: linfócitos que povoam o timo, Langerhans.</li>
+</ul></div>
+
+<h3>Modelos de discursiva</h3>
+<div class="box fix"><span class="tag">D1 — Como diferenciar timo de linfonodo em HE? (3 critérios)</span>
+<ol>
+ <li><b>Corpúsculos de Hassall</b> na medula: estruturas eosinofílicas, concêntricas, de células epiteliais reticulares. Só no timo.</li>
+ <li><b>Folículos linfoides</b> (com centro germinativo) no córtex e <b>paracórtex</b>: presentes no linfonodo, <b>ausentes</b> no timo.</li>
+ <li><b>Estroma</b>: timo = células epiteliais reticulares (órgão linfoepitelial, origem endodérmica da 3ª bolsa); linfonodo = fibras reticulares (colágeno III) de fibroblastos reticulares. Extra: timo é lobulado e não tem linfático aferente nem seios; linfonodo tem seios subcapsular e medulares.</li>
+</ol></div>
+<div class="box fix"><span class="tag">D2 — Um atleta rompe fibras do quadríceps. Como ocorre a regeneração e por que o mesmo não ocorre após um infarto?</span>
+<p>No esquelético, as <b>células satélites</b> (entre sarcolema e lâmina basal, remanescentes dos mioblastos embrionários) são ativadas, <b>proliferam</b>, viram <b>mioblastos</b> e se <b>fundem</b> formando miotubos e novas fibras multinucleadas — repetindo a miogênese do miótomo. O miocárdio <b>não tem</b> população equivalente e os cardiomiócitos adultos quase não se dividem; o tecido morto é substituído por <b>cicatriz de colágeno</b> (fibroblastos), que não contrai.</p></div>
+<div class="box fix"><span class="tag">D3 — Origem e localização do melanócito e sua relação com o UV</span>
+<p>Vem da <b>crista neural</b>; os melanoblastos migram no embrião até a epiderme e se instalam no <b>estrato basal</b> (e na matriz do pelo). Produzem <b>melanina</b> em melanossomos e a transferem pelos prolongamentos aos <b>queratinócitos</b>, onde forma um "capuz" sobre o núcleo, protegendo o DNA do UV. O UV aumenta a síntese e a transferência (bronzeado, manchas). A cor da pele depende da atividade, não do número de melanócitos.</p></div>
+
+<div class="box clin"><span class="tag">Notas racionais sugeridas</span>
+<ul>
+ <li>Hassall = timo. Folículo + paracórtex + aferente = linfonodo.</li>
+ <li>Timo: córtex escuro (imaturos) / medula clara (Hassall). Estroma epitelial.</li>
+ <li>3ª bolsa: dorsal → paratireoide inferior; ventral → timo.</li>
+ <li>Somito → esclerótomo / dermátomo / miótomo. Epaxial = ramo dorsal; hipaxial = ramo ventral.</li>
+ <li>Mioblasto → fusão → miotubo → fibra. Adulto: célula satélite.</li>
+ <li>Cardíaco: esplâncnico, não funde, discos intercalares, não regenera.</li>
+ <li>Liso de exceção: pupila + mioepitelial (ectoderma).</li>
+ <li>B-E-G-L-C. Lúcido só na espessa. Desmossomo = espinhoso.</li>
+ <li>Melanócito: crista neural, basal. Langerhans: espinhoso. Merkel: basal, tato.</li>
+ <li>Sebácea holócrina; écrina merócrina; eretor do pelo = liso.</li>
+ <li>Derme: dorso = somito; membros = placa lateral; face = crista neural.</li>
+</ul></div>
+`};
