@@ -1117,3 +1117,218 @@ html:`
  <li>IX, X, XI = forame jugular. XII = canal do hipoglosso.</li>
 </ul></div>
 `};
+
+/* =====================================================================  RESPIRATÓRIO */
+window.LTXT.resp = {
+fonte:'Base: <span class="src">RH</span> roteiro "Histologia do sistema respiratório" (Ross e Junqueira), <span class="src">RE</span> roteiro "Embriologia do sistema respiratório" (Moore, Embriologia Básica), <b>Moore, Anatomia Orientada para a Clínica</b> para traqueia, pleura e pulmões, e <b>Guyton &amp; Hall</b> (caps. 38 e 40) para mecânica e hematose, que é como a N1 cobrou. A aula "Mecânica pulmonar" do Drive tem 22 MB e não abre por aqui. Caiu na N1: Q4 (hematose), Q5 (parede posterior da traqueia), Q10 (endoderma × mesoderma) e a discursiva 14 (pneumotórax).',
+pre:[
+ 'Por que a parede posterior da traqueia é a parte que uma massa entre traqueia e esôfago consegue amassar?',
+ 'Qual é o critério para diferenciar, na lâmina, um brônquio de um bronquíolo?',
+ 'Na inspiração, o que acontece com a pressão intrapleural e com a intra-alveolar? E no pneumotórax?'
+],
+html:`
+<h3>1. O mapa: condução × respiração <span class="src">RH</span></h3>
+<pre class="dg">PORÇÃO CONDUTORA (só leva, limpa, aquece e umedece o ar; NÃO troca gás)
+  nariz → faringe → laringe → TRAQUEIA → brônquios principais → lobares → segmentares
+        → bronquíolos → BRONQUÍOLO TERMINAL (último só condutor)
+PORÇÃO RESPIRATÓRIA (aqui há troca)
+  BRONQUÍOLO RESPIRATÓRIO (primeiros alvéolos na parede) → DUCTO ALVEOLAR → SACO ALVEOLAR → ALVÉOLOS</pre>
+<div class="box trap"><span class="tag">Pegadinha da N1 Q4</span><p>A hematose acontece nos <b>alvéolos</b>, não nos brônquios. "Brônquios são o principal local da hematose" = errado.</p></div>
+
+<h3>2. Traqueia: anatomia (N1 Q5)</h3>
+<ul>
+ <li>Começa abaixo da <b>cartilagem cricoide</b> (C6) e desce até o <b>ângulo do esterno (T4–T5)</b>, onde se divide na <b>carina</b> em brônquios principais direito e esquerdo. Está no mediastino superior.</li>
+ <li>Anéis de <b>cartilagem hialina em "C"</b>, abertos para <b>trás</b>. O vão de trás é fechado pelo <b>músculo traqueal</b> (liso) + tecido fibroso: é a <b>parede membranosa</b>.</li>
+ <li>Logo <b>atrás</b> da parede membranosa está o <b>esôfago</b>. Por isso o bolo alimentar passa sem esbarrar em cartilagem, e uma massa entre os dois amassa justamente a traqueia por trás.</li>
+ <li>Brônquio principal <b>direito</b>: mais <b>curto, largo e vertical</b>. Objeto aspirado costuma ir para a direita.</li>
+ <li>Pulmão direito: <b>3 lobos</b> (superior, médio, inferior; fissuras oblíqua e horizontal). Esquerdo: <b>2 lobos</b> (superior, inferior; só fissura oblíqua), com a <b>incisura cardíaca</b> e a <b>língula</b>.</li>
+</ul>
+
+<h3>3. Traqueia: histologia (camada por camada) <span class="src">RH</span></h3>
+<div class="tw"><table>
+ <tr><th>Camada</th><th>O que tem</th></tr>
+ <tr><td><b>Mucosa</b></td><td><b>Epitélio pseudoestratificado cilíndrico ciliado com células caliciformes</b> ("epitélio respiratório") + lâmina própria</td></tr>
+ <tr><td><b>Submucosa</b></td><td><b>Glândulas seromucosas</b></td></tr>
+ <tr><td>Cartilagem</td><td><b>Hialina</b> em C: condrócitos em lacunas, grupos isógenos, pericôndrio. Impede o colabamento</td></tr>
+ <tr><td>Atrás</td><td><b>Músculo traqueal</b> (liso), unindo as pontas do C</td></tr>
+ <tr><td><b>Adventícia</b></td><td>Conjuntivo que prende aos vizinhos</td></tr>
+</table></div>
+<p><b>Por que "pseudo"estratificado?</b> Os núcleos ficam em alturas diferentes e parece ter várias camadas, mas <b>todas as células tocam a membrana basal</b>; só nem todas chegam à superfície. Células: ciliadas, caliciformes, basais (tronco), em escova, neuroendócrinas.</p>
+<div class="box fix"><span class="tag">Escada mucociliar</span><p>Caliciformes + glândulas fazem <b>muco</b> → poeira e micróbios grudam → os <b>cílios</b> batem e empurram tudo <b>para cima, até a faringe</b> → você engole ou cospe. Cigarro paralisa os cílios.</p></div>
+
+<h3>4. Brônquio × bronquíolo (o critério que cai) <span class="src">RH</span></h3>
+<div class="tw"><table>
+ <tr><th></th><th>Brônquio (intrapulmonar)</th><th>Bronquíolo</th></tr>
+ <tr><td>Cartilagem</td><td><b>Placas</b> soltas (não é mais anel em C)</td><td><b>NÃO tem</b></td></tr>
+ <tr><td>Glândulas</td><td>Tem</td><td><b>NÃO tem</b></td></tr>
+ <tr><td>Epitélio</td><td>Respiratório, vai ficando mais baixo</td><td>Simples cilíndrico → <b>cúbico</b>; caliciformes somem, aparecem as <b>células club</b> (protegem e secretam)</td></tr>
+ <tr><td>Músculo liso</td><td>Tem</td><td><b>Proporcionalmente mais evidente</b> (é ele que fecha na asma)</td></tr>
+</table></div>
+<p>Descendo a árvore: o epitélio baixa, somem caliciformes, glândulas e cartilagem; o músculo liso e as fibras elásticas ganham peso.</p>
+<p><b>Bronquíolo terminal × respiratório</b>: o terminal tem parede <b>contínua</b> (último só condutor); o respiratório tem a parede <b>interrompida por alvéolos</b>.</p>
+
+<h3>5. Alvéolo e barreira hematoaérea <span class="src">RH</span></h3>
+<div class="tw"><table>
+ <tr><th>Célula</th><th>Forma</th><th>Faz</th></tr>
+ <tr><td><b>Pneumócito tipo I</b></td><td>Pavimentosa, finíssima; cobre <b>~95% da área</b></td><td>Forma a barreira, por onde o gás passa</td></tr>
+ <tr><td><b>Pneumócito tipo II</b></td><td>Cúbica, "espumosa"</td><td><b>Surfactante</b> (diminui a tensão superficial e impede o alvéolo de fechar) e <b>repõe</b> os tipo I</td></tr>
+ <tr><td>Macrófago alveolar</td><td>Solto no alvéolo ou no septo; com pigmento se fumante</td><td>Come partículas e micróbios</td></tr>
+</table></div>
+<pre class="dg">AR do alvéolo → pneumócito I → lâminas basais (fundidas) → endotélio do capilar → SANGUE
+   O₂  ─────────────────────────────────────────────────────────────────────►
+   ◄───────────────────────────────────────────────────────────────────── CO₂
+ difusão simples, a favor da diferença de pressão; quanto mais FINA e maior a área, melhor</pre>
+<p><b>Septo interalveolar</b>: pneumócitos I e II, capilares, fibras elásticas (fazem o pulmão voltar na expiração), fibras reticulares.</p>
+<div class="box clin"><span class="tag">N1 Q4: pneumonia</span><p>Alvéolo cheio de secreção: não ventila e a distância de difusão aumenta → O₂ não entra no sangue (<b>PaO₂ ↓, hipoxemia</b>) e CO₂ não sai (<b>PaCO₂ ↑</b>). Sempre lembre a direção: O₂ alvéolo → sangue; CO₂ sangue → alvéolo.</p></div>
+
+<h3>6. Pleura e mecânica (discursiva 14 da N1) <span class="cg">CG</span></h3>
+<ul>
+ <li><b>Pleura visceral</b> cola no pulmão; <b>parietal</b> forra a parede do tórax, o diafragma e o mediastino. Entre elas, a <b>cavidade pleural</b>, só com uma película de líquido.</li>
+ <li>O pulmão quer <b>murchar</b> (fibras elásticas + tensão superficial); a caixa torácica quer <b>abrir</b>. Esse cabo de guerra deixa a <b>pressão intrapleural negativa</b> (~ −5 cmH₂O).</li>
+</ul>
+<div class="tw"><table>
+ <tr><th>Momento</th><th>Caixa torácica</th><th>P intrapleural</th><th>P alveolar</th><th>Ar</th></tr>
+ <tr><td>Repouso (fim da expiração)</td><td>—</td><td>−5</td><td>0 (= atmosfera)</td><td>parado</td></tr>
+ <tr><td><b>Inspiração</b></td><td><b>Diafragma desce</b>, intercostais externos sobem as costelas → volume ↑</td><td><b>mais negativa</b> (−7,5)</td><td><b>negativa</b> (−1)</td><td><b>entra</b></td></tr>
+ <tr><td>Expiração (passiva)</td><td>Músculos relaxam, pulmão volta pela elasticidade</td><td>volta a −5</td><td><b>positiva</b> (+1)</td><td>sai</td></tr>
+ <tr><td><b>Pneumotórax</b></td><td>Expande, mas o pulmão não acompanha</td><td><b>= 0 (atmosférica)</b></td><td>não cai</td><td>sem gradiente, não entra</td></tr>
+</table></div>
+<p>Regra: <b>volume ↑ → pressão ↓</b> (lei de Boyle). O ar sempre vai da pressão maior para a menor.</p>
+
+<h3>7. Embriologia (N1 Q10) <span class="src">RE</span></h3>
+<ol>
+ <li><b>4ª semana</b>: na parede <b>ventral do intestino anterior</b> surge o <b>divertículo respiratório</b> (sulco laringotraqueal).</li>
+ <li>Ele cresce para dentro do <b>mesoderma esplâncnico</b> e forma o <b>broto pulmonar</b>.</li>
+ <li><b>Pregas/septo traqueoesofágico</b> separam o tubo da frente (<b>traqueia</b>) do de trás (<b>esôfago</b>). Falha → <b>fístula traqueoesofágica</b> (bebê engasga e tosse ao mamar).</li>
+ <li>O broto se divide em <b>2 brotos brônquicos</b> (~28 dias) → brônquios principais. Depois: <b>3 secundários à direita, 2 à esquerda</b> (~35 dias) = os futuros lobos. Depois segmentares (~42 dias), e assim por diante.</li>
+ <li>Os pulmões crescem para dentro dos canais pericardioperitoneais (futuras <b>cavidades pleurais</b>). O mesoderma <b>esplâncnico</b> que cobre o pulmão vira a <b>pleura visceral</b>; o <b>somático</b> da parede vira a <b>parietal</b>.</li>
+</ol>
+<div class="box fix"><span class="tag">Regra de ouro (N1 Q10)</span><p><b>Endoderma</b> → epitélio de todas as vias aéreas, glândulas e <b>pneumócitos I e II</b>. <b>Mesoderma esplâncnico</b> → cartilagem, músculo liso, conjuntivo, <b>vasos</b>, pleura visceral. Exceção bonita: a laringe tem cartilagens dos arcos faríngeos (4º e 6º).</p></div>
+<div class="tw"><table>
+ <tr><th>Fase</th><th>Quando</th><th>O que acontece</th></tr>
+ <tr><td>Embrionária</td><td>4ª–7ª sem</td><td>Broto, brônquios principais, lobares, segmentares</td></tr>
+ <tr><td><b>Pseudoglandular</b></td><td>5ª–17ª sem</td><td>Árvore condutora até o bronquíolo terminal; parece uma glândula; <b>não respira</b></td></tr>
+ <tr><td><b>Canalicular</b></td><td>16ª–25ª sem</td><td>Bronquíolos respiratórios, vasos chegam perto; no fim já dá para sobreviver com ajuda (prematuro extremo)</td></tr>
+ <tr><td><b>Sacos terminais</b></td><td>24ª sem – nascimento</td><td>Alvéolos primitivos, <b>pneumócitos I e II</b>, <b>surfactante</b> começa (~20–22 sem, fica suficiente ~34–36 sem)</td></tr>
+ <tr><td><b>Alveolar</b></td><td>Fim da gestação até ~8 anos</td><td>Alvéolos maduros, a maioria se forma <b>depois</b> do nascimento</td></tr>
+</table></div>
+<div class="box clin"><span class="tag">Prematuro e surfactante</span><p>Bebê muito prematuro tem pouco surfactante → alvéolos colabam a cada expiração → <b>desconforto respiratório do recém-nascido</b> (doença da membrana hialina). Por isso a idade gestacional importa.</p></div>
+
+<h3>8. Modelos de discursiva</h3>
+<div class="box fix"><span class="tag">Modelo 1. Pneumotórax (estrutura que pontuou 1,0 na N1)</span>
+<p><b>A)</b> Intrapleural negativa em repouso (pulmão quer retrair, tórax quer expandir) → inspiração: diafragma desce e intercostais elevam costelas → ↑ volume torácico → intrapleural <b>mais negativa</b> → pulmão expande → ↑ volume alveolar → <b>pressão alveolar abaixo da atmosférica</b> → ar entra até igualar.<br><b>B)</b> Ar no espaço pleural → intrapleural <b>= atmosférica</b> → perde o que segurava o pulmão → <b>retração elástica colapsa</b> o pulmão → na inspiração o tórax expande mas o pulmão não → pressão alveolar não cai → <b>sem gradiente, sem fluxo</b> → ↓ ventilação e ↓ hematose.</p></div>
+<div class="box fix"><span class="tag">Modelo 2. Da traqueia ao alvéolo: o que muda na parede</span>
+<p>Traqueia: epitélio pseudoestratificado ciliado com caliciformes, glândulas seromucosas, <b>anéis de cartilagem hialina em C</b> e músculo traqueal. Brônquios: <b>placas</b> de cartilagem, glândulas, músculo liso. Bronquíolos: <b>sem cartilagem e sem glândulas</b>, epitélio simples cilíndrico/cúbico com <b>células club</b>, músculo liso evidente. Alvéolos: <b>pneumócitos I</b> (barreira) e <b>II</b> (surfactante), capilares no septo. A parede vai ficando mais fina porque a função passa de <b>conduzir</b> para <b>trocar gás por difusão</b>.</p></div>
+
+<div class="box clin"><span class="tag">Notas racionais sugeridas</span>
+<ul>
+ <li>Anéis em C abertos para trás; parede posterior membranosa (músculo traqueal) encosta no esôfago.</li>
+ <li>Brônquio: placa de cartilagem + glândula. Bronquíolo: nenhuma das duas; células club.</li>
+ <li>Terminal: parede contínua. Respiratório: alvéolos na parede.</li>
+ <li>Pneumócito I = barreira; II = surfactante e reposição.</li>
+ <li>Inspiração: intrapleural mais negativa, alveolar negativa. Pneumotórax: intrapleural = 0.</li>
+ <li>Epitélio = endoderma; cartilagem, músculo, vasos = mesoderma esplâncnico.</li>
+ <li>Direita: 3 brotos secundários (3 lobos). Esquerda: 2.</li>
+ <li>Fases: embrionária, pseudoglandular, canalicular, sacos terminais, alveolar.</li>
+</ul></div>
+`};
+
+/* =====================================================================  VASOS */
+window.LTXT.vasos = {
+fonte:'Base: <span class="src">RH</span> roteiro "Histologia do coração e vasos sanguíneos" (Junqueira), slide "Vascularizações principais corporais" da Profa. Bruna, <b>Moore, Embriologia Clínica</b> para os arcos aórticos e <b>Moore, Anatomia</b> para os ramos. Caiu na N1: Q8 (arco da aorta: origem embrionária + artéria elástica). As coronárias estão no capítulo 01 (Coração) e o ducto arterioso no capítulo 02 (Circulação fetal).',
+pre:[
+ 'Quais são as três túnicas da parede de um vaso, de dentro para fora?',
+ 'A aorta é artéria elástica ou muscular? E a artéria femoral?',
+ 'O arco da aorta vem de quais três estruturas embrionárias, da parte proximal para a distal?'
+],
+html:`
+<h3>1. A parede de todo vaso: 3 túnicas <span class="src">RH</span></h3>
+<pre class="dg">LUZ
+ ├─ TÚNICA ÍNTIMA ....... endotélio (simples pavimentoso) + lâmina basal + camada SUBENDOTELIAL (conjuntivo)
+ │    └ lâmina elástica INTERNA (fronteira; marcante nas artérias musculares)
+ ├─ TÚNICA MÉDIA ........ músculo liso + fibras/lâminas elásticas (circular)
+ │    └ lâmina elástica EXTERNA
+ └─ TÚNICA ADVENTÍCIA ... conjuntivo (colágeno), nervos, VASA VASORUM (vasos do próprio vaso, nos grandes)</pre>
+<div class="box trap"><span class="tag">Pegadinha da N1 Q8</span><p>"A íntima é <b>só</b> endotélio" ou "só endotélio e lâmina basal": falso. A íntima tem endotélio + lâmina basal + <b>camada subendotelial</b> de conjuntivo.</p></div>
+
+<h3>2. Cada vaso conforme a função <span class="src">RH</span></h3>
+<div class="tw"><table>
+ <tr><th>Vaso</th><th>Exemplos</th><th>Marca na lâmina</th><th>Função</th></tr>
+ <tr><td><b>Artéria elástica</b> (grande calibre)</td><td><b>Aorta</b>, tronco pulmonar, carótida comum, subclávia, ilíacas comuns</td><td><b>Média enorme cheia de lâminas elásticas</b> onduladas; vasa vasorum</td><td><b>Amortecer</b> a pressão da sístole e manter o fluxo na diástole (efeito "Windkessel")</td></tr>
+ <tr><td><b>Artéria muscular</b> (médio calibre)</td><td>Femoral, radial, coronárias, renais, mesentéricas</td><td>Média com <b>muito músculo liso</b>; <b>lâmina elástica interna</b> bem nítida</td><td><b>Distribuir</b> sangue aos órgãos</td></tr>
+ <tr><td><b>Arteríola</b></td><td>Antes dos capilares</td><td>1 a 3 camadas de músculo liso; quase sem elástica</td><td><b>Resistência</b>: controla quanto sangue entra no capilar e a PA (a "torneira")</td></tr>
+ <tr><td><b>Capilar</b></td><td>—</td><td><b>Só endotélio + lâmina basal</b> (+ pericitos); cabe 1 hemácia</td><td><b>Trocas</b></td></tr>
+ <tr><td>Vênula pós-capilar</td><td>—</td><td>Endotélio + lâmina basal</td><td>Por onde os <b>leucócitos saem</b> na inflamação</td></tr>
+ <tr><td><b>Veia</b></td><td>Femoral, safena, cavas</td><td>Luz <b>ampla e irregular</b>, parede fina, <b>adventícia é a maior camada</b>, <b>válvulas</b></td><td><b>Retorno venoso</b>; guarda ~60–70% do sangue</td></tr>
+</table></div>
+<div class="tw"><table>
+ <tr><th>Capilar</th><th>Como é</th><th>Onde</th></tr>
+ <tr><td><b>Contínuo</b></td><td>Endotélio inteiro, junções firmes; o menos permeável</td><td>Músculo, pele, pulmão, <b>SNC</b> (barreira hematoencefálica)</td></tr>
+ <tr><td><b>Fenestrado</b></td><td>Endotélio com poros</td><td><b>Glomérulo renal</b>, glândulas endócrinas, intestino</td></tr>
+ <tr><td><b>Sinusoide (descontínuo)</b></td><td>Largo, com buracos grandes e lâmina basal falha</td><td><b>Fígado</b>, baço, medula óssea</td></tr>
+</table></div>
+<div class="box fix"><span class="tag">Artéria × veia do mesmo calibre na lâmina</span><p>Artéria: luz <b>redonda</b>, parede <b>grossa</b>, média maior, lâmina elástica interna ondulada. Veia: luz <b>achatada/irregular</b>, parede <b>fina</b>, adventícia maior, às vezes com válvula.</p></div>
+
+<h3>3. Embriologia: os arcos aórticos (N1 Q8) <span class="cg">CG</span></h3>
+<p>No embrião, o coração bombeia para o <b>saco aórtico</b>, que manda um par de artérias por cada arco faríngeo (as <b>artérias dos arcos</b>) até as duas <b>aortas dorsais</b>. Os pares não existem todos ao mesmo tempo; alguns somem e outros viram vasos do adulto.</p>
+<div class="tw"><table>
+ <tr><th>Artéria do arco</th><th>Vira no adulto</th></tr>
+ <tr><td>1º</td><td>Some quase toda (parte da maxilar)</td></tr>
+ <tr><td>2º</td><td>Some quase toda (estapédia/hioidea)</td></tr>
+ <tr><td><b>3º</b></td><td><b>Carótidas comuns</b> e início das <b>carótidas internas</b></td></tr>
+ <tr><td><b>4º esquerdo</b></td><td><b>Parte média do arco da aorta</b></td></tr>
+ <tr><td><b>4º direito</b></td><td>Parte proximal da <b>subclávia direita</b></td></tr>
+ <tr><td>5º</td><td>Não se forma ou some</td></tr>
+ <tr><td><b>6º</b></td><td><b>Artérias pulmonares</b> (parte proximal); o <b>6º esquerdo distal = ducto arterioso</b></td></tr>
+</table></div>
+<pre class="dg">ARCO DA AORTA = 3 peças
+ proximal ........ SACO AÓRTICO
+ meio ............ 4ª ARTÉRIA DO ARCO ESQUERDA
+ distal .......... AORTA DORSAL ESQUERDA
+ histologia ...... ARTÉRIA ELÁSTICA de grande calibre</pre>
+<div class="box trap"><span class="tag">Os 3 erros plantados na Q8</span>
+<ul>
+ <li>"Deriva <b>integralmente</b> do 4º arco": absoluto e falso, são 3 peças.</li>
+ <li>"4º arco forma a porção <b>distal</b>": não, forma a do <b>meio</b>; a distal é a aorta dorsal esquerda.</li>
+ <li>"Aorta é artéria <b>muscular</b> de médio calibre": não, <b>elástica</b> de grande calibre.</li>
+</ul></div>
+<p>Por que o <b>laríngeo recorrente esquerdo</b> contorna o arco da aorta e o direito contorna a subclávia? Os nervos passam por baixo do 6º arco; à esquerda o 6º persiste (ducto/ligamento arterial) e o nervo fica preso junto à aorta; à direita o 6º distal some e o nervo sobe até o 4º (subclávia). Mesma ideia do capítulo de cabeça e pescoço.</p>
+
+<h3>4. Os grandes vasos (slide da Profa. Bruna)</h3>
+<pre class="dg">AORTA ASCENDENTE ─ artérias CORONÁRIAS (D e E)
+ARCO DA AORTA ──── 1. TRONCO BRAQUIOCEFÁLICO → subclávia D + carótida comum D
+                   2. CARÓTIDA COMUM E
+                   3. SUBCLÁVIA E
+AORTA TORÁCICA ─── intercostais posteriores, brônquicas, esofágicas
+   (atravessa o diafragma em T12)
+AORTA ABDOMINAL ── TRONCO CELÍACO (T12) → gástrica E, esplênica, hepática comum  [estômago, fígado, baço]
+                   MESENTÉRICA SUPERIOR (L1) → delgado, ceco, ascendente, 2/3 do transverso
+                   RENAIS (L1–L2)   |  GONADAIS (L2) → testicular/ovárica
+                   MESENTÉRICA INFERIOR (L3) → 1/3 do transverso até reto superior
+                   bifurca em L4 → ILÍACAS COMUNS → internas (pelve) + externas (→ femoral)</pre>
+<ul>
+ <li><b>Polígono de Willis</b> (base do cérebro): <b>carótidas internas</b> (frente) + <b>vertebrais</b>, que se juntam na <b>basilar</b> (trás). Ligações: <b>comunicante anterior</b> (une as cerebrais anteriores) e <b>comunicantes posteriores</b> (carótida interna ↔ cerebral posterior). Cerebral <b>anterior</b> → lobo frontal; <b>média</b> (ramo direto da carótida interna) → temporal e parietal, fala e motricidade; <b>posterior</b> (da basilar) → occipital, visão.</li>
+ <li><b>Veias</b>: as <b>cavas</b> drenam tudo para o átrio direito. Membros: veias <b>profundas</b> (acompanham as artérias) e <b>superficiais</b> (safena magna e parva, usadas na ponte de safena).</li>
+ <li><b>Sistema porta hepático</b>: <b>mesentérica superior + esplênica</b> (que recebe a mesentérica inferior) formam a <b>veia porta</b>, atrás do colo do pâncreas → leva o sangue do intestino, baço e pâncreas <b>ao fígado</b> antes da cava. Fígado → <b>veias hepáticas</b> → cava inferior.</li>
+</ul>
+<div class="box clin"><span class="tag">Por que a parede importa (só o raciocínio)</span><p><b>Aneurisma</b> = dilatação da parede (a dilatação do arco na Q8): a média elástica enfraquece. <b>Aterosclerose</b> = placa de gordura que nasce na <b>íntima</b>. <b>Varizes</b> = veia superficial dilatada porque as válvulas não fecham.</p></div>
+
+<h3>5. Modelo de discursiva</h3>
+<div class="box fix"><span class="tag">Compare a parede da aorta, de uma artéria muscular e de uma veia, relacionando com a função</span>
+<ol>
+ <li><b>Aorta</b> (artéria elástica): íntima com endotélio e camada subendotelial; <b>média espessa com muitas lâminas elásticas</b>; adventícia com vasa vasorum. Estica na sístole e devolve na diástole → <b>amortece</b> a pressão e mantém o fluxo contínuo.</li>
+ <li><b>Artéria muscular</b>: <b>lâmina elástica interna</b> nítida, <b>média rica em músculo liso</b> → muda o calibre e <b>distribui</b> sangue aos órgãos.</li>
+ <li><b>Veia</b>: luz ampla e irregular, <b>parede fina</b>, pouca média, <b>adventícia predominante</b>, <b>válvulas</b> → baixa pressão, guarda volume e garante o <b>retorno venoso</b> sem refluxo.</li>
+</ol></div>
+
+<div class="box clin"><span class="tag">Notas racionais sugeridas</span>
+<ul>
+ <li>Íntima (endotélio + subendotelial) · média (músculo + elástica) · adventícia (conjuntivo, vasa vasorum).</li>
+ <li>Aorta = elástica (amortece). Femoral = muscular (distribui). Arteríola = resistência. Capilar = troca. Veia = retorno.</li>
+ <li>Capilar: contínuo (SNC, músculo), fenestrado (glomérulo, endócrinas), sinusoide (fígado, baço, medula).</li>
+ <li>Arco da aorta: saco aórtico + 4º esquerdo + aorta dorsal esquerda.</li>
+ <li>3º arco = carótidas. 4º D = subclávia D. 6º = pulmonares e ducto arterioso.</li>
+ <li>Arco: braquiocefálico, carótida comum E, subclávia E.</li>
+ <li>Celíaco (T12), mesentérica sup. (L1), renais, mesentérica inf. (L3), bifurcação (L4).</li>
+</ul></div>
+`};
