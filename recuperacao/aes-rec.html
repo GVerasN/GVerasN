@@ -89,6 +89,8 @@ pre.dg{ font:12.5px/1.55 var(--f-mono); background:var(--surface); border:1px so
 .blk.now{ background:color-mix(in srgb, var(--eosin) 9%, transparent) }
 .k-mac{ color:var(--eosin) } .k-aes{ color:var(--cool) } .k-body{ color:var(--warm) } .k-rev{ color:var(--hema) }
 .pill{ font:500 .62rem var(--f-mono); letter-spacing:.05em; text-transform:uppercase; border:1px solid currentColor; border-radius:3px; padding:0 .3rem; margin-right:.35rem; vertical-align:1px }
+.pill.k-mac{ background:#d32f2f; color:#fff; border-color:#d32f2f } .pill.k-aes{ background:#1e66d0; color:#fff; border-color:#1e66d0 }
+.blk.b-mac{ box-shadow:inset 4px 0 0 #d32f2f } .blk.b-aes{ box-shadow:inset 4px 0 0 #1e66d0 }
 @media (max-width:520px){ .blk{ grid-template-columns:auto 1fr } .blk .h{ grid-column:2 } .blk .w{ grid-column:2 } }
 
 /* leitura */
@@ -189,6 +191,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
   <button role="tab" data-p="sim" aria-selected="false">Questões</button>
   <button role="tab" data-p="dis" aria-selected="false">Discursivas</button>
   <button role="tab" data-p="prova" aria-selected="false">Na prova</button>
+  <button role="tab" data-p="vid" aria-selected="false">Vídeos</button>
 </nav>
 
 <div class="panel on" id="plano">
@@ -270,6 +273,16 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
 </section>
 </div>
 
+<!-- ======================================================= VÍDEOS -->
+<div class="panel" id="vid">
+<section>
+  <div class="sh"><h2>Vídeos para o cardio e o jantar</h2></div>
+  <p>Um ou dois por problema, em português e de canais de fisiologia. Título e canal conferidos no YouTube. Use no cardio e nas refeições; não substituem a leitura nem as questões.</p>
+  <div id="videoList"></div>
+</section>
+</div>
+<script>(function(){var V=[["P01 · Eixo hipotálamo-hipófise-adrenal", [["2LaeTwBZt4M", "Eixo Hipotálamo-Hipófise-Adrenal (ACTH e Cortisol)", "AnimaMED", "CRH → ACTH → cortisol e o feedback negativo, em nível de ciclo básico.", 0], ["QAeBKRaNri0", "2-Minute Neuroscience: HPA Axis", "Neuroscientifically Challenged", "O mesmo eixo em 2 minutos, para revisar no fim do bloco. Tem legenda automática.", 1]]], ["P02 · Tireoide, paratireoide e cálcio", [["lbFSd1cjA6A", "Tireoide e Paratireoides: T3, T4, Calcitonina e Paratormônio", "Bio Aulas · Prof. Matheus Moura", "Visão geral das duas glândulas: síntese de T3/T4 e PTH × calcitonina.", 0], ["XelI6Z47wEk", "Introdução ao eixo da paratireoide e o metabolismo do cálcio", "Endocrinologia Para Todos", "Comece por este: cálcio, PTH e vitamina D, com calma.", 0], ["qxm1TthxYl4", "Tudo sobre o Cálcio!", "Endocrinologia Para Todos", "Continuação: o que o PTH faz no osso, no rim e no intestino.", 0]]], ["P03 · Pâncreas endócrino", [["EtWYRIIiCOc", "Pâncreas Endócrino: Fisiologia (insulina e glucagon)", "Medicina Resumida", "Ilhotas, secreção de insulina e glucagon. Mesmo canal dos vídeos de MAC.", 0], ["KdJXYqkC-yo", "Insulina e Glucagon: tudo que você precisa saber", "Biologia com o Tubarão", "Mais curto e simples: quem sobe e quem baixa a glicose, e em que situação.", 0]]], ["P04 · Filtração glomerular e fluxo renal", [["Vt2qT9Cf_qs", "Função renal: Filtração glomerular [Renal 01]", "Manual de Fisiologia Humana", "Pressões de filtração (Starling no glomérulo) e o que muda a TFG.", 0], ["tRSfbB5sb1s", "Filtração Glomerular P1 (Fisiologia)", "Medicina Resumida", "Barreira de filtração e determinantes da TFG.", 0], ["OK-aSS3-QkQ", "Formação da urina, filtração glomerular e fluxo sanguíneo renal (Aula 26)", "Net Didata", "Segue o Guyton capítulo a capítulo; inclui autorregulação.", 0]]], ["P05 · Reabsorção, secreção e concentração da urina", [["Wsjmg5dK4w0", "Reabsorção e Secreção Tubular P1", "Medicina Resumida", "O que cada segmento do néfron reabsorve.", 0], ["1itGCkZXwVM", "Reabsorção e Secreção Tubular P3: ADH e Aldosterona", "Medicina Resumida", "Os dois hormônios que mais caem: onde agem e o que fazem.", 0], ["1DY6pl051DQ", "Concentração da urina e mecanismo contracorrente", "Fisiologia Humana", "A alça de Henle e o interstício medular, passo a passo.", 0]]], ["P06 · Equilíbrio ácido-base", [["9o_PZKzGYas", "Equilíbrio Ácido-Base, Parte 1 [Renal 03]", "Manual de Fisiologia Humana", "Tampões, pulmão e rim: as três linhas de defesa do pH.", 0], ["yakXpLJYtUs", "Equilíbrio Ácido-Base (rins, pulmões e tampões)", "Medicina Resumida", "Secreção de H⁺ e reabsorção de bicarbonato no túbulo.", 0], ["7Kgx39PRTdA", "Equilíbrio Ácido-Base, Parte 2", "Medicina Resumida", "Acidose e alcalose, respiratória × metabólica, e a compensação.", 0]]]];var n=0;document.getElementById('videoList').innerHTML=V.map(function(g){return '<h3>'+g[0]+'</h3><div class="vg">'+g[1].map(function(v){n++;return '<div class="vid"><span class="n">'+String(n).padStart(2,'0')+'</span><a href="https://www.youtube.com/watch?v='+v[0]+'" target="_blank" rel="noopener">'+v[1]+'</a>'+(v[4]?'<span class="lang">EN</span>':'')+'<span class="ch">'+v[2]+'</span><span class="why">'+v[3]+'</span></div>'}).join('')+'</div>'}).join('')})();</script>
+
 <footer>Recuperação AES 06 · montado a partir da exportação da sua tutoria (AES06_Tutoria_Completo.md), da Revisão N2 interativa e do Simulado N1. O conteúdo é seu; eu só organizei e liguei as questões à leitura.</footer>
 </div>
 <script src="aes-banco.js"></script>
@@ -312,7 +325,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
     $('#days').innerHTML=PLAN.map(function(day){
       var done=day.b.filter(function(x,i){return chk[day.d+'#'+i]}).length,isToday=day.d===now.d;
       var rows=day.b.map(function(x,i){var id=day.d+'#'+i,cur=isToday&&now.m>=mins(x[0])&&now.m<mins(x[1]);
-        return '<label class="blk'+(chk[id]?' done':'')+(cur?' now':'')+'"><input type="checkbox" data-id="'+id+'"'+(chk[id]?' checked':'')+'><span class="h">'+x[0]+'–'+x[1]+'</span><span class="w"><b><span class="pill k-aes">AES</span>'+x[2]+'</b><span>'+x[3]+'</span></span></label>'}).join('');
+        return '<label class="blk b-aes'+(chk[id]?' done':'')+(cur?' now':'')+'"><input type="checkbox" data-id="'+id+'"'+(chk[id]?' checked':'')+'><span class="h">'+x[0]+'–'+x[1]+'</span><span class="w"><b><span class="pill k-aes">AES</span>'+x[2]+'</b><span>'+x[3]+'</span></span></label>'}).join('');
       return '<details class="day'+(isToday?' today':'')+'"'+(day===first?' open':'')+'><summary><h3>'+day.t+'</h3><span class="meta">'+day.m+'</span><span class="prog">'+done+'/'+day.b.length+'</span></summary>'+rows+'</details>';
     }).join('');
     $('#days').querySelectorAll('input').forEach(function(c){c.onchange=function(){chk[c.dataset.id]=c.checked;store.set('aes-plan',chk);c.closest('.blk').classList.toggle('done',c.checked);var det=c.closest('details');det.querySelector('.prog').textContent=det.querySelectorAll('input:checked').length+'/'+det.querySelectorAll('input').length}});

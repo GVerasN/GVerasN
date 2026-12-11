@@ -923,3 +923,197 @@ VESÍCULA ─(colo)─► ducto CÍSTICO ───────────┘   
  <li>Acinosa → enzimas (CCK). Centroacinosa → bicarbonato (secretina).</li>
 </ul></div>
 `};
+
+/* =====================================================================  FISIOLOGIA CV */
+window.LTXT.fisiocv = {
+fonte:'Base: as questões 1, 6 e 7 e a discursiva 13 da N1 (o que o professor cobrou) + <span class="cg">CG</span> fisiologia de Guyton e Costanzo no nível da prova. Não houve roteiro de aula para este tema na pasta; por isso o capítulo segue de perto o formato das questões da N1.',
+pre:[
+ 'Por que um coração retirado do corpo continua batendo por um tempo?',
+ 'No ECG, o que significa a onda P antes de cada QRS? E o intervalo PR?',
+ 'No exercício, o que acontece com a PA sistólica e com a diastólica, e por quê?'
+],
+html:`
+<h3>1. Por que o coração bate sozinho: automatismo (N1 Q1) <span class="cg">CG</span></h3>
+<p>Algumas células do coração não precisam de ordem do cérebro: elas <b>disparam sozinhas</b>, de forma ritmada. Isso é <b>automatismo</b>. O nervo só <b>acelera ou freia</b> esse ritmo; não o cria. Por isso um coração transplantado (sem nervos) bate, e um coração pode continuar batendo por um tempo depois da morte encefálica ou fora do corpo, enquanto houver oxigênio.</p>
+<p>Quem manda é o <b>nó sinoatrial (SA)</b>, na parede do átrio direito, perto da entrada da veia cava superior: é a célula que dispara mais rápido (60–100/min), então impõe o ritmo a todas as outras ("marca-passo").</p>
+<pre class="dg">POTENCIAL DA CÉLULA MARCA-PASSO (nó SA)
+
+ mV
+  0 │        ╱╲          ╱╲
+    │       ╱  ╲        ╱  ╲
+-40 │------╱----╲------╱----╲---- limiar
+    │    ╱       ╲   ╱       ╲
+-60 │__╱          ╲_╱         ╲_
+      fase 4      0   3
+  fase 4: sobe DEVAGAR sozinha (corrente "funny" If de Na⁺ + Ca²⁺ tipo T)  ← o segredo do automatismo
+  fase 0: entra Ca²⁺ (canal tipo L) → dispara (subida lenta, não é Na⁺!)
+  fase 3: sai K⁺ → volta para baixo, e recomeça</pre>
+<div class="box trap"><span class="tag">Pegadinhas</span>
+<ul>
+ <li>Na célula <b>marca-passo</b>, a subida (fase 0) é por <b>Ca²⁺</b>. No <b>miócito contrátil</b> (músculo do ventrículo), a subida é por <b>Na⁺</b> rápido.</li>
+ <li>O <b>platô</b> (fase 2, o "patamar" que segura o potencial lá em cima) é do miócito contrátil, por entrada de Ca²⁺. Ele torna o potencial longo e impede o coração de fazer contração sustentada (tetania): o coração precisa relaxar para encher.</li>
+ <li>"O coração depende do sistema nervoso para gerar os batimentos": FALSO. Depende para <b>ajustar</b> a frequência.</li>
+</ul></div>
+
+<h3>2. O caminho do impulso</h3>
+<pre class="dg">nó SINOATRIAL (marca-passo, 60–100/min)
+   │  espalha pelos átrios → átrios contraem
+   ▼
+nó ATRIOVENTRICULAR (AV) ← ATRASO de ~0,1 s (dá tempo dos átrios esvaziarem nos ventrículos)
+   │  único caminho elétrico entre átrio e ventrículo (o resto é esqueleto fibroso, isolante)
+   ▼
+feixe de HIS → ramos direito e esquerdo (no septo)
+   ▼
+fibras de PURKINJE (as mais rápidas) → ventrículos contraem de baixo para cima (ápice → base)</pre>
+<p>Se o nó SA falha, o próximo assume, mais devagar: nó AV ~40–60/min; Purkinje ~20–40/min.</p>
+
+<h3>3. O ECG (N1 Q7) <span class="cg">CG</span></h3>
+<p>O ECG registra, na pele, a soma da atividade elétrica do coração. Cada pedaço do traçado é um evento.</p>
+<div class="tw"><table>
+ <tr><th>Trecho</th><th>O que é</th><th>Normal</th></tr>
+ <tr><td><b>Onda P</b></td><td><b>Despolarização dos átrios</b></td><td>Uma antes de cada QRS = ritmo vindo do nó SA ("ritmo sinusal")</td></tr>
+ <tr><td><b>Intervalo PR</b></td><td>Do início da P ao início do QRS: tempo do impulso dos átrios até os ventrículos, <b>sobretudo o atraso no nó AV</b></td><td>0,12–0,20 s</td></tr>
+ <tr><td><b>Complexo QRS</b></td><td><b>Despolarização dos ventrículos</b> (a repolarização dos átrios fica escondida aqui)</td><td>&lt; 0,12 s (estreito)</td></tr>
+ <tr><td><b>Segmento ST</b></td><td>Ventrículos todos despolarizados (platô)</td><td>Na linha de base</td></tr>
+ <tr><td><b>Onda T</b></td><td><b>Repolarização dos ventrículos</b></td><td></td></tr>
+ <tr><td>Intervalo QT</td><td>Toda a sístole elétrica do ventrículo</td><td>Varia com a FC</td></tr>
+</table></div>
+<div class="box trap"><span class="tag">Como a Q7 pega</span>
+<ul>
+ <li>"Onda P = despolarização ventricular" ou "T = despolarização": falso. P = átrio; QRS = ventrículo despolariza; T = ventrículo repolariza.</li>
+ <li>"PR longo = ventrículo lento": não, PR longo = <b>atraso maior na condução átrio → ventrículo (nó AV)</b>.</li>
+ <li>"A onda da repolarização atrial aparece separada": não aparece, fica dentro do QRS.</li>
+ <li>ECG mostra atividade <b>elétrica</b>, não força de contração.</li>
+</ul></div>
+
+<h3>4. Freio e acelerador: sistema nervoso autônomo (N1 Q6) <span class="cg">CG</span></h3>
+<div class="tw"><table>
+ <tr><th></th><th>Simpático (acelerador)</th><th>Parassimpático (freio)</th></tr>
+ <tr><td>Nervo / transmissor</td><td>Nervos cardíacos simpáticos → <b>noradrenalina</b> (+ adrenalina da suprarrenal)</td><td><b>Vago</b> → <b>acetilcolina</b></td></tr>
+ <tr><td>Receptor</td><td><b>β1</b></td><td><b>Muscarínico M2</b></td></tr>
+ <tr><td>Onde age</td><td>Nós SA e AV <b>e todo o músculo ventricular</b></td><td>Sobretudo <b>nós SA e AV</b> (e átrios); pouco no ventrículo</td></tr>
+ <tr><td>Frequência (cronotropismo)</td><td>↑</td><td>↓</td></tr>
+ <tr><td>Força (inotropismo)</td><td>↑</td><td>quase nada no ventrículo</td></tr>
+ <tr><td>Condução no nó AV (dromotropismo)</td><td>↑ (PR encurta)</td><td>↓ (PR alonga)</td></tr>
+ <tr><td>Vasos</td><td>Contrai arteríolas (α1) → ↑ resistência → ↑ PA</td><td>Quase não inerva vasos</td></tr>
+</table></div>
+<p>Em repouso <b>predomina o vago</b>: o nó SA sozinho daria ~100/min, mas o freio vagal deixa em ~70. Por isso atleta tem FC de repouso baixa (mais tônus vagal).</p>
+<div class="box clin"><span class="tag">Cafeína + álcool (contexto da Q6, sem farmacologia)</span><p><b>Cafeína</b>: estimulante, aumenta a ação simpática → FC e PA sobem, palpitação. <b>Álcool</b>: dilata vasos (pele vermelha, PA pode cair) e mexe na condução e no ritmo do coração. Juntos: o coração acelera e pode ficar irregular. A prova só quer: "cafeína = simpático ↑ FC e PA; álcool = altera condução/ritmo e dilata vasos".</p></div>
+
+<h3>5. Pressão arterial em 3 fórmulas</h3>
+<pre class="dg">PA  = DC × RVP          (débito cardíaco × resistência das arteríolas)
+DC  = FC × VS           (frequência × volume que sai a cada batimento)
+VS  depende de: pré-carga (quanto encheu → Frank-Starling), contratilidade, pós-carga
+
+PA média ≈ PAD + (PAS − PAD)/3</pre>
+<ul>
+ <li><b>Frank-Starling</b>: quanto mais o ventrículo enche (estica), mais forte ele contrai. O coração bombeia o que recebe.</li>
+ <li><b>PAS (sistólica, a "de cima")</b> depende mais do <b>volume ejetado</b> e da rigidez da aorta.</li>
+ <li><b>PAD (diastólica, a "de baixo")</b> depende mais da <b>resistência das arteríolas</b>.</li>
+ <li><b>Barorreflexo</b> (controle rápido, segundos): sensores no <b>seio carotídeo</b> (via <b>IX</b>) e no <b>arco da aorta</b> (via <b>X</b>) → tronco encefálico. PA subiu → mais vago, menos simpático → FC e resistência caem. PA caiu (ex.: levantar rápido) → o contrário.</li>
+ <li>Controle lento (horas/dias): rim, renina-angiotensina-aldosterona, ADH (capítulo do urinário e AES P06).</li>
+</ul>
+
+<h3>6. Exercício e o teste de caminhada de 6 min (discursiva 13 da N1) <span class="cg">CG</span></h3>
+<ol>
+ <li><b>No começo</b>: o vago "solta o freio" (retirada vagal) → a FC sobe rápido.</li>
+ <li><b>Continuando</b>: o <b>simpático</b> aumenta → FC e contratilidade sobem mais → <b>DC sobe</b> (até 4–5×).</li>
+ <li>No músculo que trabalha, os vasos <b>dilatam</b> (metabólitos locais: CO₂, H⁺, K⁺, adenosina, falta de O₂) → a <b>resistência total cai</b>; nas vísceras e na pele parada, o simpático contrai.</li>
+ <li>Resultado: <b>PAS sobe</b> (mais volume ejetado) e <b>PAD fica igual ou cai um pouco</b> (resistência total menor).</li>
+ <li><b>Recuperação</b>: o vago volta (reativação vagal) → a FC cai rápido no 1º minuto. Recuperação rápida = bom condicionamento.</li>
+</ol>
+<div class="box fix"><span class="tag">Esqueleto de resposta (o colega tirou 1,0 com isso)</span>
+<p>FC subiu por <b>retirada do parassimpático + ativação simpática (β1, noradrenalina)</b>, aumentando o <b>débito cardíaco</b>. PAS subiu pelo maior <b>volume sistólico/DC</b>. PAD estável porque a <b>vasodilatação no músculo ativo</b> reduziu a resistência periférica, compensando a vasoconstrição em outros leitos. Na recuperação, a FC volta por <b>reativação vagal</b>. Sempre cite: <b>nervo/transmissor/receptor + qual variável (FC, VS, DC, RVP) + resultado na PA</b>.</p></div>
+
+<h3>7. Ciclo cardíaco em uma linha</h3>
+<p>Sístole = ventrículo contrai: fecham as AV (<b>1ª bulha, "tum"</b>), abre aórtica/pulmonar, sangue sai. Diástole = relaxa: fecham aórtica/pulmonar (<b>2ª bulha, "tá"</b>), abrem as AV, ventrículo enche (o átrio contrai só no final, completando ~20–30%).</p>
+
+<div class="box clin"><span class="tag">Notas racionais sugeridas</span>
+<ul>
+ <li>Automatismo = fase 4 que sobe sozinha (If). Nervo só ajusta.</li>
+ <li>SA → átrios → AV (atraso) → His → ramos → Purkinje.</li>
+ <li>P = átrio despolariza; PR = atraso AV; QRS = ventrículo despolariza; T = ventrículo repolariza.</li>
+ <li>Simpático: noradrenalina, β1, ↑ FC, força e condução. Vago: ACh, M2, ↓ FC e condução AV.</li>
+ <li>PA = DC × RVP; DC = FC × VS.</li>
+ <li>Exercício: PAS ↑, PAD = ou ↓ (vasodilatação muscular).</li>
+ <li>Barorreceptor: seio carotídeo (IX), arco aórtico (X).</li>
+</ul></div>
+`};
+
+/* =====================================================================  CABEÇA E PESCOÇO */
+window.LTXT.cp = {
+fonte:'Base: apostila do Prof. Adriano, cap. 1 ("Cabeça e pescoço: nervos da faringe, do palato e da língua"), a Q1 da N2 (vago e úvula) e as questões do banco sobre tireoidectomia e laríngeos. <span class="cg">CG</span> para os ramos laríngeos e o forame jugular.',
+pre:[
+ 'Lesão do vago esquerdo: para que lado a úvula desvia? E na lesão do hipoglosso esquerdo, para que lado a língua desvia?',
+ 'No reflexo do vômito, qual nervo leva a informação (aferente) e qual faz o movimento (eferente)?',
+ 'Qual é o único músculo do palato mole que NÃO é inervado pelo vago?'
+],
+html:`
+<h3>1. Os três vizinhos: IX, X e XII</h3>
+<p>Glossofaríngeo (IX), vago (X) e hipoglosso (XII) descem lado a lado no <b>espaço parafaríngeo</b>, junto à <b>bainha carótica</b>. IX, X e XI saem do crânio pelo <b>forame jugular</b>; o XII sai pelo <b>canal do hipoglosso</b>. Por isso cirurgias de carótida, tumores da base do crânio e cirurgias da faringe lesam vários deles juntos.</p>
+<div class="tw"><table>
+ <tr><th>Nervo</th><th>Motor</th><th>Sensitivo</th><th>Outros</th></tr>
+ <tr><td><b>IX glossofaríngeo</b></td><td>Só o <b>estilofaríngeo</b></td><td>Sensibilidade da <b>orofaringe</b>; sensibilidade geral e <b>gustação do 1/3 posterior da língua</b>; <b>seio e corpo carotídeos</b> (pressão e O₂)</td><td>Parassimpático para a <b>parótida</b>. <b>Aferente</b> do reflexo do vômito</td></tr>
+ <tr><td><b>X vago</b></td><td><b>Músculos do palato mole</b> (exceto tensor), <b>constritores da faringe</b>, <b>laringe</b> (via laríngeos)</td><td>Laringe, parte da faringe, vísceras do tórax e abdome; arco da aorta</td><td>Parassimpático para coração, pulmões, tubo digestório até o colo transverso. <b>Eferente</b> do reflexo do vômito</td></tr>
+ <tr><td><b>XII hipoglosso</b></td><td><b>Todos os músculos da língua</b>, intrínsecos e extrínsecos, <b>exceto o palatoglosso</b> (vago)</td><td>Nenhum</td><td></td></tr>
+</table></div>
+
+<h3>2. A regra dos desvios (caiu na N2 Q1)</h3>
+<pre class="dg">VAGO lesado (ex.: esquerdo)              HIPOGLOSSO lesado (ex.: esquerdo)
+ paciente diz "Ááá"                        paciente põe a língua para fora
+ lado E do palato NÃO sobe                 genioglosso E não empurra
+ lado D, sadio, puxa a úvula               genioglosso D, sadio, empurra a língua
+ → ÚVULA vai para a DIREITA (SADIO)        → LÍNGUA vai para a ESQUERDA (LESADO)
+
+ Úvula: foge da lesão.  Língua: aponta para a lesão.</pre>
+<p>Por que a língua vai para o lado lesado? Cada <b>genioglosso</b> puxa a língua para a frente <b>e para o lado oposto</b>. Se só o direito funciona, ele empurra a ponta para a esquerda. Lesão do hipoglosso tipo neurônio motor inferior também dá <b>atrofia e fasciculações</b> (tremidinhas) daquele lado da língua.</p>
+<div class="box trap"><span class="tag">Distratores da Q1 da N2</span>
+<ul>
+ <li>"Hipoglosso" desviando a úvula: o XII não toca no palato.</li>
+ <li>"Glossofaríngeo" desviando a úvula: o IX é sensitivo da faringe; motor só do estilofaríngeo.</li>
+ <li>Lado trocado: sempre faça o desenho acima antes de marcar.</li>
+</ul></div>
+
+<h3>3. Palato mole</h3>
+<p>Prega muscular que <b>sobe e fecha a nasofaringe</b> quando você engole. Músculos: levantador do véu palatino, palatoglosso, palatofaríngeo, músculo da úvula → todos pelo <b>vago (plexo faríngeo)</b>. A exceção: <b>tensor do véu palatino → nervo mandibular (V3)</b>.</p>
+<p>Se o palato não fecha: líquido sobe para o nariz (<b>regurgitação nasal</b>) e a voz fica fanhosa. Se os constritores falham: <b>disfagia</b> (dificuldade para engolir).</p>
+
+<h3>4. Laringe: os ramos do vago <span class="cg">CG</span></h3>
+<div class="tw"><table>
+ <tr><th>Ramo</th><th>Trajeto</th><th>Faz</th><th>Lesão</th></tr>
+ <tr><td><b>Laríngeo superior, ramo externo</b></td><td>Junto da <b>artéria tireóidea superior</b></td><td>Motor do <b>cricotireóideo</b> (estica a prega vocal)</td><td>Perde os <b>agudos</b>, voz cansa; pregas se movem</td></tr>
+ <tr><td><b>Laríngeo superior, ramo interno</b></td><td>Fura a membrana tireo-hióidea</td><td>Sensibilidade da laringe <b>acima das pregas</b></td><td>Engasga sem tossir (aspiração)</td></tr>
+ <tr><td><b>Laríngeo recorrente</b></td><td>Direito contorna a <b>subclávia D</b>; esquerdo contorna o <b>arco da aorta</b> (junto ao ligamento arterial). Sobem no <b>sulco traqueoesofágico</b>, perto da <b>artéria tireóidea inferior</b></td><td>Motor de <b>todos os outros músculos da laringe</b>; sensibilidade abaixo das pregas</td><td><b>Rouquidão</b>; nos dois lados, falta de ar</td></tr>
+</table></div>
+<p>Por que o recorrente <b>esquerdo</b> é o que mais sofre (massa no tórax, aneurisma, câncer de pulmão na janela aortopulmonar)? Porque desce até o tórax para contornar a aorta.</p>
+
+<h3>5. Embriologia: cada músculo leva o nervo do seu arco</h3>
+<div class="tw"><table>
+ <tr><th>Arco faríngeo</th><th>Nervo</th><th>Músculos (deste capítulo)</th></tr>
+ <tr><td>1º</td><td>V3 (mandibular)</td><td>Mastigação, <b>tensor do véu palatino</b></td></tr>
+ <tr><td>3º</td><td><b>IX</b></td><td><b>Estilofaríngeo</b></td></tr>
+ <tr><td>4º</td><td><b>X</b> (laríngeo superior)</td><td>Constritores da faringe, músculos do palato, <b>cricotireóideo</b></td></tr>
+ <tr><td>6º</td><td><b>X</b> (laríngeo recorrente)</td><td>Músculos intrínsecos da laringe</td></tr>
+ <tr><td>Somitos occipitais (não é arco)</td><td><b>XII</b></td><td>Músculos da língua</td></tr>
+</table></div>
+<p>Isso explica a exceção do tensor (V3, 1º arco) e por que a língua tem um nervo só dela. O recorrente faz a volta porque fica "preso" embaixo das artérias do 6º arco (esquerda vira ducto/ligamento arterial) e do 4º (direita vira subclávia) quando o coração desce.</p>
+
+<h3>6. Modelo de discursiva</h3>
+<div class="box fix"><span class="tag">Paciente pós-endarterectomia: úvula para a D, língua para a E, sem reflexo do vômito à E. Quais nervos e por quê?</span>
+<ol>
+ <li><b>Vago esquerdo</b>: palato E não sobe, úvula puxada para o lado <b>sadio</b> (D) pelos músculos íntegros.</li>
+ <li><b>Hipoglosso esquerdo</b>: o genioglosso D, sadio, empurra a língua para o lado <b>lesado</b> (E).</li>
+ <li><b>Glossofaríngeo esquerdo</b>: perde o ramo <b>aferente</b> do reflexo do vômito (o eferente é o vago).</li>
+ <li>Os três passam juntos no <b>espaço parafaríngeo</b>, ao lado da <b>bainha carótica</b>, local da cirurgia.</li>
+</ol></div>
+
+<div class="box clin"><span class="tag">Notas racionais sugeridas</span>
+<ul>
+ <li>Úvula foge da lesão (vago). Língua aponta para a lesão (hipoglosso).</li>
+ <li>Palato: vago, exceto tensor (V3). Língua: hipoglosso, exceto palatoglosso (vago).</li>
+ <li>Vômito: aferente IX, eferente X.</li>
+ <li>IX: estilofaríngeo, 1/3 posterior da língua, seio carotídeo, parótida.</li>
+ <li>Laríngeo superior externo = agudos (cricotireóideo). Recorrente = rouquidão.</li>
+ <li>IX, X, XI = forame jugular. XII = canal do hipoglosso.</li>
+</ul></div>
+`};

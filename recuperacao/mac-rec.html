@@ -89,6 +89,8 @@ pre.dg{ font:12.5px/1.55 var(--f-mono); background:var(--surface); border:1px so
 .blk.now{ background:color-mix(in srgb, var(--eosin) 9%, transparent) }
 .k-mac{ color:var(--eosin) } .k-aes{ color:var(--cool) } .k-body{ color:var(--warm) } .k-rev{ color:var(--hema) }
 .pill{ font:500 .62rem var(--f-mono); letter-spacing:.05em; text-transform:uppercase; border:1px solid currentColor; border-radius:3px; padding:0 .3rem; margin-right:.35rem; vertical-align:1px }
+.pill.k-mac{ background:#d32f2f; color:#fff; border-color:#d32f2f } .pill.k-aes{ background:#1e66d0; color:#fff; border-color:#1e66d0 }
+.blk.b-mac{ box-shadow:inset 4px 0 0 #d32f2f } .blk.b-aes{ box-shadow:inset 4px 0 0 #1e66d0 }
 @media (max-width:520px){ .blk{ grid-template-columns:auto 1fr } .blk .h{ grid-column:2 } .blk .w{ grid-column:2 } }
 
 /* leitura */
@@ -435,7 +437,7 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
       var rows=day.b.map(function(x,i){
         var k=KIND[x[2]],id=day.d+'#'+i,s=mins(x[0]),e=mins(x[1]);if(e>=0&&e<=s)e+=1440;
         var cur=isToday&&s>=0&&now.m>=s&&now.m<e;
-        return '<label class="blk'+(chk[id]?' done':'')+(cur?' now':'')+'"><input type="checkbox" data-id="'+id+'"'+(chk[id]?' checked':'')+'><span class="h">'+x[0]+'–'+x[1]+'</span><span class="w"><b><span class="pill '+k[0]+'">'+k[1]+'</span>'+x[3]+'</b>'+(x[4]?'<span>'+x[4]+'</span>':'')+'</span></label>';
+        return '<label class="blk b-'+x[2]+(chk[id]?' done':'')+(cur?' now':'')+'"><input type="checkbox" data-id="'+id+'"'+(chk[id]?' checked':'')+'><span class="h">'+x[0]+'–'+x[1]+'</span><span class="w"><b><span class="pill '+k[0]+'">'+k[1]+'</span>'+x[3]+'</b>'+(x[4]?'<span>'+x[4]+'</span>':'')+'</span></label>';
       }).join('');
       return '<details class="day'+(isToday?' today':'')+'"'+(isToday||(now.d<PLAN[0].d&&day===PLAN[0])?' open':'')+'><summary><h3>'+day.t+'</h3><span class="meta">'+day.m+'</span><span class="prog">'+done+'/'+day.b.length+'</span></summary>'+rows+'</details>';
     }).join('');
@@ -447,13 +449,13 @@ footer{ margin-top:3rem; color:var(--muted); font-size:.82rem; border-top:1px so
   var CAPS=window.LCAPS||[], TXT=window.LTXT||{};
   var readSt=store.get('rec-read',{});
   function renderChaps(){
-    $('#chaps').innerHTML=CAPS.map(function(c){var ok=!!TXT[c.id];var st=readSt[c.id]?'<span class="st ok">lido</span>':ok?'<span class="st go">disponível</span>':'<span class="st">chega '+c.quando.split(' ').slice(0,2).join(' ')+'</span>';
-      return '<button class="chap" data-id="'+c.id+'"'+(ok?'':' disabled')+'><span class="num">'+c.bloco+'</span><span class="ti">'+c.t+'</span>'+st+'<span class="sub">Bloco de leitura: '+c.quando+'</span></button>'}).join('');
-    $('#chaps').querySelectorAll('.chap:not([disabled])').forEach(function(b){b.onclick=function(){openChap(b.dataset.id)}});
+    $('#chaps').innerHTML=CAPS.map(function(c){var ok=!!TXT[c.id];var st=readSt[c.id]?'<span class="st ok">lido</span>':ok?'<span class="st go">disponível</span>':'<span class="st">em produção</span>';
+      return '<button class="chap" data-id="'+c.id+'"><span class="num">'+c.bloco+'</span><span class="ti">'+c.t+'</span>'+st+'<span class="sub">Bloco de leitura: '+c.quando+'</span></button>'}).join('');
+    $('#chaps').querySelectorAll('.chap').forEach(function(b){b.onclick=function(){openChap(b.dataset.id)}});
   }
   var curChap=null;
   function openChap(id){
-    var c=CAPS.find(function(x){return x.id===id}),t=TXT[id];if(!t)return;curChap=id;
+    var c=CAPS.find(function(x){return x.id===id}),t=TXT[id];if(!t)t={fonte:'Este capítulo ainda está sendo escrito; entra no próximo envio ao GitHub. Recarregue a página mais tarde.',pre:['Enquanto isso: vá em Questões, filtre por este tema e faça as questões comentadas. Cada comentário já explica o conteúdo.'],html:''};curChap=id;
     $('#reader').innerHTML='<span class="mono eyebrow">'+c.bloco+' · leitura longa</span><h2 style="margin:.3rem 0 .4rem">'+c.t+'</h2><p class="muted" style="font-size:.86rem">'+t.fonte+'</p><div class="pre"><span class="tag">Antes de ler · pré-teste (2 min, de cabeça)</span><ol>'+t.pre.map(function(q){return '<li>'+q+'</li>'}).join('')+'</ol><p class="muted" style="font-size:.84rem;margin:0">Não precisa acertar. As respostas estão no texto.</p></div>'+t.html;
     $('#markRead').setAttribute('aria-pressed',String(!!readSt[id]));$('#markRead').textContent=readSt[id]?'Lido ✓':'Marcar como lido';
     $('#readerSec').hidden=false;$('#chaps').closest('section').hidden=true;store.set('rec-chap',id);window.scrollTo(0,0);
